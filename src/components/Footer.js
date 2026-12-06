@@ -24,6 +24,25 @@ export default function Footer() {
               >
                 Start practicing <ChevronRight width={16} height={16} />
               </Link>
+              <div className="mt-4 sm:mt-5">
+                <a
+                  href="https://www.codehype.ai/product/buncho?utm_source=codehype_badge"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="https://www.codehype.ai/badges/buncho.svg?variant=find-us&v=20"
+                    alt="Featured on CodeHype"
+                    width={180}
+                    height={65}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ display: 'inline-block', border: 0, width: '100%', maxWidth: 180, height: 'auto', maxHeight: 65 }}
+                  />
+                </a>
+              </div>
             </div>
           }
         />
