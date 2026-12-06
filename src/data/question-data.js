@@ -4,7 +4,6 @@ import { computerNetworks } from './topics/cn';
 import { dbms } from './topics/dbms';
 import {java} from './topics/java';
 import {os} from './topics/os';
-import {deepLearning} from './topics/deep-learning';
 import {aiSystemDesign} from './topics/ai-system-design';
 import {deepLearning} from './topics/deep-learning';
 import {embeddings} from './topics/embeddings';
