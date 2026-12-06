@@ -9,9 +9,9 @@ import { Lock } from '@/components/icons';
 
 const head = 'text-[0.7rem] font-semibold uppercase tracking-wider text-muted';
 
-const Check = ({ good }) => (
-  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`mt-0.5 shrink-0 ${good ? 'text-easy' : 'text-hard'}`}>
-    {good ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <path d="M6 6l12 12M18 6L6 18" />}
+const Check = () => (
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mt-0.5 shrink-0 text-easy">
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
   </svg>
 );
 
@@ -36,13 +36,13 @@ function Block({ block }) {
     );
   }
   if (block.type === 'compare') {
-    const side = (s, good) => (
-      <div className={`rounded-xl border p-3 ${good ? 'border-easy/30 bg-easy/5' : 'border-hard/30 bg-hard/5'}`}>
-        <p className={`text-sm font-semibold ${good ? 'text-easy' : 'text-hard'}`}>{s.title}</p>
+    const side = (s) => (
+      <div className="rounded-xl border border-easy/30 bg-easy/5 p-3">
+        <p className="text-sm font-semibold text-easy">{s.title}</p>
         <ul className="mt-2 space-y-1.5">
           {s.items.map((t, i) => (
             <li key={i} className="flex gap-1.5 text-[0.82rem] leading-snug">
-              <Check good={good} />
+              <Check />
               <span>{t}</span>
             </li>
           ))}
@@ -51,8 +51,8 @@ function Block({ block }) {
     );
     return (
       <div className="grid gap-2.5 sm:grid-cols-2">
-        {side(block.left, false)}
-        {side(block.right, true)}
+        {side(block.left)}
+        {side(block.right)}
       </div>
     );
   }
