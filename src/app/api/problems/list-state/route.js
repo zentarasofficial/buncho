@@ -4,7 +4,8 @@ import { getIsPro } from '@/lib/subscription';
 import { isAdmin } from '@/lib/admin';
 import { CATEGORIES, topicCategoryWhere } from '@/lib/categories';
 import { getUserStats } from '@/lib/problems';
-import { getDocQuestionsCached } from '@/lib/docs/store';
+import { getQuestionTopics } from '@/lib/questions/data';
+import { ensureQuestionsSynced } from '@/lib/questions/sync';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,13 +24,14 @@ export async function GET(req) {
     const pro = await getIsPro(user.id);
     const privileged = pro || isAdmin(user);
 
-    const [doneRows, stats, topics] = await Promise.all([
+    await ensureQuestionsSynced();
+    const topics = privileged ? getQuestionTopics(category) : null;
+    const [doneRows, stats] = await Promise.all([
       prisma.problemProgress.findMany({
         where: { userId: user.id, status: 'COMPLETED', problem: { topic: topicCategoryWhere(category) } },
         select: { problem: { select: { slug: true } } },
       }),
       getUserStats(user.id, category),
-      privileged ? getDocQuestionsCached(category) : Promise.resolve(null),
     ]);
 
     // Pro insights are only ever sent to Pro visitors and admins (never put in the cached page)

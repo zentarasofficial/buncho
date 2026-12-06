@@ -1,9 +1,8 @@
-import { prisma } from '@/lib/prisma';
 import { getOrCreateUser } from '@/lib/user';
 import { getIsPro } from '@/lib/subscription';
 import { isAdmin } from '@/lib/admin';
-import { CATEGORIES, categoryOf } from '@/lib/categories';
-import { isDoc } from '@/lib/docs/tree';
+import { CATEGORIES } from '@/lib/categories';
+import { findTopicBySlug, topicToDoc } from '@/lib/questions/data';
 import { buildTopicPdf } from '@/lib/docs/pdf';
 
 export const runtime = 'nodejs';
@@ -23,16 +22,13 @@ export async function GET(req, { params }) {
       return json({ error: 'PDF downloads are part of Buncho Pro.', code: 'UPGRADE' }, 403);
     }
 
-    const topic = await prisma.topic.findUnique({
-      where: { slug: String(slug ?? '').slice(0, 80) },
-      select: { slug: true, name: true, content: true },
-    });
-    if (!topic || !isDoc(topic.content)) return json({ error: 'Topic not found.' }, 404);
+    const found = findTopicBySlug(String(slug ?? '').slice(0, 80));
+    if (!found || found.questions.length === 0) return json({ error: 'Topic not found.' }, 404);
+    const topic = { slug: found.slug, name: found.name, content: topicToDoc(found) };
 
-    const category = categoryOf(topic.slug);
     const bytes = await buildTopicPdf({
       topic,
-      categoryLabel: CATEGORIES[category]?.label ?? 'Interview questions',
+      categoryLabel: CATEGORIES[found.category]?.label ?? 'Interview questions',
       licensee: user.email ?? user.name ?? '',
       origin: new URL(req.url).origin,
     });

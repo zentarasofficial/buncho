@@ -5,7 +5,8 @@ import PromoSection from '@/components/PromoSection';
 import { prisma } from '@/lib/prisma';
 import { getCategoryCounts, getUserStats } from '@/lib/problems';
 import { CATEGORIES, topicCategoryWhere } from '@/lib/categories';
-import { getDocQuestions } from '@/lib/docs/store';
+import { getQuestionTopics } from '@/lib/questions/data';
+import { ensureQuestionsSynced } from '@/lib/questions/sync';
 import { getLiveAds } from '@/lib/ads';
 import SavedPopup from '@/components/saved/SavedPopup';
 import JsonLd from '@/components/JsonLd';
@@ -59,9 +60,11 @@ export function categoryMetadata(category) {
 export default async function CategoryPage({ category }) {
   const copy = COPY[category];
   const cat = CATEGORIES[category];
-  const [topics, rows, stats, ads, counts] = await Promise.all([
-    getDocQuestions(category),
-    // Problem rows only exist to carry progress; they mirror the document (see lib/docs/store.js)
+  // The questions come from src/data/question-data.js. The database rows only carry progress; they are brought up to date
+  // with the file first (lib/questions/sync.js, once per server start).
+  await ensureQuestionsSynced();
+  const topics = getQuestionTopics(category);
+  const [rows, stats, ads, counts] = await Promise.all([
     prisma.problem.findMany({ where: { published: true, topic: topicCategoryWhere(category) }, select: { id: true, slug: true } }),
     getUserStats(null, category), // the totals only; the visitor's own numbers come from the browser
     getLiveAds(), // the sponsor banners show on every category (AI/ML, HR, SQL and Core)

@@ -20,8 +20,8 @@ export default clerkMiddleware(async (auth, req) => {
   return NextResponse.redirect(login);
 });
 
-// Runs only where the SERVER needs the signed-in user. Public cacheable pages (question lists, question pages, docs
-// pages, interview experiences, terms, privacy, home, sitemap, robots, opengraph-image, badge) are excluded.
+// Runs only where the SERVER needs the signed-in user. Public cacheable pages (question lists, question pages,
+// interview experiences, terms, privacy, home, sitemap, robots, opengraph-image, badge) are excluded.
 export const config = {
   matcher: [
     '/pricing',
@@ -37,9 +37,6 @@ export const config = {
     '/login/:path*',
     '/register/:path*',
     '/user/:username',
-    // The admin editor for the question documents needs the signed-in user on the server
-    '/docs/:category',
-    '/docs/:category/:tab/edit',
     '/api/:path*',
     '/trpc/:path*',
     // Server actions are POSTed to the page they were called from and call auth(), so the proxy must run for them.

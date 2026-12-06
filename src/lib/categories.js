@@ -3,11 +3,10 @@
 //   hr   -> /problems/hr
 //   sql  -> /problems/sql
 //   core -> /problems/core (core CS subjects: Java, DBMS, CN and OS)
-// All of them work the same way: the admin writes one document per category at /docs/<category>, each tab of it is a
-// topic, and every Heading 2 is a question. A topic belongs to HR when its slug is "hr" or starts with "hr-", to SQL
-// when it is "sql" or starts with "sql-", to Core when it is "core" or starts with "core-", and to AI otherwise
-// (the doc code makes sure AI slugs never look like HR/SQL/Core).
-// For Core, make one tab per subject (Java, DBMS, CN, OS) at /docs/core. Their slugs become core-java, core-dbms, ...
+// All of them work the same way: the questions are written in src/data/question-data.js, one list of topics per
+// category. A topic belongs to HR when its slug is "hr" or starts with "hr-", to SQL when it is "sql" or starts with
+// "sql-", to Core when it is "core" or starts with "core-", and to AI otherwise (lib/questions/data.js adds the prefix
+// by itself, so in the data file just write the name). For Core, make one topic per subject (Java, DBMS, CN, OS).
 const hasPrefix = (slug, p) => slug === p || String(slug ?? '').startsWith(`${p}-`);
 
 export const CATEGORIES = {
@@ -60,9 +59,6 @@ export function topicCategoryWhere(category) {
   if (category === 'ai') return { NOT: [is('hr'), is('sql'), is('core')] };
   return undefined;
 }
-
-/** The document tab for a topic, e.g. /docs/ai/python-basics */
-export const docHref = (topicSlug) => `/docs/${categoryOf(topicSlug)}/${topicSlug}`;
 
 /**
  * Where a question lives. Questions have no page of their own (there is no answer to show), so this is the list page

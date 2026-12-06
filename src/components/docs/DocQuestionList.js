@@ -1,8 +1,7 @@
-import Link from 'next/link';
 import { CATEGORIES } from '@/lib/categories';
 import DifficultyBadge from '@/components/DifficultyBadge';
 import DownloadPdf from './DownloadPdf';
-import { AdminOnly, AskedCell, CompaniesCell, DoneCount, InsightsLine, QuestionPopover, RowTick, TopicChips, TopicSection } from './ListState';
+import { AskedCell, CompaniesCell, DoneCount, InsightsLine, QuestionPopover, RowTick, TopicChips, TopicSection } from './ListState';
 
 // The list on /problems, /problems/hr, /problems/sql and /problems/core: topics (the tabs of the document) with their
 // questions one under another, and three columns beside each question: Company, Asked (%) and Level.
@@ -18,11 +17,6 @@ export default function DocQuestionList({ category, topics, idBySlug }) {
       <div className="rounded-2xl border border-dashed border-line bg-surface p-8 text-center">
         <p className="font-medium">No questions yet.</p>
         <p className="mt-1 text-sm text-muted">{CATEGORIES[category].label.trim()} questions are being added.</p>
-        <AdminOnly>
-          <Link href={`/docs/${category}`} prefetch={false} className="mt-4 inline-block rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-ink">
-            Add the first questions
-          </Link>
-        </AdminOnly>
       </div>
     );
   }
@@ -63,7 +57,7 @@ export default function DocQuestionList({ category, topics, idBySlug }) {
                   <li key={q.id} id={q.id} className="flex scroll-mt-28 items-center gap-3 border-b border-line px-4 py-2.5 last:border-b-0 hover:bg-surface-2/40">
                     <span className="w-7 shrink-0 text-right text-xs tabular-nums text-muted">{i + 1}</span>
                     <div className="min-w-0 flex-1">
-                      <QuestionPopover slug={q.id} title={q.title} difficulty={q.difficulty} pro={q.pro} />
+                      <QuestionPopover slug={q.id} title={q.title} difficulty={q.difficulty} pro={q.pro} hasAnswer={q.hasAnswer} />
                       {/* Narrow lists: the level, and the two Pro values, go on one line under the question */}
                       {q.difficulty && <span className="mt-1 inline-block @xl:hidden"><DifficultyBadge difficulty={q.difficulty} plain /></span>}
                       <InsightsLine slug={q.id} />

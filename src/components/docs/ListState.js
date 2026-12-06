@@ -12,6 +12,7 @@ import { Lock } from '@/components/icons';
 import DifficultyBadge from '@/components/DifficultyBadge';
 import { ProBadge } from '@/components/ProBadge';
 import RowCheck from './RowCheck';
+import AnswerView from './AnswerView';
 
 // The question lists (/problems, /problems/hr, /problems/sql, /problems/core) are CACHED pages that are identical for
 // every visitor. Everything that depends on WHO is looking (ticks, progress, Pro insights, admin links) is loaded here,
@@ -136,7 +137,7 @@ const HOVER_DELAY = 350; // ms the mouse has to rest on a question before the po
 const QUIET_AFTER_CLOSE = 700; // ms after a pop-up closes in which hovering opens nothing: the row under the mouse "re-enters" when it goes away
 let closedAt = 0; // shared by every row
 
-export function QuestionPopover({ slug, title, difficulty = null, pro = false }) {
+export function QuestionPopover({ slug, title, difficulty = null, pro = false, hasAnswer = false }) {
   const { state } = useListState();
   const ins = insightsFor(state, slug);
   const [open, setOpen] = useState(false);
@@ -175,6 +176,8 @@ export function QuestionPopover({ slug, title, difficulty = null, pro = false })
       </button>
       {open && (
         <QuestionModal
+          id={slug}
+          hasAnswer={hasAnswer}
           title={title}
           difficulty={difficulty}
           pro={pro}
@@ -190,7 +193,7 @@ export function QuestionPopover({ slug, title, difficulty = null, pro = false })
   );
 }
 
-function QuestionModal({ title, difficulty, pro, ins, returnRef, onClose }) {
+function QuestionModal({ id, hasAnswer, title, difficulty, pro, ins, returnRef, onClose }) {
   const [shown, setShown] = useState(false); // drives the fade / scale-in
   const closeBtn = useRef(null);
   const titleId = useId();
@@ -230,7 +233,7 @@ function QuestionModal({ title, difficulty, pro, ins, returnRef, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`relative w-full max-w-md rounded-3xl border border-line bg-surface p-5 shadow-2xl transition-all duration-200 sm:p-6 ${shown ? 'translate-y-0 scale-100' : 'translate-y-3 scale-95'}`}
+        className={`relative my-auto w-full max-w-xl rounded-3xl border border-line bg-surface p-5 shadow-2xl transition-all duration-200 sm:p-6 ${shown ? 'translate-y-0 scale-100' : 'translate-y-3 scale-95'}`}
       >
         <button
           ref={closeBtn}
@@ -299,6 +302,8 @@ function QuestionModal({ title, difficulty, pro, ins, returnRef, onClose }) {
             </Link>
           </div>
         )}
+
+        <AnswerView id={id} hasAnswer={hasAnswer} />
       </div>
     </div>,
     document.body,
@@ -352,11 +357,6 @@ function ChipRow({ topics, total, basePath, category, selected, onSelect }) {
           </Link>
         );
       })}
-      <AdminOnly>
-        <Link href={`/docs/${category}`} prefetch={false} className="ml-auto rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">
-          Edit questions
-        </Link>
-      </AdminOnly>
     </div>
   );
 }
