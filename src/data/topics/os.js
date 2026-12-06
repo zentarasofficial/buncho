@@ -2,7 +2,7 @@
 // Question format: see the template at the top of ../question-data.js
 // This PDF has no difficulty, "asked %" or Pro data. `level` is my own judgement; `asked` is omitted; `companies` is empty. Edit as needed.
 
-export const os = {
+export const operatingSystems = {
   name: 'Operating Systems',
   slug: 'os',
   questions: [

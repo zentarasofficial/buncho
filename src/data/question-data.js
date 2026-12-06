@@ -2,8 +2,8 @@ import { ragVectorDb } from './topics/rag-vector-db';
 import { aiAgents } from './topics/ai-agents';
 import { computerNetworks } from './topics/cn';
 import { dbms } from './topics/dbms';
-import {java} from './topics/java';
-import {os} from './topics/os';
+import {javaCore} from './topics/java';
+import {operatingSystems} from './topics/os';
 import {aiSystemDesign} from './topics/ai-system-design';
 import {deepLearning} from './topics/deep-learning';
 import {embeddings} from './topics/embeddings';
@@ -19,5 +19,5 @@ export const questionData = {
   ai: [statisticsMath, pythonForAiMl, mlFundamentals, deepLearning,fineTuning, fastapi,generativeAiLlms, embeddings, ragVectorDb, aiAgents, aiSystemDesign],
   hr: [hrInterview],
   sql: [],
-  core: [computerNetworks, dbms, java, os],
+  core: [computerNetworks, dbms, javaCore, operatingSystems],
 };
