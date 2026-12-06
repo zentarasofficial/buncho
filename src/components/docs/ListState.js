@@ -7,7 +7,7 @@ import { useSearchParams } from 'next/navigation';
 import { useViewer } from '@/components/ViewerProvider';
 import { ProgressCard } from '@/components/ProblemStats';
 import PacePlanner from '@/components/PacePlanner';
-import { Companies, Frequency, InsightsInline } from '@/components/Insights';
+import { Companies, Frequency, InsightsInline, LockMark } from '@/components/Insights';
 import { Lock } from '@/components/icons';
 import DifficultyBadge from '@/components/DifficultyBadge';
 import { ProBadge } from '@/components/ProBadge';
@@ -218,6 +218,7 @@ function QuestionModal({ id, hasAnswer, title, difficulty, pro, ins, returnRef, 
   }, []);
 
   const label = 'text-[0.7rem] font-semibold uppercase tracking-wider text-muted';
+  const tile = 'rounded-2xl bg-surface-2 p-3.5';
   const asked = ins?.a;
 
   return createPortal(
@@ -232,7 +233,7 @@ function QuestionModal({ id, hasAnswer, title, difficulty, pro, ins, returnRef, 
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`relative my-auto w-full max-w-2xl rounded-3xl border border-line bg-surface p-4 shadow-2xl transition-all duration-200 sm:p-5 ${shown ? 'translate-y-0 scale-100' : 'translate-y-3 scale-95'}`}
+        className={`relative my-auto w-full max-w-xl rounded-3xl border border-line bg-surface p-5 shadow-2xl transition-all duration-200 sm:p-6 ${shown ? 'translate-y-0 scale-100' : 'translate-y-3 scale-95'}`}
       >
         <button
           ref={closeBtn}
@@ -250,48 +251,53 @@ function QuestionModal({ id, hasAnswer, title, difficulty, pro, ins, returnRef, 
           <span className={label}>Interview question</span>
           {pro && <ProBadge />}
         </div>
-        <h3 id={titleId} className="mt-1.5 text-balance pr-6 text-base font-semibold leading-snug sm:text-lg">{title}</h3>
+        <h3 id={titleId} className="mt-2 text-balance pr-6 text-lg font-semibold leading-snug sm:text-xl">{title}</h3>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl bg-surface-2 px-3.5 py-2.5">
-          <div className="flex items-center gap-2">
-            <span className={label}>Level</span>
-            <span className="text-sm">{difficulty ? <DifficultyBadge difficulty={difficulty} /> : <span className="text-muted">Not set</span>}</span>
+        <div className="mt-5 grid grid-cols-2 gap-3">
+          <div className={tile}>
+            <p className={label}>Level</p>
+            <div className="mt-2 text-sm">{difficulty ? <DifficultyBadge difficulty={difficulty} /> : <span className="text-muted">Not set</span>}</div>
           </div>
-          {ins && (
-            <div className="flex items-center gap-2">
-              <span className={label}>Asked</span>
-              {asked === null || asked === undefined ? (
+          <div className={tile}>
+            <p className={label}>Asked</p>
+            <div className="mt-2">
+              {!ins ? (
+                <LockMark linkLock />
+              ) : asked === null || asked === undefined ? (
                 <span className="text-sm text-muted">No data yet</span>
               ) : (
                 <>
-                  <span className="text-sm font-semibold tabular-nums">{asked}%</span>
-                  <span aria-hidden="true" className="h-1.5 w-16 overflow-hidden rounded-full bg-line/70">
+                  <p className="text-xl font-semibold leading-none tabular-nums">{asked}%</p>
+                  <span aria-hidden="true" className="mt-2 block h-1.5 overflow-hidden rounded-full bg-line/70">
                     <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.min(100, Math.max(0, asked))}%` }} />
                   </span>
                 </>
               )}
             </div>
-          )}
+          </div>
         </div>
 
-        {ins ? (
-          <div className="mt-2 flex flex-wrap items-center gap-1.5 rounded-2xl bg-surface-2 px-3.5 py-2.5">
-            <span className={`${label} mr-1`}>Companies</span>
-            {ins.c.length ? (
-              ins.c.map((n) => (
-                <span key={n} className="rounded-lg border border-line bg-surface px-2 py-0.5 text-xs font-medium">{n}</span>
-              ))
+        <div className={`${tile} mt-3`}>
+          <p className={label}>Companies that asked it</p>
+          <div className="mt-2">
+            {!ins ? (
+              <LockMark linkLock />
+            ) : ins.c.length ? (
+              <span className="flex flex-wrap gap-1.5">
+                {ins.c.map((n) => (
+                  <span key={n} className="rounded-lg border border-line bg-surface px-2 py-1 text-xs font-medium">{n}</span>
+                ))}
+              </span>
             ) : (
               <span className="text-sm text-muted">No data yet</span>
             )}
           </div>
-        ) : (
-          <div className="mt-2 flex items-center justify-between gap-3 rounded-2xl border border-line px-3.5 py-2">
-            <p className="flex min-w-0 items-center gap-1.5 text-xs leading-snug text-muted">
-              <Lock width={12} height={12} className="shrink-0" />
-              How often it is asked and which companies ask it.
-            </p>
-            <Link href="/pricing" prefetch={false} className="inline-flex h-8 shrink-0 items-center rounded-full bg-ink px-3.5 text-xs font-semibold text-bg transition-opacity hover:opacity-90">
+        </div>
+
+        {!ins && (
+          <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-line p-3.5">
+            <p className="text-xs leading-snug text-muted">See how often this is asked and which companies ask it.</p>
+            <Link href="/pricing" prefetch={false} className="inline-flex h-9 shrink-0 items-center rounded-full bg-ink px-4 text-sm font-semibold text-bg transition-opacity hover:opacity-90">
               See Pro plans
             </Link>
           </div>
