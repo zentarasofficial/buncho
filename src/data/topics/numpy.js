@@ -481,5 +481,530 @@ print(new_arr)  # [100 2 3 4]`,
         ],
       },
     },
+    {
+      title: 'What is the difference between *, np.dot() and @ in NumPy?',
+      level: 'MEDIUM',
+      asked: 71,
+      companies: ['NVIDIA', 'Genpact', 'Cognizant', 'Goldman Sachs', 'PwC', 'Infosys'],
+      answer: {
+        summary: '* is element-wise multiplication; np.dot() and @ do matrix multiplication (dot product for 1D arrays).',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `a = np.array([[1, 2], [3, 4]])
+b = np.array([[5, 6], [7, 8]])
+
+print(a * b)         # [[ 5 12]
+                     #  [21 32]]   element-wise
+print(a @ b)         # [[19 22]
+                     #  [43 50]]   matrix multiplication
+print(np.dot(a, b))  # same as a @ b for 2D arrays`,
+          },
+          { type: 'tip', text: 'For matrix multiplication the inner dimensions must match: (m, n) @ (n, p) gives (m, p). Prefer @ in modern code because it is clearer.' },
+        ],
+      },
+    },
+    {
+      title: 'What does np.where() do?',
+      level: 'MEDIUM',
+      asked: 36,
+      companies: ['Mphasis', 'Bosch', 'Goldman Sachs', 'Zensar'],
+      answer: {
+        summary: 'With three arguments it picks values by condition (like a vectorized if-else); with one argument it returns the indices where the condition is True.',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `arr = np.array([10, 25, 3, 40])
+
+print(np.where(arr > 20, 1, 0))   # [0 1 0 1]
+print(np.where(arr > 20))         # (array([1, 3]),)  -> indices`,
+          },
+          { type: 'tip', text: 'Use np.where(cond, x, y) instead of looping with if-else. It is the standard way to apply a condition across a whole array.' },
+        ],
+      },
+    },
+    {
+      title: 'How do you find the index of the maximum or minimum value?',
+      level: 'EASY',
+      asked: 32,
+      companies: ['SAP', 'KPMG', 'Genpact', 'Goldman Sachs', 'Cyient', 'Infosys', 'Cognizant'],
+      answer: {
+        summary: 'Use np.argmax() and np.argmin(); they return the index, not the value.',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `arr = np.array([10, 40, 20, 50, 30])
+
+print(np.argmax(arr))  # 3
+print(np.argmin(arr))  # 0`,
+          },
+          { type: 'tip', text: 'If the max appears more than once, argmax returns the first occurrence. For 2D arrays use the axis argument.' },
+        ],
+      },
+    },
+    {
+      title: 'What is the axis parameter in NumPy?',
+      level: 'MEDIUM',
+      asked: 32,
+      companies: ['Bosch', 'Genpact', 'Cyient', 'PwC', 'Hexaware', 'Intel'],
+      answer: {
+        summary: 'axis tells NumPy which dimension to operate along. axis=0 works down the rows (per column); axis=1 works across the columns (per row).',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `arr = np.array([[1, 2, 3],
+                [4, 5, 6]])
+
+print(arr.sum(axis=0))   # [5 7 9]   column sums
+print(arr.sum(axis=1))   # [ 6 15]   row sums
+print(arr.mean(axis=0))  # [2.5 3.5 4.5]`,
+          },
+          { type: 'tip', text: 'Memory trick: the axis you specify is the one that disappears from the result shape. (2, 3) summed over axis=0 becomes (3,).' },
+        ],
+      },
+    },
+    {
+      title: 'How do you handle NaN (missing) values in NumPy?',
+      level: 'MEDIUM',
+      pro: true,
+      asked: 72,
+      companies: ['Flipkart', 'LTIMindtree', 'Persistent Systems'],
+      answer: {
+        summary: 'Detect with np.isnan(), filter with a mask, or use NaN-safe functions like np.nanmean().',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `arr = np.array([1, np.nan, 3])
+
+print(np.mean(arr))            # nan
+print(np.nanmean(arr))         # 2.0
+print(np.isnan(arr))           # [False  True False]
+print(arr[~np.isnan(arr)])     # [1. 3.]  remove NaNs`,
+          },
+          { type: 'tip', text: 'NaN is not equal to itself, so arr == np.nan never works. Always use np.isnan().' },
+        ],
+      },
+    },
+    {
+      title: 'What is the difference between vstack, hstack and stack?',
+      level: 'EASY',
+      asked: 27,
+      companies: ['Zensar', 'PwC', 'Oracle', 'Hexaware', 'Mphasis'],
+      answer: {
+        summary: 'vstack stacks vertically (adds rows), hstack stacks horizontally (adds columns), and stack joins arrays along a brand new axis.',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+
+print(np.vstack((a, b)))        # [[1 2 3]
+                                #  [4 5 6]]
+print(np.hstack((a, b)))        # [1 2 3 4 5 6]
+print(np.column_stack((a, b)))  # [[1 4]
+                                #  [2 5]
+                                #  [3 6]]`,
+          },
+          { type: 'tip', text: 'concatenate joins along an existing axis, while stack creates a new one, so np.stack((a, b)) has shape (2, 3).' },
+        ],
+      },
+    },
+    {
+      title: 'What is the difference between np.sort() and np.argsort()?',
+      level: 'EASY',
+      asked: 38,
+      companies: ['EY', 'LTIMindtree', 'Siemens', 'Genpact'],
+      answer: {
+        summary: 'np.sort() returns the sorted values; np.argsort() returns the indices that would sort the array.',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `arr = np.array([30, 10, 20])
+
+print(np.sort(arr))     # [10 20 30]
+print(np.argsort(arr))  # [1 2 0]
+print(arr[np.argsort(arr)])  # [10 20 30]`,
+          },
+          { type: 'tip', text: 'argsort is how you sort one array by another, for example sorting names by their scores. For descending order use np.sort(arr)[::-1].' },
+        ],
+      },
+    },
+    {
+      title: 'What are data types (dtype) in NumPy and how do you change them?',
+      level: 'EASY',
+      asked: 59,
+      companies: ['Genpact', 'IBM', 'Cyient'],
+      answer: {
+        summary: 'Every array has one dtype (int32, int64, float64, bool, etc.). Check it with .dtype and convert with .astype().',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `arr = np.array([1.7, 2.9, 3.1])
+
+print(arr.dtype)          # float64
+print(arr.astype(int))    # [1 2 3]   truncates, does not round
+
+small = np.array([1, 2, 3], dtype=np.float32)
+print(small.dtype)        # float32`,
+          },
+          { type: 'tip', text: 'astype always returns a new array. Smaller dtypes save memory but can overflow or lose precision.' },
+        ],
+      },
+    },
+    {
+      title: 'What is boolean indexing and fancy indexing?',
+      level: 'MEDIUM',
+    pro: true,
+      asked: 29,
+      companies: ['Capgemini', 'Microsoft', 'Accenture', 'Google', 'Infosys', 'LTIMindtree'],
+      answer: {
+        summary: 'Boolean indexing selects elements using a True/False mask; fancy indexing selects elements using a list of positions.',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `arr = np.array([10, 20, 30, 40, 50])
+
+print(arr[arr > 25])                   # [30 40 50]
+print(arr[[0, 2, 4]])                  # [10 30 50]
+print(arr[(arr > 15) & (arr < 45)])    # [20 30 40]`,
+          },
+          { type: 'tip', text: 'Combine conditions with & and | (not and / or) and wrap each condition in parentheses. Unlike basic slicing, boolean and fancy indexing return copies, not views.' },
+        ],
+      },
+    },
+    {
+      title: 'How do you transpose an array?',
+      level: 'EASY',
+      asked: 62,
+      companies: ['Wipro', 'TCS', 'Intel'],
+      answer: {
+        summary: 'Use arr.T or np.transpose(arr) to swap rows and columns.',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `arr = np.array([[1, 2, 3],
+                [4, 5, 6]])
+
+print(arr.shape)    # (2, 3)
+print(arr.T.shape)  # (3, 2)
+print(arr.T)
+# [[1 4]
+#  [2 5]
+#  [3 6]]`,
+          },
+          { type: 'tip', text: 'The transpose is a view, not a copy. For arrays with more than two dimensions use np.transpose(arr, axes) or np.swapaxes.' },
+        ],
+      },
+    },
+    {
+      title: 'How do you check how much memory an array uses?',
+      level: 'EASY',
+      pro: true,
+      asked: 52,
+      companies: ['NVIDIA', 'Accenture', 'Hexaware', 'Capgemini', 'Zensar', 'JPMorgan Chase'],
+      answer: {
+        summary: 'itemsize gives bytes per element, and nbytes gives the total bytes (size x itemsize).',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `arr = np.array([1, 2, 3, 4], dtype=np.int32)
+
+print(arr.itemsize)  # 4
+print(arr.nbytes)    # 16`,
+          },
+          { type: 'tip', text: 'This is a good way to demonstrate why NumPy is memory-efficient: a fixed-size dtype per element instead of a full Python object for each number.' },
+        ],
+      },
+    },
+    {
+      title: 'Which statistical functions does NumPy provide?',
+      level: 'EASY',
+      asked: 74,
+      companies: ['Tech Mahindra', 'Genpact', 'Mphasis', 'Adobe', 'IBM'],
+      answer: {
+        summary: 'Common ones are mean, median, std, var, percentile, sum, cumsum and prod.',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `arr = np.array([10, 20, 30, 40, 50])
+
+print(np.median(arr))          # 30.0
+print(np.var(arr))             # 200.0
+print(np.std(arr))             # 14.142135623730951
+print(np.percentile(arr, 75))  # 40.0
+print(np.cumsum(arr))          # [ 10  30  60 100 150]`,
+          },
+          { type: 'tip', text: 'np.std and np.var divide by n by default (population). For the sample version pass ddof=1.' },
+        ],
+      },
+    },
+    {
+      title: 'How do you split an array into parts?',
+      level: 'EASY',
+      asked: 37,
+      companies: ['Wipro', 'Zensar', 'SAP'],
+      answer: {
+        summary: 'Use np.split() for equal parts and np.array_split() when the size does not divide evenly.',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `arr = np.arange(6)
+
+print(np.split(arr, 3))
+# [array([0, 1]), array([2, 3]), array([4, 5])]
+
+print(np.array_split(np.arange(7), 3))
+# [array([0, 1, 2]), array([3, 4]), array([5, 6])]`,
+          },
+          { type: 'tip', text: 'np.split raises an error if the array cannot be divided equally. array_split does not.' },
+        ],
+      },
+    },
+    {
+      title: 'What are np.newaxis, np.expand_dims and np.squeeze?',
+      level: 'MEDIUM',
+      pro: true,
+      asked: 21,
+      companies: ['HCLTech', 'Microsoft', 'Persistent Systems', 'Infosys', 'Capgemini'],
+      answer: {
+        summary: 'newaxis and expand_dims add a dimension of size 1; squeeze removes dimensions of size 1.',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `arr = np.array([1, 2, 3])
+print(arr.shape)                         # (3,)
+
+print(arr[:, np.newaxis].shape)          # (3, 1)
+print(np.expand_dims(arr, axis=0).shape) # (1, 3)
+
+col = arr[:, np.newaxis]
+print(np.squeeze(col).shape)             # (3,)`,
+          },
+          { type: 'tip', text: 'Adding axes is the usual way to make shapes compatible for broadcasting, for example turning a 1D array into a column vector.' },
+        ],
+      },
+    },
+    {
+      title: 'How do you do linear algebra in NumPy (determinant, inverse, eigenvalues)?',
+      level: 'MEDIUM',
+      asked: 73,
+      companies: ['Capgemini', 'Genpact', 'Zensar', 'EY', 'Cyient'],
+      answer: {
+        summary: 'Use the np.linalg module: det, inv, eig, solve and norm.',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `A = np.array([[1, 2], [3, 4]])
+
+print(np.linalg.det(A))   # about -2.0
+print(np.linalg.inv(A))   # about [[-2.   1. ]
+                          #        [ 1.5 -0.5]]
+vals, vecs = np.linalg.eig(A)
+
+# Solve Ax = b
+b = np.array([5, 6])
+print(np.linalg.solve(A, b))  # about [-4.   4.5]`,
+          },
+          { type: 'tip', text: 'Prefer np.linalg.solve(A, b) over np.linalg.inv(A) @ b. It is faster and numerically more stable. Results are floating point, so tiny rounding differences are normal.' },
+        ],
+      },
+    },
+    {
+      title: 'What are universal functions (ufuncs) in NumPy?',
+      level: 'MEDIUM',
+      asked: 51,
+      companies: ['Accenture', 'HCLTech', 'Cyient', 'Flipkart', 'PwC'],
+      answer: {
+        summary: 'Ufuncs are fast, vectorized functions that operate element-by-element on arrays, such as np.add, np.sqrt and np.exp.',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `arr = np.array([1, 4, 9, 16])
+
+print(np.sqrt(arr))                 # [1. 2. 3. 4.]
+print(np.exp(np.array([0, 1])))     # [1.         2.71828183]
+print(np.add(arr, 10))              # [11 14 19 26]
+print(np.add.reduce(arr))           # 30`,
+          },
+          { type: 'tip', text: 'Operators like + and * are ufuncs under the hood, and ufuncs also support broadcasting and methods such as reduce and accumulate.' },
+        ],
+      },
+    },
+    {
+      title: 'How do you count occurrences of each value in an array?',
+      level: 'EASY',
+      asked: 31,
+      companies: ['Mphasis', 'Qualcomm', 'SAP', 'Zensar', 'Capgemini', 'NVIDIA'],
+      answer: {
+        summary: 'Use np.unique(arr, return_counts=True), or np.bincount() for non-negative integers.',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `arr = np.array([1, 2, 2, 3, 3, 3])
+
+values, counts = np.unique(arr, return_counts=True)
+print(values)   # [1 2 3]
+print(counts)   # [1 2 3]
+
+print(np.bincount(arr))  # [0 1 2 3]`,
+          },
+        ],
+      },
+    },
+    {
+      title: 'What is the difference between np.array() and np.asarray()?',
+      level: 'EASY',
+      asked: 72,
+      companies: ['HCLTech', 'Cyient', 'Hexaware', 'Siemens', 'Oracle', 'TCS', 'Bosch'],
+      answer: {
+        summary: 'np.array() copies the data by default; np.asarray() reuses the input if it is already an ndarray of the right dtype.',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `a = np.array([1, 2, 3])
+
+b = np.array(a)     # new copy
+c = np.asarray(a)   # same object, no copy
+
+c[0] = 100
+print(a)            # [100   2   3]
+print(c is a)       # True`,
+          },
+          { type: 'tip', text: 'asarray is handy in functions that accept lists or arrays: it converts lists but avoids pointless copies of arrays.' },
+        ],
+      },
+    },
+    {
+      title: 'How do you normalize an array (min-max scaling and z-score)?',
+      level: 'MEDIUM',
+      asked: 32,
+      companies: ['Persistent Systems', 'Wipro', 'Cyient', 'Oracle', 'JPMorgan Chase'],
+      answer: {
+        summary: 'Min-max scales values to 0-1; z-score centers them at mean 0 with standard deviation 1. Both are one-liners thanks to vectorization.',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `arr = np.array([10, 20, 30, 40, 50])
+
+min_max = (arr - arr.min()) / (arr.max() - arr.min())
+print(min_max)   # [0.   0.25 0.5  0.75 1.  ]
+
+z_score = (arr - arr.mean()) / arr.std()
+print(z_score)`,
+          },
+          { type: 'tip', text: 'A very common coding question. Mention that min-max is sensitive to outliers, and watch for division by zero when all values are equal.' },
+        ],
+      },
+    },
+    {
+      title: 'How do you compute cosine similarity between two vectors with NumPy?',
+      level: 'MEDIUM',
+      asked: 52,
+      companies: ['Cognizant', 'Bosch', 'Oracle', 'LTIMindtree', 'IBM'],
+      answer: {
+        summary: 'Divide the dot product of the vectors by the product of their norms.',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+
+cos_sim = np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
+print(cos_sim)  # about 0.9746`,
+          },
+          { type: 'tip', text: 'Relevant to AI roles: embedding search and RAG retrieval rank documents by exactly this score.' },
+        ],
+      },
+    },
+    {
+      title: 'How do you compare two arrays for equality?',
+      level: 'EASY',
+      asked: 73,
+      companies: ['Accenture', 'Infosys', 'Microsoft', 'Capgemini', 'Genpact'],
+      answer: {
+        summary: 'a == b compares element-wise. Use np.array_equal() for exact equality and np.allclose() for floats within a tolerance.',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `a = np.array([1, 2, 3])
+b = np.array([1, 2, 3])
+
+print(a == b)                 # [ True  True  True]
+print(np.array_equal(a, b))   # True
+print(np.allclose(0.1 + 0.2, 0.3))  # True`,
+          },
+          { type: 'tip', text: 'Never compare floats with ==. 0.1 + 0.2 == 0.3 is False because of floating-point rounding, so use allclose.' },
+        ],
+      },
+    },
+    {
+      title: 'How do you reverse an array?',
+      level: 'EASY',
+      asked: 44,
+      companies: ['Tech Mahindra', 'Goldman Sachs', 'Hexaware', 'Genpact', 'Amazon', 'SAP', 'Cyient'],
+      answer: {
+        summary: 'Use slicing with a negative step, arr[::-1], or np.flip().',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `arr = np.array([1, 2, 3, 4, 5])
+
+print(arr[::-1])        # [5 4 3 2 1]
+print(np.flip(arr))     # [5 4 3 2 1]`,
+          },
+          { type: 'tip', text: 'arr[::-1] is a view, so no data is copied.' },
+        ],
+      },
+    },
+    {
+      title: 'How would you show that NumPy is faster than a Python list?',
+      level: 'MEDIUM',
+      asked: 31,
+      companies: ['Zensar', 'LTIMindtree', 'Goldman Sachs'],
+      answer: {
+        summary: 'Time the same operation on a list (with a loop or comprehension) and on an array (vectorized) using timeit.',
+        blocks: [
+          {
+            type: 'code',
+            language: 'python',
+            code: `import numpy as np
+import timeit
+
+n = 1_000_000
+lst = list(range(n))
+arr = np.arange(n)
+
+list_time = timeit.timeit(lambda: [x * 2 for x in lst], number=10)
+np_time = timeit.timeit(lambda: arr * 2, number=10)
+
+print(f"list : {list_time:.3f}s")
+print(f"numpy: {np_time:.3f}s")`,
+          },
+          { type: 'tip', text: 'Exact timings depend on your machine, so run it yourself instead of quoting numbers. NumPy is typically many times faster for this kind of work.' },
+        ],
+      },
+    },
   ],
 };
