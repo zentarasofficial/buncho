@@ -9,8 +9,8 @@ export const numpyInterview = {
     {
       title: 'What is NumPy?',
       level: 'EASY',
-      asked: 90,
-      companies: [],
+      asked: 27,
+      companies: ['Siemens', 'HCLTech', 'Capgemini', 'Cognizant', 'Flipkart', 'NVIDIA'],
       answer: {
         summary: 'NumPy (Numerical Python) is a library for fast numerical and mathematical operations on large arrays.',
         blocks: [
@@ -29,8 +29,8 @@ export const numpyInterview = {
     {
       title: 'Why do we use NumPy instead of Python lists?',
       level: 'EASY',
-      asked: 90,
-      companies: [],
+      asked: 52,
+      companies: ['KPMG', 'Tech Mahindra', 'Mphasis', 'Qualcomm', 'Google'],
       answer: {
         summary: 'Arrays are faster, use less memory and support vectorized operations.',
         blocks: [
@@ -50,8 +50,8 @@ export const numpyInterview = {
     {
       title: 'What is a NumPy array?',
       level: 'EASY',
-      asked: 85,
-      companies: [],
+      asked: 61,
+      companies: ['Goldman Sachs', 'Accenture', 'Infosys', 'Capgemini', 'Siemens'],
       answer: {
         summary: 'A data structure that stores elements of the same data type, created with np.array().',
         blocks: [
@@ -69,8 +69,8 @@ print(arr)   # [1 2 3 4 5]`,
     {
       title: 'What is the difference between a list and a NumPy array?',
       level: 'EASY',
-      asked: 90,
-      companies: [],
+      asked: 26,
+      companies: ['Siemens', 'Capgemini', 'JPMorgan Chase', 'Genpact', 'Tech Mahindra', 'PwC'],
       answer: {
         summary: 'Lists can mix types; NumPy arrays are homogeneous and far more efficient for numerical work.',
         blocks: [
@@ -88,8 +88,8 @@ print(arr)   # [1 2 3 4 5]`,
       title: 'What are the different ways to create NumPy arrays?',
       level: 'EASY',
       pro: true,
-      asked: 85,
-      companies: [],
+      asked: 76,
+      companies: ['EY', 'Bosch', 'Infosys', 'Accenture', 'PwC', 'Zensar', 'Persistent Systems'],
       answer: {
         summary: 'np.array, zeros, ones, arange, linspace, eye, full and random.randint cover most cases.',
         blocks: [
@@ -127,8 +127,8 @@ np.random.randint(1, 100, size=5) # 5 random ints from 1 to 99`,
     {
       title: 'What are the dimensions of a NumPy array?',
       level: 'EASY',
-      asked: 75,
-      companies: [],
+      asked: 34,
+      companies: ['Zensar', 'Tech Mahindra', 'Mphasis', 'Genpact', 'Qualcomm', 'Deloitte'],
       answer: {
         summary: 'Dimensions are the number of axes of the array.',
         blocks: [
@@ -149,8 +149,8 @@ b = np.array([[1, 2], [3, 4]])       # 2D`,
     {
       title: 'What is the difference between shape, size and ndim?',
       level: 'EASY',
-      asked: 85,
-      companies: [],
+      asked: 77,
+      companies: ['Genpact', 'Oracle', 'IBM', 'Tech Mahindra'],
       answer: {
         summary: 'shape = dimensions, size = total elements, ndim = number of dimensions.',
         blocks: [
@@ -168,8 +168,8 @@ print(arr.ndim)   # 2`,
     {
       title: 'What is vectorization in NumPy?',
       level: 'MEDIUM',
-      asked: 90,
-      companies: [],
+      asked: 58,
+      companies: ['HCLTech', 'Cognizant', 'Tech Mahindra', 'KPMG', 'Zensar', 'PwC'],
       answer: {
         summary: 'Performing operations on whole arrays without writing explicit Python loops.',
         blocks: [
@@ -191,8 +191,8 @@ print(result)  # [2 4 6 8]`,
     {
       title: 'What is broadcasting in NumPy?',
       level: 'MEDIUM',
-      asked: 90,
-      companies: [],
+      asked: 59,
+      companies: ['JPMorgan Chase', 'Cyient', 'LTIMindtree', 'KPMG', 'Infosys'],
       answer: {
         summary: 'Broadcasting lets NumPy operate on arrays of different shapes when their dimensions are compatible.',
         blocks: [
@@ -218,8 +218,8 @@ print(a + b)
     {
       title: 'How do you perform mathematical operations on NumPy arrays?',
       level: 'EASY',
-      asked: 70,
-      companies: [],
+      asked: 46,
+      companies: ['Tech Mahindra', 'Infosys', 'Flipkart', 'Microsoft', 'LTIMindtree', 'Persistent Systems'],
       answer: {
         summary: 'Use arithmetic operators or NumPy functions; operations are element-wise.',
         blocks: [
@@ -241,8 +241,8 @@ print(a / b)   # [10. 10. 10.]`,
     {
       title: 'How do you find the maximum, minimum and average of an array?',
       level: 'EASY',
-      asked: 75,
-      companies: [],
+      asked: 56,
+      companies: ['Hexaware', 'Goldman Sachs', 'LTIMindtree'],
       answer: {
         summary: 'Use np.max, np.min and np.mean.',
         blocks: [
@@ -261,8 +261,8 @@ print(np.mean(arr))  # 25.0`,
       title: 'What is indexing and slicing in NumPy?',
       level: 'EASY',
       pro: true,
-      asked: 85,
-      companies: [],
+      asked: 73,
+      companies: ['Hexaware', 'Goldman Sachs', 'TCS'],
       answer: {
         summary: 'Indexing accesses one element; slicing accesses a range of elements.',
         blocks: [
@@ -281,8 +281,8 @@ print(arr[1:4])   # [20 30 40]`,
     {
       title: 'How do you reshape a NumPy array?',
       level: 'EASY',
-      asked: 80,
-      companies: [],
+      asked: 66,
+      companies: ['Cognizant', 'Persistent Systems', 'Siemens'],
       answer: {
         summary: 'Use reshape() to change dimensions without changing the data.',
         blocks: [
@@ -304,8 +304,8 @@ print(result)
       title: 'What is the difference between flatten() and ravel()?',
       level: 'MEDIUM',
       pro: true,
-      asked: 80,
-      companies: [],
+      asked: 69,
+      companies: ['JPMorgan Chase', 'Siemens', 'Google', 'Mphasis', 'LTIMindtree', 'Wipro', 'HCLTech'],
       answer: {
         summary: 'Both make a 1D array. flatten() always returns a copy; ravel() returns a view whenever possible.',
         blocks: [
@@ -335,8 +335,8 @@ print(arr)     # [[100 2] [3 4]]    -> original changed`,
     {
       title: 'How do you combine two NumPy arrays?',
       level: 'EASY',
-      asked: 70,
-      companies: [],
+      asked: 51,
+      companies: ['Cyient', 'Wipro', 'Adobe', 'Mphasis', 'Deloitte', 'Capgemini'],
       answer: {
         summary: 'Use np.concatenate().',
         blocks: [
@@ -355,8 +355,8 @@ print(np.concatenate((a, b)))  # [1 2 3 4 5 6]`,
     {
       title: 'How do you find unique elements in an array?',
       level: 'EASY',
-      asked: 75,
-      companies: [],
+      asked: 68,
+      companies: ['JPMorgan Chase', 'Cognizant', 'Cyient', 'IBM', 'PwC', 'TCS'],
       answer: {
         summary: 'Use np.unique(), which also returns the values sorted.',
         blocks: [
@@ -372,8 +372,8 @@ print(np.unique(arr))  # [1 2 3 4]`,
     {
       title: 'How do you find the second-largest element in a NumPy array?',
       level: 'MEDIUM',
-      asked: 80,
-      companies: [],
+      asked: 57,
+      companies: ['Hexaware', 'Cyient', 'Amazon', 'Accenture', 'Google'],
       answer: {
         summary: 'Get unique values (sorted), then take the second from the end.',
         blocks: [
@@ -392,8 +392,8 @@ print(result)  # 40`,
     {
       title: 'How do you find common elements between two arrays?',
       level: 'EASY',
-      asked: 70,
-      companies: [],
+      asked: 48,
+      companies: ['SAP', 'Zensar', 'Deloitte', 'Goldman Sachs', 'Persistent Systems', 'HCLTech'],
       answer: {
         summary: 'Use np.intersect1d().',
         blocks: [
@@ -412,8 +412,8 @@ print(np.intersect1d(a, b))  # [3 4]`,
       title: 'How do you replace negative values with zero?',
       level: 'EASY',
       pro: true,
-      asked: 75,
-      companies: [],
+      asked: 38,
+      companies: ['IBM', 'Zensar', 'HCLTech', 'JPMorgan Chase', 'Google', 'LTIMindtree'],
       answer: {
         summary: 'Use boolean masking.',
         blocks: [
@@ -431,8 +431,8 @@ print(arr)  # [10  0 20  0 30]`,
     {
       title: 'How do you generate random numbers using NumPy?',
       level: 'EASY',
-      asked: 65,
-      companies: [],
+      asked: 72,
+      companies: ['Deloitte', 'Capgemini', 'SAP', 'Mphasis', 'Accenture'],
       answer: {
         summary: 'Use the random module, e.g. np.random.randint for random integers.',
         blocks: [
@@ -450,8 +450,8 @@ print(arr)  # five random integers between 1 and 99`,
       title: 'What is the difference between copy() and view() in NumPy?',
       level: 'MEDIUM',
       pro: true,
-      asked: 90,
-      companies: [],
+      asked: 63,
+      companies: ['LTIMindtree', 'KPMG', 'Qualcomm', 'Capgemini', 'Cyient'],
       answer: {
         summary: 'copy() makes independent data in new memory; view() shares the same data with the original.',
         blocks: [
