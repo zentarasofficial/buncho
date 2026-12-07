@@ -3,7 +3,7 @@
 // If your template in ../question-data.js uses a different block type or field names, rename them here.
 
 export const numpyInterview = {
-  name: 'NumPy Interview Questions',
+  name: 'NumPy',
   slug: 'numpy',
   questions: [
     {
