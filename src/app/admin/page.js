@@ -36,6 +36,12 @@ const ICONS = {
       <path d="M4 22v-7" />
     </>
   ),
+    email: (
+    <>
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="M22 7l-10 6L2 7" />
+    </>
+  ),
 };
 
 function Icon({ name }) {
@@ -94,6 +100,13 @@ export default async function AdminHomePage() {
       text: 'Problems users report in questions, plus Pro plan and payment issues.',
       stat: waiting ? `${n(waiting)} waiting for review` : 'Nothing waiting',
       attention: waiting > 0,
+    },
+    {
+      href: '/admin/email',
+      icon: 'email',
+      title: 'Send email',
+      text: 'Write an email and send it to any user, with Cc and Bcc.',
+      stat: 'Compose',
     },
   ];
 
