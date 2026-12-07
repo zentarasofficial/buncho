@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useState } from 'react';
 import { sendAdminEmail } from './actions';
+import { EMAIL_TEMPLATES } from './templates';
 
 const field =
   'mt-1.5 w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm outline-none transition-colors placeholder:text-muted/70 focus:border-accent disabled:opacity-60';
@@ -19,6 +20,7 @@ export default function EmailForm({ ready }) {
   const [replyTo, setReplyTo] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [templateId, setTemplateId] = useState('');
 
   const [q, setQ] = useState('');
   const [results, setResults] = useState([]);
@@ -33,6 +35,7 @@ export default function EmailForm({ ready }) {
       setReplyTo('');
       setSubject('');
       setMessage('');
+      setTemplateId('');
     }
   }, [state]);
 
@@ -61,6 +64,13 @@ export default function EmailForm({ ready }) {
 
   const count = new Set([...split(to), ...split(cc), ...split(bcc)]).size;
 
+  const applyTemplate = (t) => {
+    if (message.trim() && !window.confirm('Replace the current subject and message with this draft?')) return;
+    setSubject(t.subject);
+    setMessage(t.message);
+    setTemplateId(t.id);
+  };
+
   const onSubmit = (e) => {
     if (!window.confirm(`Send this email to ${count} ${count === 1 ? 'person' : 'people'}?`)) e.preventDefault();
   };
@@ -69,6 +79,27 @@ export default function EmailForm({ ready }) {
 
   return (
     <form action={formAction} onSubmit={onSubmit} className="mt-6 space-y-5 rounded-3xl border border-line bg-surface p-5 sm:p-6">
+      {/* Ready-made drafts */}
+      <div>
+        <p className={label}>Start from a draft</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {EMAIL_TEMPLATES.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => applyTemplate(t)}
+              aria-pressed={templateId === t.id}
+              className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                templateId === t.id ? 'border-accent bg-accent-soft text-accent' : 'border-line hover:border-accent hover:text-accent'
+              }`}
+            >
+              {t.name}
+            </button>
+          ))}
+        </div>
+        <p className={hint}>Fills the subject and message. You can edit them before sending.</p>
+      </div>
+
       {/* Find a user */}
       <div>
         <label htmlFor="find" className={label}>Find a user</label>
