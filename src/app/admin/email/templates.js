@@ -15,7 +15,7 @@ We hope you enjoy the additional features. If there's any feature you'd like us 
 Thanks for being part of Buncho!
 
 Best,
-Team Buncho`,
+Buncho`,
   },
   {
     id: 'pro-expiring',
@@ -32,7 +32,7 @@ Have suggestions for new features? We'd love to hear from you. We're always open
 Thanks for being part of Buncho!
 
 Best,
-Team Buncho`,
+Buncho`,
   },
   {
     id: 'pro-expired',
@@ -49,6 +49,6 @@ Don't miss out on your favourite Pro features! Renew your subscription today to 
 Have suggestions or ideas for new features? We'd love to hear from you!
 
 Thanks,
-Team Buncho`,
+Buncho`,
   },
 ];
