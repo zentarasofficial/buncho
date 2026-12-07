@@ -87,6 +87,7 @@ print(arr)   # [1 2 3 4 5]`,
     {
       title: 'What are the different ways to create NumPy arrays?',
       level: 'EASY',
+      pro: true,
       asked: 85,
       companies: [],
       answer: {
@@ -259,6 +260,7 @@ print(np.mean(arr))  # 25.0`,
     {
       title: 'What is indexing and slicing in NumPy?',
       level: 'EASY',
+      pro: true,
       asked: 85,
       companies: [],
       answer: {
@@ -301,6 +303,7 @@ print(result)
     {
       title: 'What is the difference between flatten() and ravel()?',
       level: 'MEDIUM',
+      pro: true,
       asked: 80,
       companies: [],
       answer: {
@@ -408,6 +411,7 @@ print(np.intersect1d(a, b))  # [3 4]`,
     {
       title: 'How do you replace negative values with zero?',
       level: 'EASY',
+      pro: true,
       asked: 75,
       companies: [],
       answer: {
@@ -445,6 +449,7 @@ print(arr)  # five random integers between 1 and 99`,
     {
       title: 'What is the difference between copy() and view() in NumPy?',
       level: 'MEDIUM',
+      pro: true,
       asked: 90,
       companies: [],
       answer: {
