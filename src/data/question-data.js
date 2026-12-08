@@ -15,9 +15,9 @@ import {mlFundamentals} from './topics/ml-fundamentals';
 import {pythonForAiMl} from './topics/python-for-ai-ml';
 import {statisticsMath} from './topics/statisticsMath';
 import {numpyInterview} from './topics/numpy';
-
+import {pandasInterview} from './topics/pandas';
 export const questionData = {
-  ai: [statisticsMath, pythonForAiMl,numpyInterview, mlFundamentals, deepLearning,fineTuning, fastapi,generativeAiLlms, embeddings, ragVectorDb, aiAgents, aiSystemDesign],
+  ai: [statisticsMath, pythonForAiMl,numpyInterview,pandasInterview, mlFundamentals, deepLearning,fineTuning, fastapi,generativeAiLlms, embeddings, ragVectorDb, aiAgents, aiSystemDesign],
   hr: [hrInterview],
   sql: [],
   core: [computerNetworks, dbms, javaCore, operatingSystems],
