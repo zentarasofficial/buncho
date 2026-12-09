@@ -175,6 +175,32 @@ export async function getQuote({ userId = null, code = '', currency = 'INR' } = 
   };
 }
 
+/**
+ * The promo code to show in the top banner, or null. Only codes the admin ticked "Show in the top banner" for,
+ * that are switched on, already started, not expired and not fully used. If several qualify, the newest wins.
+ */
+export async function getBannerCode() {
+  try {
+    const now = new Date();
+    const rows = await prisma.discountCode.findMany({
+      where: {
+        active: true,
+        showBanner: true,
+        AND: [
+          { OR: [{ startsAt: null }, { startsAt: { lte: now } }] },
+          { OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] },
+        ],
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 10,
+    });
+    return rows.find((r) => r.maxRedemptions == null || r.redeemedCount < r.maxRedemptions) ?? null;
+  } catch (err) {
+    console.error('[pricing] could not read banner code', err);
+    return null;
+  }
+}
+
 /** Price in rupees to show on upgrade buttons around the app (includes any live site-wide offer). */
 export async function getProPriceInr() {
   const q = await getQuote();

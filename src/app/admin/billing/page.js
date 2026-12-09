@@ -6,7 +6,7 @@ import { isAdmin } from '@/lib/admin';
 import { CODE_CURRENCIES, OFFER_TYPES, USD_MIN_CENTS, describeDeal, getBillingSettings, monthsLabel } from '@/lib/pricing';
 import { formatMoney } from '@/lib/money';
 import PendingButton from '@/components/PendingButton';
-import { createCode, deleteCode, saveSettings, toggleCode, updateCode } from './actions';
+import { createCode, deleteCode, saveSettings, toggleBanner, toggleCode, updateCode } from './actions';
 
 export const metadata = { title: 'Pricing and offers' };
 export const dynamic = 'force-dynamic';
@@ -298,6 +298,19 @@ export default async function AdminBillingPage({ searchParams }) {
               <label htmlFor="note" className={label}>Note for you (optional)</label>
               <input id="note" name="note" maxLength={120} defaultValue={editing?.note ?? ''} className={`${input} mt-1.5`} />
             </div>
+            <div className="rounded-xl border border-line bg-surface-2/30 p-4 sm:col-span-2 lg:col-span-4">
+              <label className="flex items-center gap-2.5 text-sm font-semibold">
+                <input type="checkbox" name="showBanner" defaultChecked={editing?.showBanner ?? false} className="h-4 w-4 accent-accent" />
+                Also show this code in the banner at the top of the site
+              </label>
+              <p className="mt-1 text-xs text-muted">
+                The banner shows the headline, the code (with a copy button), the discounted price and a countdown to the expiry date. It replaces the site-wide offer banner while it is live and disappears when the code expires, is turned off or is fully used. Leave unticked to keep the code private.
+              </p>
+              <div className="mt-3 max-w-md">
+                <label htmlFor="bannerTitle" className={label}>Banner headline (optional)</label>
+                <input id="bannerTitle" name="bannerTitle" maxLength={40} defaultValue={editing?.bannerTitle ?? ''} placeholder="Republic Day Sale" className={`${input} mt-1.5`} />
+              </div>
+            </div>
             <div className="flex items-center gap-3 sm:col-span-2 lg:col-span-4">
               <PendingButton className={primary} pendingLabel={editing ? 'Saving…' : 'Creating…'}>
                 {editing ? 'Save changes' : 'Create code'}
@@ -349,10 +362,19 @@ export default async function AdminBillingPage({ searchParams }) {
                         <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${c.active ? 'bg-accent-soft text-accent' : 'bg-surface-2 text-muted'}`}>
                           {c.active ? 'On' : 'Off'}
                         </span>
+                        {c.showBanner && (
+                          <p className="mt-1">
+                            <span className="rounded-full bg-medium/15 px-2 py-0.5 text-[0.7rem] font-semibold text-medium">In top banner</span>
+                          </p>
+                        )}
                       </td>
                       <td className="py-3">
                         <div className="flex justify-end gap-2">
                           <Link href={`/admin/billing?edit=${c.id}#promo-codes`} scroll={false} className={neutral}>Edit</Link>
+                          <form action={toggleBanner}>
+                            <input type="hidden" name="id" value={c.id} />
+                            <PendingButton className={neutral}>{c.showBanner ? 'Hide from banner' : 'Show in banner'}</PendingButton>
+                          </form>
                           <form action={toggleCode}>
                             <input type="hidden" name="id" value={c.id} />
                             <PendingButton className={neutral}>{c.active ? 'Turn off' : 'Turn on'}</PendingButton>

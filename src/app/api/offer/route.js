@@ -1,4 +1,4 @@
-import { getQuote } from '@/lib/pricing';
+import { getBannerCode, getQuote } from '@/lib/pricing';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,6 +8,43 @@ const usd = (cents) => (cents / 100).toFixed(2);
 
 export async function GET() {
   try {
+    const promo = await getBannerCode();
+
+    // 1) A promo code the admin chose to highlight wins over the site-wide offer
+    if (promo) {
+      const [inr, dollar] = await Promise.all([
+        getQuote({ code: promo.code, currency: 'INR' }),
+        getQuote({ code: promo.code, currency: 'USD' }),
+      ]);
+      const inrOk = inr.source === 'code';
+      const usdOk = dollar.source === 'code';
+      if (inrOk || usdOk) {
+        const endsAt = promo.expiresAt ? new Date(promo.expiresAt).toISOString() : null;
+        return Response.json(
+          {
+            active: true,
+            kind: 'code',
+            key: ['code', promo.code, promo.type, promo.value, promo.bannerTitle, endsAt].join('|'),
+            code: promo.code,
+            name: promo.bannerTitle || '',
+            label: inr.dealLabel || dollar.dealLabel,
+            type: promo.type,
+            dealLabel: inr.dealLabel || dollar.dealLabel,
+            bonusDays: inrOk ? inr.bonusDays : dollar.bonusDays,
+            // null when the code does not work for that currency
+            listInr: inrOk ? Math.round(inr.listPaise / 100) : null,
+            finalInr: inrOk ? Math.round(inr.finalPaise / 100) : null,
+            listUsd: usdOk ? usd(dollar.listPaise) : null,
+            finalUsd: usdOk ? usd(dollar.finalPaise) : null,
+            periodLabel: inr.months === 1 ? '1 month' : `${inr.months} months`,
+            endsAt,
+          },
+          { headers: HEADERS },
+        );
+      }
+    }
+
+    // 2) Otherwise the normal site-wide offer
     const [inr, dollar] = await Promise.all([getQuote({ currency: 'INR' }), getQuote({ currency: 'USD' })]);
 
     if (inr.source !== 'offer') return Response.json({ active: false }, { headers: HEADERS });
@@ -18,6 +55,7 @@ export async function GET() {
     return Response.json(
       {
         active: true,
+        kind: 'offer',
         key: [s.offerType, s.offerValue, s.offerName, s.offerLabel, endsAt].join('|'),
         name: s.offerName || '',
         label: s.offerLabel || inr.dealLabel,

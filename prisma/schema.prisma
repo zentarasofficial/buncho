@@ -273,6 +273,11 @@ model DiscountCode {
   currencies     String    @default("BOTH") // which payment currency it works for: BOTH, INR or USD
   note           String?
   createdAt      DateTime  @default(now())
+
+  
+  // Optional: also show this code in the banner at the top of the site (see OfferBanner)
+  showBanner     Boolean   @default(false)
+  bannerTitle    String? // headline in the banner, e.g. "Republic Day Sale"
 }
 
 // One row per Pro payment attempt. orderId is our own id ("bnc_..."), sent to the gateway as order_id.

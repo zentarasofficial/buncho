@@ -105,6 +105,8 @@ export async function createCode(formData) {
   const maxRedemptions = maxRaw ? Number.parseInt(maxRaw, 10) : null;
   const perUserLimit = int(formData, 'perUserLimit') || 1;
   const note = text(formData, 'note', 120);
+  const showBanner = formData.get('showBanner') === 'on';
+  const bannerTitle = text(formData, 'bannerTitle', 40);
 
   const settings = await prisma.billingSettings.findUnique({ where: { id: 'default' } }).catch(() => null);
   const priceInr = settings?.priceInr ?? 99;
@@ -121,7 +123,7 @@ export async function createCode(formData) {
   let message = null;
   try {
     await prisma.discountCode.create({
-      data: { code, type, value, currencies, startsAt, expiresAt, maxRedemptions, perUserLimit, note: note || null },
+      data: { code, type, value, currencies, startsAt, expiresAt, maxRedemptions, perUserLimit, note: note || null, showBanner, bannerTitle: bannerTitle || null },
     });
   } catch (err) {
     message = err?.code === 'P2002' ? 'That code already exists.' : 'Could not create the code.';
@@ -149,6 +151,8 @@ export async function updateCode(formData) {
   const maxRedemptions = maxRaw ? Number.parseInt(maxRaw, 10) : null;
   const perUserLimit = int(formData, 'perUserLimit') || 1;
   const note = text(formData, 'note', 120);
+  const showBanner = formData.get('showBanner') === 'on';
+  const bannerTitle = text(formData, 'bannerTitle', 40);
 
   const settings = await prisma.billingSettings.findUnique({ where: { id: 'default' } }).catch(() => null);
   const priceInr = settings?.priceInr ?? 99;
@@ -166,7 +170,7 @@ export async function updateCode(formData) {
     // The code text and the used count are left alone on purpose
     await prisma.discountCode.update({
       where: { id },
-      data: { type, value, currencies, startsAt, expiresAt, maxRedemptions, perUserLimit, note: note || null },
+      data: { type, value, currencies, startsAt, expiresAt, maxRedemptions, perUserLimit, note: note || null, showBanner, bannerTitle: bannerTitle || null },
     });
   } catch (err) {
     console.error('[admin billing] update code failed', err);
@@ -186,6 +190,17 @@ export async function toggleCode(formData) {
   await prisma.discountCode.update({ where: { id }, data: { active: !row.active } });
   refreshEverywhere();
   back('saved', `${row.code} is now ${row.active ? 'off' : 'on'}.`);
+}
+
+/** One click in the codes table: show or hide a code in the top banner. */
+export async function toggleBanner(formData) {
+  await requireAdmin();
+  const id = text(formData, 'id', 40);
+  const row = await prisma.discountCode.findUnique({ where: { id } });
+  if (!row) back('error', 'Code not found.');
+  await prisma.discountCode.update({ where: { id }, data: { showBanner: !row.showBanner } });
+  refreshEverywhere();
+  back('saved', `${row.code} is ${row.showBanner ? 'no longer' : 'now'} shown in the top banner.`);
 }
 
 export async function deleteCode(formData) {

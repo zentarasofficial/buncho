@@ -33,6 +33,7 @@ export default function OfferBanner() {
   const [offer, setOffer] = useState(null);
   const [open, setOpen] = useState(false);
   const [now, setNow] = useState(null);
+  const [copied, setCopied] = useState(false);
 
   // Ask the server for the live offer once per page load
   useEffect(() => {
@@ -81,6 +82,15 @@ export default function OfferBanner() {
 
   const left = endMs && now ? split(endMs - now) : null;
   const isDays = offer.type === 'EXTRA_DAYS';
+  const isCode = offer.kind === 'code' && offer.code;
+
+  const copyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(offer.code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
 
   return (
     <div
@@ -118,7 +128,7 @@ export default function OfferBanner() {
           <div className="mx-auto flex max-w-[76rem] flex-wrap items-center justify-center gap-x-3 gap-y-1.5 px-10 py-2.5 sm:gap-x-4 sm:px-14">
             <span className="inline-flex items-center gap-1 rounded-full bg-amber-300 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-950 shadow-sm">
               <Sparkle className="h-3 w-3" />
-              Limited offer
+              {isCode ? 'Promo code' : 'Limited offer'}
             </span>
 
             <p className="text-center text-sm leading-snug">
@@ -131,20 +141,39 @@ export default function OfferBanner() {
                   </>
                 ) : (
                   <>
-                        Pro for {offer.periodLabel} at{' '}
+                    Pro for {offer.periodLabel} at{' '}
+                    {offer.finalInr != null && (
+                      <>
                         <s className="text-white/60">₹{offer.listInr}</s>{' '}
                         <span className="font-bold text-amber-200">₹{offer.finalInr}</span>
-                        {offer.finalUsd && (
-                            <>
-                            <span className="mx-1.5 text-white/40">|</span>
-                            <s className="text-white/60">${offer.listUsd}</s>{' '}
-                            <span className="font-bold text-amber-200">${offer.finalUsd}</span>
-                            </>
-                        )}
-                        </>
+                      </>
+                    )}
+                    {offer.finalInr != null && offer.finalUsd && <span className="mx-1.5 text-white/40">|</span>}
+                    {offer.finalUsd && (
+                      <>
+                        <s className="text-white/60">${offer.listUsd}</s>{' '}
+                        <span className="font-bold text-amber-200">${offer.finalUsd}</span>
+                      </>
+                    )}
+                    {offer.bonusDays > 0 && <> + <span className="font-bold text-amber-200">{offer.bonusDays} bonus days free</span></>}
+                  </>
                 )}
               </span>
             </p>
+
+            {isCode && (
+              <button
+                type="button"
+                onClick={copyCode}
+                title="Copy code"
+                aria-label={`Copy promo code ${offer.code}`}
+                className="inline-flex items-center gap-1.5 rounded-md border border-dashed border-amber-200/70 bg-black/25 px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-amber-100 transition hover:bg-black/40"
+              >
+                <span className="text-[10px] font-semibold uppercase tracking-normal text-white/60">Use code</span>
+                {offer.code}
+                <span className="text-[10px] font-semibold uppercase tracking-normal text-white/70">{copied ? 'Copied!' : 'Copy'}</span>
+              </button>
+            )}
 
             {left && (
               <span className="inline-flex items-center gap-1" aria-label="Time left" role="timer">
@@ -160,7 +189,7 @@ export default function OfferBanner() {
               href="/pricing"
               className="ob-pulse inline-flex items-center gap-1 rounded-full bg-gradient-to-br from-amber-200 via-amber-300 to-amber-500 px-3.5 py-1 text-sm font-bold text-amber-950 shadow-md shadow-black/20 transition hover:brightness-105"
             >
-              Claim offer <span aria-hidden="true">→</span>
+              {isCode ? 'Get Pro' : 'Claim offer'} <span aria-hidden="true">→</span>
             </Link>
           </div>
 
