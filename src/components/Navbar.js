@@ -19,8 +19,9 @@ export default function Navbar() {
   const { loaded, signedIn, isPro, admin, profile: viewerProfile } = useViewer();
   const userId = signedIn;
 
-  const links = [
+   const links = [
     { href: '/problems', label: 'Problems' },
+    { href: '/interview', label: 'Mock Interview' },
     ...(userId
       ? [
           { href: '/dashboard', label: 'Dashboard' },
@@ -30,7 +31,8 @@ export default function Navbar() {
     ...(admin ? [{ href: '/admin', label: 'Admin' }] : []),
   ];
 
-  const menuLinks = [
+   const menuLinks = [
+    { href: '/interview', label: 'Mock Interview' },
     ...(admin ? [{ href: '/admin', label: 'Admin' }] : []),
   ];
 

@@ -20,11 +20,12 @@ export const metadata = buildMetadata({
 const FREE = [
   'Access to the free question bank',
   'Basic progress tracking',
+  '2 AI mock interviews every month',
   'Interview experience overviews: company, rounds and difficulty',
 ];
 
-// Every Pro benefit. The card shows the first SHOWN of them; "See all" opens the rest in a popup.
 const PRO = [
+  { title: 'Unlimited AI mock interviews', desc: 'An AI interviewer that challenges shallow answers, using your resume, the question bank or both, with a detailed performance report. Free users get 2 interviews every month.' },
   { title: 'Full interview experiences', desc: 'Read every round of every experience: all the questions asked, how each round went, and the candidate’s takeaways. Free users only see a short overview.' },
   { title: 'Company-wise question insights', desc: 'See which companies asked each question.' },
   { title: 'Question frequency data', desc: 'How often each question comes up in interviews, so you can start with the ones that matter most.' },

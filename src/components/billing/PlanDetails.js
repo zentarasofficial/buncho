@@ -3,6 +3,7 @@ import { ProBadge } from '@/components/ProBadge';
 import { Check } from '@/components/icons';
 
 const PERKS = [
+  'Unlimited AI mock interviews (resume, question bank or both)',
   'Full interview experiences: every round and every question asked',
   'Pro-only system design and case study questions',
   'Company-wise question insights',

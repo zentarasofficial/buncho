@@ -114,6 +114,7 @@ model User {
   adBookings       AdBooking[]
   // Interview experiences shared by the user (/interview-experiences/new)
   interviewExperiences InterviewExperience[]
+    mockInterviews MockInterview[]
 
   @@index([email])
 }
@@ -434,5 +435,39 @@ model InterviewExperience {
   updatedAt     DateTime @updatedAt
 
   @@index([published, createdAt])
+  @@index([userId, createdAt])
+}
+
+
+enum InterviewSource {
+  RESUME
+  BANK
+  BOTH
+}
+
+enum InterviewStatus {
+  IN_PROGRESS
+  COMPLETED
+}
+
+// AI mock interview. `plan` = the questions, `turns` = the conversation (with hidden per-answer scores),
+// `report` = the final report. `version` stops two tabs from writing over each other.
+model MockInterview {
+  id           String          @id @default(cuid())
+  userId       String
+  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  source       InterviewSource
+  role         String
+  level        String
+  plan         Json
+  meta         Json            @default("{}")
+  turns        Json            @default("[]")
+  report       Json?
+  overallScore Int?
+  version      Int             @default(0)
+  status       InterviewStatus @default(IN_PROGRESS)
+  createdAt    DateTime        @default(now())
+  completedAt  DateTime?
+
   @@index([userId, createdAt])
 }
