@@ -19,9 +19,16 @@ const COLUMNS = [
     links: [
       { href: '/dashboard', label: 'Dashboard' },
       { href: '/dashboard#saved', label: 'Saved problems' },
+      { href: '/report', label: 'Report a problem' },
+    ],
+  },
+  {
+    title: 'Policies',
+    links: [
       { href: '/privacy', label: 'Privacy' },
       { href: '/terms', label: 'Terms' },
-      { href: '/report', label: 'Report a problem' },
+      { href: '/cancellation-refund', label: 'Cancellation and Refund' },
+      { href: '/shipping-exchange', label: 'Shipping and Exchange' },
     ],
   },
   {
@@ -37,7 +44,7 @@ export default function FooterColumns({ brand }) {
   const { signedIn } = useViewer();
   const columns = signedIn ? COLUMNS.filter((c) => c.title !== 'Account') : COLUMNS;
   return (
-    <div className={`grid grid-cols-2 gap-x-6 gap-y-7 sm:gap-y-8 md:gap-10 ${signedIn ? 'md:grid-cols-[1.5fr_repeat(2,1fr)]' : 'md:grid-cols-[1.5fr_repeat(3,1fr)]'}`}>
+    <div className={`grid grid-cols-2 gap-x-6 gap-y-7 sm:gap-y-8 md:gap-10 ${signedIn ? 'md:grid-cols-[1.5fr_repeat(3,1fr)]' : 'md:grid-cols-[1.5fr_repeat(4,1fr)]'}`}>
       <div className="col-span-2 md:col-span-1">{brand}</div>
 
       {columns.map((col) => (

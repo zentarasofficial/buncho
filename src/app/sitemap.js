@@ -8,6 +8,8 @@ export const revalidate = 3600;
 // Bump these when the legal text actually changes, so lastModified stays truthful.
 const TERMS_UPDATED = new Date('2026-10-22');
 const PRIVACY_UPDATED = new Date('2026-10-22');
+const REFUND_UPDATED = new Date('2026-12-09');
+const SHIPPING_UPDATED = new Date('2026-12-09');
 
 export default async function sitemap() {
   const now = new Date();
@@ -28,6 +30,8 @@ export default async function sitemap() {
     { url: `${SITE_URL}/pricing`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/terms`, lastModified: TERMS_UPDATED, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/privacy`, lastModified: PRIVACY_UPDATED, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${SITE_URL}/cancellation-refund`, lastModified: REFUND_UPDATED, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${SITE_URL}/shipping-exchange`, lastModified: SHIPPING_UPDATED, changeFrequency: 'yearly', priority: 0.3 },
   ];
 
   try {
