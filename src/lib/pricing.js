@@ -5,7 +5,7 @@ import { PRO_PERIOD_MONTHS, PRO_PRICE_INR } from './constants';
 export const OFFER_TYPES = {
   PERCENT_OFF: 'Percent off',
   FLAT_OFF: 'Flat ₹ off',
-  EXTRA_DAYS: 'Bonus days free',
+  EXTRA_DAYS: 'Bonus days free', 
 };
 
 export const PRO_PRICE_USD_CENTS = 299;
