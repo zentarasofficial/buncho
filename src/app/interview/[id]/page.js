@@ -22,5 +22,5 @@ export default async function InterviewPage({ params }) {
   }
 
   const turns = (Array.isArray(iv.turns) ? iv.turns : []).map(publicTurn);
-  return <InterviewRoom id={iv.id} role={iv.role} level={LEVELS[iv.level] ?? iv.level} total={Array.isArray(iv.plan) ? iv.plan.length : 0} initialTurns={turns} />;
+    return <InterviewRoom id={iv.id} role={iv.role} level={LEVELS[iv.level] ?? iv.level} total={Array.isArray(iv.plan) ? iv.plan.length : 0} initialTurns={turns} userName={user.name ?? 'You'} />;
 }
