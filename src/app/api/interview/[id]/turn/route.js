@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import { getOrCreateUser } from '@/lib/user';
-import { evaluateAnswer, buildReport, publicTurn } from '@/lib/interview/engine';
+import { evaluateAnswer, buildReport, publicTurn, liveStats } from '@/lib/interview/engine';
 import { MAX_ANSWER_CHARS } from '@/lib/interview/config';
 
 export const dynamic = 'force-dynamic';
@@ -79,7 +79,7 @@ export async function POST(req, { params }) {
     });
     if (saved.count !== 1) return json({ ok: false, error: 'This interview changed in another tab. Reload the page.' }, 409);
 
-    return json({ ok: true, done: false, added: [publicTurn(candidate), publicTurn(next)] });
+        return json({ ok: true, done: false, added: [publicTurn(candidate), publicTurn(next)], live: liveStats(newTurns) });
   } catch (err) {
     console.error('[api/interview/turn]', err);
     return json({ ok: false, error: 'Something went wrong. Please try again.' }, 500);

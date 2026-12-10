@@ -1,7 +1,8 @@
 import { notFound, redirect } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import { getOrCreateUser } from '@/lib/user';
-import { publicTurn } from '@/lib/interview/engine';
+import { liveStats, publicTurn } from '@/lib/interview/engine';
+import { getInterviewQuota } from '@/lib/interview/quota';
 import { LEVELS } from '@/lib/interview/config';
 import InterviewRoom from '@/components/interview/InterviewRoom';
 import ReportView from '@/components/interview/ReportView';
@@ -16,11 +17,30 @@ export default async function InterviewPage({ params }) {
   const iv = await prisma.mockInterview.findFirst({ where: { id, userId: user.id } });
   if (!iv) notFound();
 
+  const rawTurns = Array.isArray(iv.turns) ? iv.turns : [];
+  const level = LEVELS[iv.level] ?? iv.level;
+
   if (iv.status === 'COMPLETED' && iv.report) {
-    const turns = Array.isArray(iv.turns) ? iv.turns.map(publicTurn) : [];
-    return <ReportView interview={{ id: iv.id, role: iv.role, level: LEVELS[iv.level] ?? iv.level, source: iv.source, createdAt: iv.createdAt }} report={iv.report} turns={turns} />;
+    return (
+      <ReportView
+        interview={{ id: iv.id, role: iv.role, level, source: iv.source, createdAt: iv.createdAt }}
+        report={iv.report}
+        turns={rawTurns.map(publicTurn)}
+      />
+    );
   }
 
-  const turns = (Array.isArray(iv.turns) ? iv.turns : []).map(publicTurn);
-    return <InterviewRoom id={iv.id} role={iv.role} level={LEVELS[iv.level] ?? iv.level} total={Array.isArray(iv.plan) ? iv.plan.length : 0} initialTurns={turns} userName={user.name ?? 'You'} />;
+  const quota = await getInterviewQuota(user.id);
+  return (
+    <InterviewRoom
+      id={iv.id}
+      role={iv.role}
+      level={level}
+      total={Array.isArray(iv.plan) ? iv.plan.length : 0}
+      initialTurns={rawTurns.map(publicTurn)}
+      initialLive={liveStats(rawTurns)}
+      credits={{ isPro: quota.isPro, left: quota.left }}
+      userName={user.name ?? 'You'}
+    />
+  );
 }
