@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState, useTransition } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { DIFFICULTIES, DIFFICULTY_LABEL, PROBLEM_TYPES, TYPE_LABEL } from '@/lib/constants';
-import { ChevronDown, Close, Search } from './icons';
+import { Close, Search } from './icons';
 import Popup from './Popup';
 
 const selectCls =
@@ -23,17 +23,6 @@ function SlidersIcon(props) {
       <circle cx="15" cy="6" r="2" />
       <circle cx="9" cy="12" r="2" />
       <circle cx="17" cy="18" r="2" />
-    </svg>
-  );
-}
-
-function TagsIcon(props) {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-      <rect x="3" y="3" width="7" height="7" rx="1.5" />
-      <rect x="14" y="3" width="7" height="7" rx="1.5" />
-      <rect x="3" y="14" width="7" height="7" rx="1.5" />
-      <rect x="14" y="14" width="7" height="7" rx="1.5" />
     </svg>
   );
 }
@@ -58,64 +47,10 @@ function ChipGroup({ label, value, options, onChange }) {
   );
 }
 
-// Phones only: ONE compact button that shows the current topic. It opens a sheet that lists every topic
-// in two columns, so the page does not need rows and rows of chips.
-// items: [{ key, label, count }]. The first item is "All topics" (key '').
-function TopicPicker({ items, value, onPick }) {
-  const current = items.find((i) => i.key === value) ?? items[0];
-  const on = Boolean(value);
-
-  return (
-    <Popup
-      title="Topics"
-      subtitle={`${items.length - 1} topics`}
-      buttonClassName={`inline-flex h-11 w-full min-w-0 items-center gap-2 rounded-xl border px-3.5 text-left text-sm font-medium transition-colors ${
-        on ? 'border-accent bg-accent-soft text-accent' : 'border-line bg-surface hover:border-muted'
-      }`}
-      buttonLabel={
-        <>
-          <TagsIcon className="shrink-0" />
-          <span className="min-w-0 flex-1 truncate">{on ? current.label : 'All topics'}</span>
-          <span className={`shrink-0 text-xs font-semibold tabular-nums ${on ? '' : 'text-accent'}`}>{current.count}</span>
-          <ChevronDown width={14} height={14} className="shrink-0 opacity-60" />
-        </>
-      }
-    >
-      {({ close }) => (
-        <div className="grid grid-cols-2 gap-2">
-          {items.map((i, idx) => {
-            const sel = i.key === value;
-            return (
-              <button
-                key={i.key || 'all'}
-                type="button"
-                aria-pressed={sel}
-                onClick={() => {
-                  onPick(i.key);
-                  close();
-                }}
-                className={`flex min-h-[3.25rem] flex-col justify-center rounded-xl border px-3 py-2 text-left transition-colors active:scale-[0.98] ${
-                  idx === 0 ? 'col-span-2' : ''
-                } ${sel ? 'border-accent bg-accent-soft' : 'border-line bg-surface-2/60 hover:border-muted'}`}
-              >
-                <span className={`text-[13px] font-semibold leading-4 ${sel ? 'text-accent' : 'text-ink'}`}>{i.label}</span>
-                <span className="mt-0.5 text-xs tabular-nums text-muted">
-                  {i.count} {i.count === 1 ? 'question' : 'questions'}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      )}
-    </Popup>
-  );
-}
-
 /**
  * Topic chips + search + filters.
- * Phones: search box, then one row with a Topic button (opens a sheet with every topic) and a Filters button
- * (opens a bottom sheet), plus removable chips for what is active.
- * md and up: topic chips, search and inline selects.
+ * Phones: search box with a "Filters" button that opens a bottom sheet, removable chips for what is active.
+ * md and up: search plus inline selects.
  * On /problems the topic chips filter in place (?topic=<slug>), so a link like /problems?topic=python-for-ai-ml works.
  * category 'hr': no topic chips and no type filter (every question in it shares one topic and type).
  * category 'sql': topic chips come from `subcategories` ([{ name, count }], filter param `sub`), plus the type filter
@@ -173,14 +108,6 @@ export default function ProblemFilters({ topics = [], subcategories = [], signed
     startTransition(() => router.replace(pathname, { scroll: false }));
   };
 
-  // The same topic list feeds the phone picker (AI topics, or SQL / Core subcategories)
-  const showTopics = !single || useSubs;
-  const topicParam = useSubs ? 'sub' : 'topic';
-  const topicValue = useSubs ? sub : activeTopic;
-  const topicItems = useSubs
-    ? [{ key: '', label: 'All topics', count: subTotal }, ...subcategories.map((s) => ({ key: s.name, label: s.name, count: s.count }))]
-    : [{ key: '', label: 'All topics', count: allCount }, ...topics.map((t) => ({ key: t.slug, label: t.name, count: t._count?.problems ?? 0 }))];
-
   const summary =
     solved !== null ? (
       <>
@@ -194,9 +121,9 @@ export default function ProblemFilters({ topics = [], subcategories = [], signed
 
   return (
     <div className="space-y-3" aria-busy={pending}>
-      {/* Topic chips, tablet and desktop (AI problems only: HR questions share one topic) */}
+      {/* Topic chips (AI problems only: HR and SQL questions each share one topic) */}
       {!single && (
-        <div className="no-scrollbar -mx-4 hidden gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 md:flex" role="group" aria-label="Topic">
+        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" role="group" aria-label="Topic">
           <button type="button" aria-pressed={!activeTopic} onClick={() => update({ topic: '' })} className={chipCls(!activeTopic)}>
             All topics <span className={countCls(!activeTopic)}>{allCount}</span>
           </button>
@@ -208,9 +135,9 @@ export default function ProblemFilters({ topics = [], subcategories = [], signed
         </div>
       )}
 
-      {/* SQL / Core topic chips, tablet and desktop: one per subcategory, filter in place with ?sub= */}
+      {/* SQL topic chips: one per subcategory, filter in place with ?sub= */}
       {useSubs && (
-        <div className="no-scrollbar -mx-4 hidden gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 md:flex" role="group" aria-label="Topic">
+        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" role="group" aria-label="Topic">
           <button type="button" aria-pressed={!sub} onClick={() => update({ sub: '' })} className={chipCls(!sub)}>
             All topics <span className={countCls(!sub)}>{subTotal}</span>
           </button>
@@ -224,9 +151,7 @@ export default function ProblemFilters({ topics = [], subcategories = [], signed
 
       {/* Search + filters */}
       <div className="flex flex-wrap items-center gap-2.5">
-        <div
-          className={`relative min-w-0 md:w-auto md:min-w-52 md:max-w-sm md:flex-none lg:flex-1 ${showTopics ? 'w-full' : 'flex-1'}`}
-        >
+        <div className="relative min-w-0 flex-1 md:min-w-52 md:max-w-sm md:flex-none lg:flex-1">
           <label htmlFor="search" className="sr-only">Search problems</label>
           <Search width={16} height={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
           {/* 16px on phones: anything smaller makes iOS zoom the page when the box is focused */}
@@ -239,13 +164,6 @@ export default function ProblemFilters({ topics = [], subcategories = [], signed
             className="h-11 w-full rounded-xl border border-line bg-surface pl-10 pr-3 text-base outline-none transition-colors placeholder:text-muted hover:border-muted focus:border-muted md:h-10 md:text-sm"
           />
         </div>
-
-        {/* Phones: topic picker (one compact button, sheet with every topic) */}
-        {showTopics && (
-          <div className="min-w-0 flex-1 md:hidden">
-            <TopicPicker items={topicItems} value={topicValue} onPick={(key) => update({ [topicParam]: key })} />
-          </div>
-        )}
 
         {/* Phones: filter sheet */}
         <div className="md:hidden">

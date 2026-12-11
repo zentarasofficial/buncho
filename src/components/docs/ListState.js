@@ -13,6 +13,7 @@ import DifficultyBadge from '@/components/DifficultyBadge';
 import { ProBadge } from '@/components/ProBadge';
 import RowCheck from './RowCheck';
 import AnswerView from './AnswerView';
+import Popup from '@/components/Popup';
 
 // The question lists (/problems, /problems/hr, /problems/sql, /problems/core) are CACHED pages that are identical for
 // every visitor. Everything that depends on WHO is looking (ticks, progress, Pro insights, admin links) is loaded here,
@@ -336,28 +337,93 @@ function ChipRow({ topics, total, basePath, category, selected, onSelect }) {
     e.preventDefault(); // stay on the page: only the address bar and the visible topic change (no server request)
     onSelect(slug);
   };
+  const hrefOf = (slug) => (slug ? `${basePath}?topic=${encodeURIComponent(slug)}` : basePath);
+
+  const items = [{ slug: '', name: 'All topics', count: total }, ...topics];
+  const current = items.find((i) => i.slug === selected) ?? items[0];
+  const isOn = Boolean(selected);
+
   return (
-    <div className="mb-4 flex flex-wrap items-center gap-2">
-      <Link href={basePath} prefetch={false} scroll={false} onClick={go('')} aria-current={!selected ? 'true' : undefined} className={chip(!selected)}>
-        All topics <span className={!selected ? '' : 'text-muted'}>{total}</span>
-      </Link>
-      {topics.map((t) => {
-        const on = selected === t.slug;
-        return (
-          <Link
-            key={t.slug}
-            href={`${basePath}?topic=${encodeURIComponent(t.slug)}`}
-            prefetch={false}
-            scroll={false}
-            onClick={go(t.slug)}
-            aria-current={on ? 'true' : undefined}
-            className={chip(on)}
-          >
-            {t.name} <span className={on ? '' : 'text-muted'}>{t.count}</span>
-          </Link>
-        );
-      })}
-    </div>
+    <>
+      {/* Phones: ONE compact button showing the current topic. It opens a sheet with every topic in two columns. */}
+      <div className="mb-4 md:hidden">
+        <Popup
+          title="Topics"
+          subtitle={`${topics.length} topics`}
+          buttonClassName={`inline-flex h-11 w-full min-w-0 items-center gap-2 rounded-xl border px-3.5 text-left text-sm font-medium transition-colors ${
+            isOn ? 'border-accent bg-accent-soft text-accent' : 'border-line bg-surface hover:border-muted'
+          }`}
+          buttonLabel={
+            <>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+              <span className="min-w-0 flex-1 truncate">{isOn ? current.name : 'All topics'}</span>
+              <span className={`shrink-0 text-xs font-semibold tabular-nums ${isOn ? '' : 'text-accent'}`}>{current.count}</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 opacity-60">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </>
+          }
+        >
+          {({ close }) => (
+            <div className="grid grid-cols-2 gap-2">
+              {items.map((i, idx) => {
+                const sel = i.slug === (selected || '');
+                const click = go(i.slug);
+                return (
+                  <Link
+                    key={i.slug || 'all'}
+                    href={hrefOf(i.slug)}
+                    prefetch={false}
+                    scroll={false}
+                    aria-current={sel ? 'true' : undefined}
+                    onClick={(e) => {
+                      click(e);
+                      close();
+                    }}
+                    className={`flex min-h-[3.25rem] flex-col justify-center rounded-xl border px-3 py-2 text-left transition-colors active:scale-[0.98] ${
+                      idx === 0 ? 'col-span-2' : ''
+                    } ${sel ? 'border-accent bg-accent-soft' : 'border-line bg-surface-2/60 hover:border-muted'}`}
+                  >
+                    <span className={`text-[13px] font-semibold leading-4 ${sel ? 'text-accent' : 'text-ink'}`}>{i.name}</span>
+                    <span className="mt-0.5 text-xs tabular-nums text-muted">
+                      {i.count} {i.count === 1 ? 'question' : 'questions'}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </Popup>
+      </div>
+
+      {/* Tablet and desktop: the chips, as before */}
+      <div className="mb-4 hidden flex-wrap items-center gap-2 md:flex">
+        <Link href={basePath} prefetch={false} scroll={false} onClick={go('')} aria-current={!selected ? 'true' : undefined} className={chip(!selected)}>
+          All topics <span className={!selected ? '' : 'text-muted'}>{total}</span>
+        </Link>
+        {topics.map((t) => {
+          const on = selected === t.slug;
+          return (
+            <Link
+              key={t.slug}
+              href={hrefOf(t.slug)}
+              prefetch={false}
+              scroll={false}
+              onClick={go(t.slug)}
+              aria-current={on ? 'true' : undefined}
+              className={chip(on)}
+            >
+              {t.name} <span className={on ? '' : 'text-muted'}>{t.count}</span>
+            </Link>
+          );
+        })}
+      </div>
+    </>
   );
 }
 
