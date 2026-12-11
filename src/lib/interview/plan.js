@@ -1,4 +1,5 @@
 import { getAllTopics } from '@/lib/questions/data';
+import { companySlug as slugOfCompany } from '@/lib/companies';
 import { llmJson } from '@/lib/ai/llm';
 import { LEVELS } from './config';
 
@@ -15,13 +16,13 @@ const LEVEL_WEIGHTS = {
 };
 
 /** Every bank question the user may be asked. Pro-only questions are left out for free users, so their answers never leak. */
-function bankPool({ topicSlugs, isPro }) {
+function bankPool({ topicSlugs, isPro, company }) {
   const chosen = topicSlugs.length > 0;
   return getAllTopics()
-    .filter((t) => (chosen ? topicSlugs.includes(t.slug) : t.category !== 'hr'))
+    .filter((t) => (chosen ? topicSlugs.includes(t.slug) : Boolean(company) || t.category !== 'hr'))
     .flatMap((t) =>
       t.questions
-        .filter((q) => isPro || !q.pro)
+        .filter((q) => (isPro || !q.pro) && (!company || (q.companies ?? []).some((c) => slugOfCompany(c) === company)))
         .map((q) => ({ ...q, topicSlug: t.slug, topicName: t.name })),
     );
 }
@@ -115,8 +116,11 @@ const interleave = (a, b) => {
   return out;
 };
 
-/** Builds the list of questions for an interview. Returns { items, meta }. Throws PlanError with a message the user can read. */
-export async function buildPlan({ source, role, level, count, topicSlugs, resumeText, isPro }) {
+/**
+ * Builds the list of questions for an interview. Returns { items, meta }. Throws PlanError with a message the user can read.
+ * `company` is a company slug: when set, bank questions come only from the questions tagged to that company.
+ */
+export async function buildPlan({ source, role, level, count, topicSlugs, resumeText, isPro, company = '' }) {
   let resumeItems = [];
   let skills = [];
   let summary = '';
@@ -142,7 +146,7 @@ export async function buildPlan({ source, role, level, count, topicSlugs, resume
   const bankCount = count - resumeItems.length;
   let bankItems = [];
   if (bankCount > 0) {
-    const pool = bankPool({ topicSlugs, isPro });
+    const pool = bankPool({ topicSlugs, isPro, company });
     if (!pool.length) throw new PlanError('No questions are available for those topics.');
     bankItems = pickBank(pool, bankCount, level, skills).map((q) => ({
       text: q.title,

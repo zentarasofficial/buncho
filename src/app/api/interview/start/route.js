@@ -1,5 +1,8 @@
 import { getOrCreateUser } from '@/lib/user';
+import { isAdmin } from '@/lib/admin';
 import { getAllTopics } from '@/lib/questions/data';
+import { getCompany } from '@/lib/companies';
+import { COMPANY_FILTER_PRO_ONLY } from '@/lib/problems';
 import { getInterviewQuota, createInterviewIfAllowed } from '@/lib/interview/quota';
 import { readResume } from '@/lib/interview/resume';
 import { buildPlan, PlanError } from '@/lib/interview/plan';
@@ -30,12 +33,25 @@ export async function POST(req) {
     if (!SOURCES[source]) return json({ ok: false, error: 'Choose how to build the interview.' }, 400);
     if (!LEVELS[level]) return json({ ok: false, error: 'Choose your level.' }, 400);
     if (!QUESTION_COUNTS.includes(count)) return json({ ok: false, error: 'Choose the number of questions.' }, 400);
+    if (source === 'RESUME' && form.get('company')) return json({ ok: false, error: 'Company interviews use the question bank.' }, 400);
 
     const known = new Set(getAllTopics().map((t) => t.slug));
     const topicSlugs = [...new Set(form.getAll('topics').map(String))].filter((s) => known.has(s)).slice(0, 30);
 
     const quota = await getInterviewQuota(user.id);
     if (!quota.canStart) return json(UPGRADE, 402);
+
+    // Company-wise interviews use the company tags, which are a Pro insight
+    let company = '';
+    const wanted = String(form.get('company') ?? '').trim();
+    if (wanted) {
+      const found = getCompany(wanted);
+      if (!found) return json({ ok: false, error: 'We could not find that company.' }, 400);
+      if (COMPANY_FILTER_PRO_ONLY && !quota.isPro && !isAdmin(user)) {
+        return json({ ok: false, code: 'UPGRADE', error: 'Company-wise interviews are a Pro feature.' }, 402);
+      }
+      company = found.slug;
+    }
 
     let resumeText = '';
     if (source !== 'BANK') {
@@ -46,7 +62,7 @@ export async function POST(req) {
 
     let plan;
     try {
-      plan = await buildPlan({ source, role, level, count, topicSlugs, resumeText, isPro: quota.isPro });
+      plan = await buildPlan({ source, role, level, count, topicSlugs, resumeText, isPro: quota.isPro, company });
     } catch (err) {
       if (err instanceof PlanError) return json({ ok: false, error: err.message }, 400);
       throw err;
@@ -58,7 +74,7 @@ export async function POST(req) {
       role,
       level,
       plan: plan.items,
-      meta: plan.meta,
+      meta: company ? { ...plan.meta, company: getCompany(company).name } : plan.meta,
       turns: [first],
     });
     if (!created.ok) return json(UPGRADE, 402);

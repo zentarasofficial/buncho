@@ -19,20 +19,18 @@ export default function Navbar() {
   const { loaded, signedIn, isPro, admin, profile: viewerProfile } = useViewer();
   const userId = signedIn;
 
-   const links = [
+     const links = [
     { href: '/problems', label: 'Problems' },
-    { href: '/interview', label: 'Mock Interview' },
-    ...(userId
-      ? [
-          { href: '/dashboard', label: 'Dashboard' },
-        ]
-      : []),
+    { href: '/companies', label: 'Companies' },
+    { href: '/interview', label: 'Interview' },
+    ...(userId ? [{ href: '/dashboard', label: 'Dashboard' }] : []),
     { href: '/pricing', label: 'Pricing' },
     ...(admin ? [{ href: '/admin', label: 'Admin' }] : []),
   ];
 
-   const menuLinks = [
-    { href: '/interview', label: 'Mock Interview' },
+  const menuLinks = [
+    { href: '/companies', label: 'Companies' },
+    { href: '/interview', label: 'Interview' },
     ...(admin ? [{ href: '/admin', label: 'Admin' }] : []),
   ];
 

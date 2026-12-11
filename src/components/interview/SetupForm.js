@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { card, ctaBtn } from '@/components/ui';
+import { CompanyAvatar } from '@/components/companies/CompanyGrid';
 
 const LEVELS = [
   ['fresher', 'Fresher (0–1 yr)'],
@@ -17,9 +18,9 @@ const ROLES = ['AI Engineer', 'GenAI / LLM Engineer', 'Machine Learning Engineer
 const label = 'block text-sm font-semibold';
 const field = 'mt-2 w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-sm outline-none focus:border-accent';
 
-export default function SetupForm({ sources, groups, isPro, left }) {
+export default function SetupForm({ sources, groups, isPro, left, company = null }) {
   const router = useRouter();
-  const [source, setSource] = useState('BOTH');
+  const [source, setSource] = useState(company ? 'BANK' : 'BOTH');
   const [role, setRole] = useState('AI Engineer');
   const [level, setLevel] = useState('junior');
   const [count, setCount] = useState(8);
@@ -52,7 +53,8 @@ export default function SetupForm({ sources, groups, isPro, left }) {
     fd.set('role', role);
     fd.set('level', level);
     fd.set('count', String(count));
-    if (needsBank) topics.forEach((t) => fd.append('topics', t));
+    if (needsBank && !company) topics.forEach((t) => fd.append('topics', t));
+    if (company) fd.set('company', company.slug);
     if (needsResume) {
       if (file) fd.set('resume', file);
       fd.set('resumeText', resumeText);
@@ -77,20 +79,34 @@ export default function SetupForm({ sources, groups, isPro, left }) {
 
   return (
     <form onSubmit={submit} className="mt-6 space-y-6">
+      {company && (
+        <section className={`${card} flex items-center gap-4 p-5`}>
+          <CompanyAvatar name={company.name} />
+          <div>
+            <p className="font-semibold">Practising for {company.name}</p>
+            <p className="text-sm text-muted">
+              Questions come only from the {company.count} tagged to {company.name}. Choose &ldquo;Resume + question bank&rdquo; to mix in your resume.
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* 1. Source */}
       <section className={`${card} p-5 sm:p-6`}>
         <h2 className="text-base font-semibold">1. What should the interview be based on?</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Interview source">
           {Object.entries(sources).map(([key, s]) => {
             const on = source === key;
+            const disabled = Boolean(company) && key === 'RESUME';
             return (
               <button
                 key={key}
                 type="button"
                 role="radio"
                 aria-checked={on}
+                disabled={disabled}
                 onClick={() => setSource(key)}
-                className={`rounded-xl border p-4 text-left transition ${on ? 'border-accent bg-accent-soft' : 'border-line hover:border-muted'}`}
+                className={`rounded-xl border p-4 text-left transition disabled:cursor-not-allowed disabled:opacity-40 ${on ? 'border-accent bg-accent-soft' : 'border-line hover:border-muted'}`}
               >
                 <span className="block text-sm font-semibold">{s.label}</span>
                 <span className="mt-1 block text-xs leading-5 text-muted">{s.desc}</span>
@@ -164,8 +180,8 @@ export default function SetupForm({ sources, groups, isPro, left }) {
         </section>
       )}
 
-      {/* 4. Topics */}
-      {needsBank && (
+      {/* 4. Topics (not used for company interviews, which use that company's questions) */}
+      {needsBank && !company && (
         <section className={`${card} p-5 sm:p-6`}>
           <h2 className="text-base font-semibold">Question bank topics <span className="font-normal text-muted">(optional)</span></h2>
           <p className="mt-1 text-sm text-muted">Leave empty for a mix of AI/ML and core topics. Pick topics to focus on them.</p>

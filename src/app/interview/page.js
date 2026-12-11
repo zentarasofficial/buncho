@@ -2,7 +2,10 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import { getOrCreateUser } from '@/lib/user';
+import { isAdmin } from '@/lib/admin';
 import { getAllTopics } from '@/lib/questions/data';
+import { getCompany } from '@/lib/companies';
+import { COMPANY_FILTER_PRO_ONLY } from '@/lib/problems';
 import { getInterviewQuota } from '@/lib/interview/quota';
 import { SOURCES, FREE_INTERVIEWS_PER_MONTH } from '@/lib/interview/config';
 import SetupForm from '@/components/interview/SetupForm';
@@ -20,7 +23,7 @@ const GROUPS = [
 const dateFmt = (d) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
 const tone = (s) => (s >= 75 ? 'text-easy' : s >= 50 ? 'text-medium' : 'text-hard');
 
-export default async function InterviewSetupPage() {
+export default async function InterviewSetupPage({ searchParams }) {
   const user = await getOrCreateUser();
   if (!user) redirect('/login?redirect_url=%2Finterview');
 
@@ -33,6 +36,14 @@ export default async function InterviewSetupPage() {
       select: { id: true, role: true, source: true, status: true, overallScore: true, createdAt: true },
     }),
   ]);
+
+  // /interview?company=google: a company-wise interview (company tags are a Pro insight)
+  const { company: wanted } = await searchParams;
+  const found = wanted ? getCompany(String(wanted)) : null;
+  const company =
+    found && (!COMPANY_FILTER_PRO_ONLY || quota.isPro || isAdmin(user))
+      ? { slug: found.slug, name: found.name, count: found.questions.length }
+      : null;
 
   const all = getAllTopics();
   const groups = GROUPS.map(([key, label]) => ({
@@ -75,7 +86,7 @@ export default async function InterviewSetupPage() {
       </Hero>
 
       {quota.canStart ? (
-        <SetupForm sources={SOURCES} groups={groups} isPro={quota.isPro} left={quota.left} />
+        <SetupForm sources={SOURCES} groups={groups} isPro={quota.isPro} left={quota.left} company={company} />
       ) : (
         <section className={`${card} mt-6 p-6 text-center sm:p-8`}>
           <h2 className="text-xl font-semibold">You have used your {FREE_INTERVIEWS_PER_MONTH} free interviews this month</h2>
