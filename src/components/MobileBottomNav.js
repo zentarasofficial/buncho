@@ -4,25 +4,55 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useClerk } from '@clerk/nextjs';
-import { Code, Grid } from './icons';
-import { ProBadge } from './ProBadge';
+import { NavIcon } from './navIcons';
+import { Crown } from './ProBadge';
 
-const ICON = { width: 22, height: 22 };
 const sheetRow = 'block w-full rounded-xl px-3 py-3 text-left text-base font-medium hover:bg-surface-2';
 
-function UserIcon(props) {
+// Red "new" dot: shown until the person has opened that page once (remembered in this browser)
+function useNewDot(key, active) {
+  const [isNew, setIsNew] = useState(false);
+  useEffect(() => {
+    try {
+      if (active) localStorage.setItem(key, '1');
+      setIsNew(!localStorage.getItem(key));
+    } catch {
+      setIsNew(false);
+    }
+  }, [key, active]);
+  return isNew && !active;
+}
+
+function Dot() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-      <circle cx="12" cy="8" r="4" />
-      <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
-    </svg>
+    <span aria-hidden="true" className="absolute right-2.5 top-2 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-surface">
+      <span className="sr-only">New</span>
+    </span>
   );
 }
 
-// Phone-only bottom navigation bar (hidden from the md breakpoint up, where the top navbar links take over).
-// Tabs: Problems, Dashboard, Pro (gold badge), Account.
-// signedIn / isPro come from the server navbar. profile: { name, email, imageUrl } or null.
-// profile.username (optional) adds a "Public profile" row to the account sheet.
+const pillOn = (isPro) => (isPro ? 'bg-amber-400/30 text-amber-900 dark:text-amber-200' : 'bg-ink/10 text-ink');
+
+function Tab({ href, label, icon, on, dot, isPro }) {
+  return (
+    <Link
+      href={href}
+      aria-label={label}
+      title={label}
+      aria-current={on ? 'page' : undefined}
+      className="flex flex-1 items-center justify-center py-0.5 outline-none transition-transform active:scale-90 [-webkit-tap-highlight-color:transparent]"
+    >
+      <span className={`relative grid h-11 w-14 place-items-center rounded-full transition-colors duration-200 ${on ? pillOn(isPro) : 'text-muted'}`}>
+        <NavIcon name={icon} solid={on} />
+        {dot && <Dot />}
+      </span>
+    </Link>
+  );
+}
+
+// Phone-only floating bottom bar (hidden from the md breakpoint up, where the top navbar links take over).
+// Tabs: Problems, Companies, Interview, Dashboard, Account (your photo).
+// signedIn / isPro come from the navbar. profile: { name, email, imageUrl, username } or null.
 export default function MobileBottomNav({ signedIn = false, isPro = false, profile = null }) {
   const pathname = usePathname();
   const { openUserProfile, signOut } = useClerk();
@@ -37,37 +67,31 @@ export default function MobileBottomNav({ signedIn = false, isPro = false, profi
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const isOn = (href, match = []) => [href, ...match].some((p) => pathname === p || pathname.startsWith(`${p}/`));
-
-  const activeColor = isPro ? 'text-amber-700 dark:text-amber-300' : 'text-accent';
-  const tabBase = 'relative flex flex-1 flex-col items-center justify-center gap-1 text-[0.68rem] font-medium leading-4 transition-colors active:bg-surface-2/60';
-  const slot = 'grid h-6 w-full place-items-center';
-  const barLook = isPro
-    ? 'border-amber-400/50 bg-gradient-to-r from-amber-50/95 via-yellow-100/95 to-amber-50/95 dark:border-amber-400/40 dark:from-[#2b210a]/95 dark:via-[#3b2d08]/95 dark:to-[#2b210a]/95'
-    : 'border-line bg-surface/95';
-  const indicator = <span aria-hidden="true" className="absolute top-0 h-0.5 w-8 rounded-full bg-current" />;
-
+  const isOn = (p) => pathname === p || pathname.startsWith(`${p}/`);
   const problemsOn = isOn('/problems');
+  const companiesOn = isOn('/companies');
+  const interviewOn = isOn('/interview');
   const dashboardOn = isOn('/dashboard');
-  const proOn = isOn('/pricing');
-  const accountOn = open;
+
+  const companiesNew = useNewDot('buncho-seen-companies', companiesOn);
+  const interviewNew = useNewDot('buncho-seen-interview', interviewOn);
+  const accountDot = signedIn && !profile?.username; // prompts people to claim a username
+
+  const barLook = isPro
+    ? 'border-amber-400/50 bg-gradient-to-r from-amber-50/95 via-yellow-100/95 to-amber-50/95 shadow-amber-500/20 dark:border-amber-400/40 dark:from-[#2b210a]/95 dark:via-[#3b2d08]/95 dark:to-[#2b210a]/95'
+    : 'border-line bg-surface/90 shadow-black/25';
 
   return (
     <>
       {open && (
         <>
-          <button
-            type="button"
-            aria-label="Close account menu"
-            onClick={() => setOpen(false)}
-            className="fixed inset-0 z-40 bg-black/40 md:hidden"
-          />
+          <button type="button" aria-label="Close account menu" onClick={() => setOpen(false)} className="fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px] md:hidden" />
           <div
             id="mobile-account-sheet"
             role="dialog"
             aria-label="Account"
-            style={{ bottom: 'calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 0.5rem)' }}
-            className="fixed inset-x-3 z-[45] rounded-3xl border border-line bg-surface p-3 shadow-2xl md:hidden"
+            style={{ bottom: 'calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 0.25rem)' }}
+            className="fixed inset-x-3 z-[45] mx-auto max-w-[26rem] rounded-3xl border border-line bg-surface p-3 shadow-2xl md:hidden"
           >
             {signedIn ? (
               <>
@@ -100,6 +124,20 @@ export default function MobileBottomNav({ signedIn = false, isPro = false, profi
                       </Link>
                     </li>
                   )}
+                  <li>
+                    {isPro ? (
+                      <Link href="/billing" className={sheetRow}>
+                        Manage Pro plan
+                      </Link>
+                    ) : (
+                      <Link
+                        href="/pricing"
+                        className="mt-1 flex items-center gap-2 rounded-xl bg-gradient-to-br from-amber-300 via-amber-400 to-amber-600 px-3 py-3 text-base font-bold text-amber-950"
+                      >
+                        <Crown width={16} height={16} /> Upgrade to Pro
+                      </Link>
+                    )}
+                  </li>
                   <li>
                     <button
                       type="button"
@@ -136,50 +174,33 @@ export default function MobileBottomNav({ signedIn = false, isPro = false, profi
 
       <nav
         aria-label="Primary"
-        className={`fixed inset-x-0 bottom-0 z-50 border-t backdrop-blur-md pb-[env(safe-area-inset-bottom,0px)] md:hidden ${barLook}`}
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] md:hidden"
       >
-        <div className="flex h-[var(--bottom-nav-h)] items-stretch">
-          {/* 1. Problems */}
-          <Link href="/problems" aria-current={problemsOn ? 'page' : undefined} className={`${tabBase} ${problemsOn ? activeColor : 'text-muted'}`}>
-            {problemsOn && indicator}
-            <span className={slot}><Code {...ICON} /></span>
-            <span>Problems</span>
-          </Link>
+        <div className={`pointer-events-auto mx-auto flex h-14 max-w-[26rem] items-center rounded-full border p-1 shadow-xl backdrop-blur-xl ${barLook}`}>
+          <Tab href="/problems" label="Problems" icon="code" on={problemsOn} isPro={isPro} />
+          <Tab href="/companies" label="Companies" icon="building" on={companiesOn} dot={companiesNew} isPro={isPro} />
+          <Tab href="/interview" label="Interview" icon="video" on={interviewOn} dot={interviewNew} isPro={isPro} />
+          <Tab href="/dashboard" label="Dashboard" icon="grid" on={dashboardOn} isPro={isPro} />
 
-          {/* 2. Dashboard (visitors who are not logged in are sent to the login page) */}
-          <Link href="/dashboard" aria-current={dashboardOn ? 'page' : undefined} className={`${tabBase} ${dashboardOn ? activeColor : 'text-muted'}`}>
-            {dashboardOn && indicator}
-            <span className={slot}><Grid {...ICON} /></span>
-            <span>Dashboard</span>
-          </Link>
-
-          {/* 3. Pro: the gold PRO pill, same as the navbar badge, with a label like the other tabs */}
-          <Link href="/pricing" aria-current={proOn ? 'page' : undefined} className={`${tabBase} ${proOn ? activeColor : 'text-muted'}`}>
-            {proOn && indicator}
-            <span className={slot}>
-              <ProBadge className={proOn ? 'ring-2 ring-amber-500/60' : ''} />
-            </span>
-            <span>Buncho Pro</span>
-          </Link>
-
-          {/* 4. Account */}
+          {/* Account: your photo, with a dot until you claim a username */}
           <button
             type="button"
+            aria-label={signedIn ? 'Account' : 'Log in'}
+            title={signedIn ? 'Account' : 'Log in'}
             aria-expanded={open}
             aria-controls="mobile-account-sheet"
             onClick={() => setOpen((v) => !v)}
-            className={`${tabBase} ${accountOn ? activeColor : 'text-muted'}`}
+            className="flex flex-1 items-center justify-center py-0.5 outline-none transition-transform active:scale-90 [-webkit-tap-highlight-color:transparent]"
           >
-            {accountOn && indicator}
-            <span className={slot}>
+            <span className={`relative grid h-11 w-14 place-items-center rounded-full transition-colors duration-200 ${open ? pillOn(isPro) : 'text-muted'}`}>
               {signedIn && profile?.imageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={profile.imageUrl} alt="" width={24} height={24} className={`h-6 w-6 rounded-full object-cover ${accountOn ? 'ring-2 ring-current' : ''}`} />
+                <img src={profile.imageUrl} alt="" width={28} height={28} className={`h-7 w-7 rounded-full object-cover ${open ? 'ring-2 ring-current' : ''}`} />
               ) : (
-                <UserIcon {...ICON} />
+                <NavIcon name="user" solid={open} />
               )}
+              {accountDot && <Dot />}
             </span>
-            <span>{signedIn ? 'Account' : 'Log in'}</span>
           </button>
         </div>
       </nav>

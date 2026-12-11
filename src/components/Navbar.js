@@ -1,6 +1,3 @@
-
-
-
 'use client';
 
 import Link from 'next/link';
@@ -19,7 +16,8 @@ export default function Navbar() {
   const { loaded, signedIn, isPro, admin, profile: viewerProfile } = useViewer();
   const userId = signedIn;
 
-     const links = [
+  // Desktop links in the top bar
+  const links = [
     { href: '/problems', label: 'Problems' },
     { href: '/companies', label: 'Companies' },
     { href: '/interview', label: 'Interview' },
@@ -28,10 +26,14 @@ export default function Navbar() {
     ...(admin ? [{ href: '/admin', label: 'Admin' }] : []),
   ];
 
-  const menuLinks = [
-    { href: '/companies', label: 'Companies' },
-    { href: '/interview', label: 'Interview' },
-    ...(admin ? [{ href: '/admin', label: 'Admin' }] : []),
+  // Everything in the phone hamburger menu
+  const mobileLinks = [
+    { href: '/problems', label: 'Problems', icon: 'code', desc: 'Practise the question bank' },
+    { href: '/companies', label: 'Companies', icon: 'building', desc: 'Company-wise preparation', badge: 'New' },
+    { href: '/interview', label: 'Interview', icon: 'video', desc: 'AI mock interviews', badge: 'New' },
+    ...(userId ? [{ href: '/dashboard', label: 'Dashboard', icon: 'grid', desc: 'Your progress and streak' }] : []),
+    { href: '/pricing', label: 'Pricing', icon: 'tag', desc: isPro ? 'Your Pro plan' : 'Plans and offers' },
+    ...(admin ? [{ href: '/admin', label: 'Admin', icon: 'shield', desc: 'Manage the site' }] : []),
   ];
 
   const profile = userId
@@ -80,7 +82,7 @@ export default function Navbar() {
 
           <NavLinks links={links} />
 
-          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             <form action="/problems" role="search" className="relative hidden lg:block">
               <label htmlFor="nav-search" className="sr-only">Search problems</label>
               <Search width={16} height={16} className={`pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 ${searchIcon}`} />
@@ -118,7 +120,7 @@ export default function Navbar() {
               )}
             </div>
 
-            <MobileMenu links={menuLinks} premium={isPro} />
+            <MobileMenu links={mobileLinks} premium={isPro} signedIn={Boolean(userId)} isPro={isPro} />
           </div>
         </div>
       </NavShell>

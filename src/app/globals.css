@@ -122,7 +122,7 @@ input:not([type='checkbox']):not([type='radio']):not([type='range']):focus-visib
 }
 
 /* ---------- Mobile bottom navigation ---------- */
-:root { --bottom-nav-h: 3.75rem; }
+:root { --bottom-nav-h: 4.75rem; }
 @media (max-width: 767px) {
   body { padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px)); }
 }

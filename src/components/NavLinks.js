@@ -16,7 +16,7 @@ export default function NavLinks({ links }) {
             key={l.href}
             href={l.href}
             aria-current={on ? 'page' : undefined}
-            className={`rounded-md px-3 py-1.5 text-sm transition-colors ${on ? 'font-semibold text-ink' : 'font-medium text-muted hover:text-ink'}`}
+            className={`whitespace-nowrap rounded-md px-3 py-1.5 text-sm transition-colors ${on ? 'font-semibold text-ink' : 'font-medium text-muted hover:text-ink'}`}
           >
             {l.label}
           </Link>
