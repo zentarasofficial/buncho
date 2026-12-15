@@ -15,7 +15,7 @@ export default async function InterviewPage({ params }) {
   if (!user) redirect(`/login?redirect_url=${encodeURIComponent(`/interview/${id}`)}`);
 
   const iv = await prisma.mockInterview.findFirst({ where: { id, userId: user.id } });
-  if (!iv) notFound();
+  if (!iv || !Array.isArray(iv.plan) || iv.plan.length === 0) notFound(); // an empty plan = deleted or replaced by a newer interview
 
   const rawTurns = Array.isArray(iv.turns) ? iv.turns : [];
   const level = LEVELS[iv.level] ?? iv.level;

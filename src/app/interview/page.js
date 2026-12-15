@@ -7,8 +7,10 @@ import { getAllTopics } from '@/lib/questions/data';
 import { getCompany } from '@/lib/companies';
 import { COMPANY_FILTER_PRO_ONLY } from '@/lib/problems';
 import { getInterviewQuota } from '@/lib/interview/quota';
+import { KEEP_INTERVIEWS, hasData } from '@/lib/interview/retention';
 import { SECTIONS, FREE_INTERVIEWS_PER_MONTH, sourceLabel } from '@/lib/interview/config';
 import SetupForm from '@/components/interview/SetupForm';
+import DeleteInterviewButton from '@/components/interview/DeleteInterviewButton';
 import { ProBadge } from '@/components/ProBadge';
 import { BackLink, Eyebrow, Gradient, Hero, card } from '@/components/ui';
 
@@ -30,9 +32,9 @@ export default async function InterviewSetupPage({ searchParams }) {
   const [quota, past] = await Promise.all([
     getInterviewQuota(user.id),
     prisma.mockInterview.findMany({
-      where: { userId: user.id },
+      where: { userId: user.id, ...hasData },
       orderBy: { createdAt: 'desc' },
-      take: 10,
+      take: KEEP_INTERVIEWS,
       select: { id: true, role: true, source: true, meta: true, status: true, overallScore: true, createdAt: true },
     }),
   ]);
@@ -104,11 +106,12 @@ export default async function InterviewSetupPage({ searchParams }) {
 
       {past.length > 0 && (
         <section className="mt-10" aria-labelledby="past-h">
-          <h2 id="past-h" className="text-lg font-semibold">Your interviews</h2>
+          <h2 id="past-h" className="text-lg font-semibold">Your last {KEEP_INTERVIEWS} interviews</h2>
+          <p className="mt-1 text-sm text-muted">We keep your newest {KEEP_INTERVIEWS} interviews. A new one replaces the oldest. Deleting one does not give back a free interview.</p>
           <ul className={`${card} mt-3 divide-y divide-line`}>
             {past.map((p) => (
-              <li key={p.id}>
-                <Link href={`/interview/${p.id}`} className="flex items-center justify-between gap-4 px-4 py-3.5 transition-colors hover:bg-surface-2 sm:px-5">
+              <li key={p.id} className="flex items-center pr-2 sm:pr-3">
+                <Link href={`/interview/${p.id}`} className="flex min-w-0 flex-1 items-center justify-between gap-4 px-4 py-3.5 transition-colors hover:bg-surface-2 sm:px-5">
                   <span className="min-w-0">
                     <span className="block truncate font-medium">{p.role}</span>
                     <span className="block text-xs text-muted">
@@ -121,6 +124,7 @@ export default async function InterviewSetupPage({ searchParams }) {
                     <span className="shrink-0 rounded-full bg-medium/15 px-2.5 py-0.5 text-xs font-semibold text-medium">Continue</span>
                   )}
                 </Link>
+                <DeleteInterviewButton id={p.id} label={p.role} />
               </li>
             ))}
           </ul>

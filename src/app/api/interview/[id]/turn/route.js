@@ -3,6 +3,7 @@ import { getOrCreateUser } from '@/lib/user';
 import { evaluateAnswer, evaluateCode, buildReport, publicTurn, liveStats, questionTurn } from '@/lib/interview/engine';
 import { MAX_ANSWER_CHARS } from '@/lib/interview/config';
 import { CODE_LANGUAGES, MAX_CODE_CHARS } from '@/lib/interview/code';
+import { pruneInterviews } from '@/lib/interview/retention';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -18,6 +19,7 @@ async function complete(iv, turns) {
     where: { id: iv.id, version: iv.version, status: 'IN_PROGRESS' },
     data: { turns, report, overallScore: report.overall, status: 'COMPLETED', completedAt: new Date(), version: { increment: 1 } },
   });
+  if (res.count === 1) await pruneInterviews(iv.userId).catch((e) => console.error('[interview prune]', e)); // keep only the newest 3
   return res.count === 1;
 }
 
@@ -31,6 +33,7 @@ export async function POST(req, { params }) {
     const iv = await prisma.mockInterview.findFirst({ where: { id, userId: user.id } });
     if (!iv) return json({ ok: false, error: 'Interview not found.' }, 404);
     if (iv.status === 'COMPLETED') return json({ ok: true, done: true, added: [] });
+    if (!Array.isArray(iv.plan) || iv.plan.length === 0) return json({ ok: false, error: 'Interview not found.' }, 404);
 
     const body = await req.json().catch(() => ({}));
     const turns = Array.isArray(iv.turns) ? iv.turns : [];

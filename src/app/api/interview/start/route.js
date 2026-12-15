@@ -7,6 +7,7 @@ import { getInterviewQuota, createInterviewIfAllowed } from '@/lib/interview/quo
 import { readResume } from '@/lib/interview/resume';
 import { buildPlan, PlanError } from '@/lib/interview/plan';
 import { questionTurn } from '@/lib/interview/engine';
+import { pruneInterviews } from '@/lib/interview/retention';
 import { LEVELS, QUESTION_COUNTS, SECTION_KEYS, FREE_INTERVIEWS_PER_MONTH, sectionsOfSource, sourceOf } from '@/lib/interview/config';
 
 export const dynamic = 'force-dynamic';
@@ -81,6 +82,9 @@ export async function POST(req) {
       turns: [first],
     });
     if (!created.ok) return json(UPGRADE, 402);
+
+    // Keep only the newest 3 interviews: the oldest ones are emptied (best effort, never blocks the new interview)
+    await pruneInterviews(user.id).catch((e) => console.error('[interview prune]', e));
 
     return json({ ok: true, id: created.interview.id });
   } catch (err) {
