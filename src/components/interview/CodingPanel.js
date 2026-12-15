@@ -3,14 +3,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CODE_LANGUAGES, CODE_LANGUAGE_KEYS, DEFAULT_CODE_LANGUAGE, MAX_CODE_CHARS, starterFor } from '@/lib/interview/code';
 
-const panel = 'rounded-2xl border border-[#1b2440] bg-[#0a0f1d]';
+const panel = 'rounded-2xl border border-[#27272a] bg-[#111113]';
 
 const DIFF = { EASY: 'bg-emerald-400/15 text-emerald-300', MEDIUM: 'bg-amber-400/15 text-amber-300', HARD: 'bg-red-400/15 text-red-300' };
 const VERDICT = {
   correct: ['Correct', 'bg-emerald-400/15 text-emerald-300 border-emerald-400/40'],
   partial: ['Partly correct', 'bg-amber-400/15 text-amber-300 border-amber-400/40'],
   incorrect: ['Not correct', 'bg-red-400/15 text-red-300 border-red-400/40'],
-  dont_know: ['Skipped', 'bg-slate-400/15 text-slate-300 border-slate-400/40'],
+  dont_know: ['Skipped', 'bg-zinc-400/15 text-zinc-300 border-zinc-400/40'],
 };
 
 const read = (k) => {
@@ -83,8 +83,8 @@ function CodeEditor({ value, onChange, tab, disabled }) {
   };
 
   return (
-    <div className="flex min-h-0 flex-1 overflow-hidden rounded-xl border border-[#1b2440] bg-[#070a12] font-mono text-[13px] leading-6 focus-within:border-[#3b6bff]">
-      <div ref={gutter} aria-hidden="true" className="select-none overflow-hidden border-r border-[#1b2440] bg-[#0a0f1d] pb-8 pl-3 pr-2 pt-3 text-right text-slate-600">
+    <div className="flex min-h-0 flex-1 overflow-hidden rounded-xl border border-[#27272a] bg-[#0b0b0c] font-mono text-[13px] leading-6 focus-within:border-[#3b6bff]">
+      <div ref={gutter} aria-hidden="true" className="select-none overflow-hidden border-r border-[#27272a] bg-[#111113] pb-8 pl-3 pr-2 pt-3 text-right text-zinc-600">
         {Array.from({ length: lines }, (_, i) => (
           <div key={i}>{i + 1}</div>
         ))}
@@ -108,7 +108,7 @@ function CodeEditor({ value, onChange, tab, disabled }) {
         data-gramm_editor="false"
         aria-label="Code editor"
         style={{ tabSize: tab }}
-        className="min-w-0 flex-1 resize-none overflow-auto whitespace-pre bg-transparent py-3 pl-3 pr-3 text-slate-100 caret-white outline-none disabled:opacity-60"
+        className="min-w-0 flex-1 resize-none overflow-auto whitespace-pre bg-transparent py-3 pl-3 pr-3 text-zinc-100 caret-white outline-none disabled:opacity-60"
       />
     </div>
   );
@@ -154,34 +154,34 @@ export default function CodingPanel({ problem, draftKey, qLabel, interviewer, se
           <div className="h-28 overflow-hidden rounded-xl">{self}</div>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 text-sm leading-6">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
             <span>{qLabel}</span>
             <span>·</span>
             <span>Live coding</span>
             <span className={`rounded-full px-2 py-0.5 font-semibold ${DIFF[problem.difficulty] ?? DIFF.MEDIUM}`}>{problem.difficulty}</span>
           </div>
           <h2 className="mt-2 text-lg font-semibold text-white">{problem.title}</h2>
-          <p className="mt-2 whitespace-pre-wrap text-slate-300">{problem.statement}</p>
+          <p className="mt-2 whitespace-pre-wrap text-zinc-300">{problem.statement}</p>
 
           {problem.examples.map((e, i) => (
-            <div key={i} className="mt-4 rounded-xl border border-[#1b2440] bg-[#070a12] p-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Example {i + 1}</p>
-              <p className="mt-1 whitespace-pre-wrap font-mono text-xs text-slate-200">
-                <span className="text-slate-500">Input: </span>
+            <div key={i} className="mt-4 rounded-xl border border-[#27272a] bg-[#0b0b0c] p-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Example {i + 1}</p>
+              <p className="mt-1 whitespace-pre-wrap font-mono text-xs text-zinc-200">
+                <span className="text-zinc-500">Input: </span>
                 {e.input}
               </p>
-              <p className="whitespace-pre-wrap font-mono text-xs text-slate-200">
-                <span className="text-slate-500">Output: </span>
+              <p className="whitespace-pre-wrap font-mono text-xs text-zinc-200">
+                <span className="text-zinc-500">Output: </span>
                 {e.output}
               </p>
-              {e.explanation && <p className="mt-1 text-xs text-slate-400">{e.explanation}</p>}
+              {e.explanation && <p className="mt-1 text-xs text-zinc-400">{e.explanation}</p>}
             </div>
           ))}
 
           {problem.constraints.length > 0 && (
             <div className="mt-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Constraints</p>
-              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-xs text-slate-300">
+              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Constraints</p>
+              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-xs text-zinc-300">
                 {problem.constraints.map((c, i) => (
                   <li key={i}>{c}</li>
                 ))}
@@ -194,7 +194,7 @@ export default function CodingPanel({ problem, draftKey, qLabel, interviewer, se
       {/* ---------- right: editor ---------- */}
       <section className={`${panel} flex min-h-[460px] min-w-0 flex-col p-3 lg:min-h-0`}>
         <div className="flex shrink-0 flex-wrap items-center gap-2 pb-3">
-          <div className="flex rounded-lg bg-[#070a12] p-0.5" role="tablist" aria-label="Language">
+          <div className="flex rounded-lg bg-[#0b0b0c] p-0.5" role="tablist" aria-label="Language">
             {CODE_LANGUAGE_KEYS.map((k) => (
               <button
                 key={k}
@@ -203,13 +203,13 @@ export default function CodingPanel({ problem, draftKey, qLabel, interviewer, se
                 aria-selected={lang === k}
                 disabled={busy || Boolean(result)}
                 onClick={() => pickLanguage(k)}
-                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition disabled:opacity-60 ${lang === k ? 'bg-[#2f6bff] text-white' : 'text-slate-400 hover:text-white'}`}
+                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition disabled:opacity-60 ${lang === k ? 'bg-[#2f6bff] text-white' : 'text-zinc-400 hover:text-white'}`}
               >
                 {CODE_LANGUAGES[k].label}
               </button>
             ))}
           </div>
-          <button type="button" onClick={reset} disabled={busy || Boolean(result) || !changed} className="ml-auto text-xs text-slate-400 hover:text-white disabled:opacity-40">
+          <button type="button" onClick={reset} disabled={busy || Boolean(result) || !changed} className="ml-auto text-xs text-zinc-400 hover:text-white disabled:opacity-40">
             Reset code
           </button>
         </div>
@@ -217,11 +217,11 @@ export default function CodingPanel({ problem, draftKey, qLabel, interviewer, se
         <CodeEditor value={code} onChange={setCode} tab={CODE_LANGUAGES[lang].tab} disabled={busy || Boolean(result)} />
 
         <div className="mt-3 flex shrink-0 flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-slate-500">The AI interviewer reads your code. It does not run it. Name your function as described and handle edge cases.</p>
+          <p className="text-xs text-zinc-500">The AI interviewer reads your code. It does not run it. Name your function as described and handle edge cases.</p>
           <div className="flex items-center gap-2">
             {confirmSkip ? (
               <>
-                <span className="text-xs text-slate-400">Skip this problem?</span>
+                <span className="text-xs text-zinc-400">Skip this problem?</span>
                 <button type="button" onClick={() => setConfirmSkip(false)} className="rounded-full bg-white/10 px-3 py-2 text-xs font-medium hover:bg-white/20">
                   No
                 </button>
@@ -261,17 +261,17 @@ export default function CodingPanel({ problem, draftKey, qLabel, interviewer, se
 
         {/* the interviewer's review, shown after Submit */}
         {(busy || result) && (
-          <div className="absolute inset-0 z-10 grid place-items-center overflow-y-auto rounded-2xl bg-[#070a12]/90 p-4">
+          <div className="absolute inset-0 z-10 grid place-items-center overflow-y-auto rounded-2xl bg-[#0b0b0c]/90 p-4">
             {busy && !result ? (
               <div className="text-center">
                 <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-white/20 border-t-[#3b6bff]" />
                 <p className="mt-4 text-sm font-medium">Aria is reading your code…</p>
               </div>
             ) : (
-              <div className={`${panel} w-full max-w-xl p-5 shadow-[0_0_40px_-14px_rgba(47,107,255,0.6)]`}>
+              <div className={`${panel} w-full max-w-xl p-5 shadow-xl shadow-black/50`}>
                 <div className="flex flex-wrap items-center gap-3">
                   <span className={`rounded-full border px-3 py-1 text-sm font-semibold ${v[1]}`}>{v[0]}</span>
-                  <span className="text-sm text-slate-400">Code review from Aria</span>
+                  <span className="text-sm text-zinc-400">Code review from Aria</span>
                 </div>
                 <p className="mt-4 text-base leading-7 text-white">{result.text}</p>
 
@@ -282,9 +282,9 @@ export default function CodingPanel({ problem, draftKey, qLabel, interviewer, se
                   </p>
                 )}
                 {(result.review?.timeComplexity || result.review?.spaceComplexity) && (
-                  <p className="mt-3 text-sm text-slate-300">
+                  <p className="mt-3 text-sm text-zinc-300">
                     {result.review.timeComplexity && <>Time: <span className="font-mono">{result.review.timeComplexity}</span></>}
-                    {result.review.timeComplexity && result.review.spaceComplexity && <span className="mx-2 text-slate-600">|</span>}
+                    {result.review.timeComplexity && result.review.spaceComplexity && <span className="mx-2 text-zinc-600">|</span>}
                     {result.review.spaceComplexity && <>Space: <span className="font-mono">{result.review.spaceComplexity}</span></>}
                   </p>
                 )}

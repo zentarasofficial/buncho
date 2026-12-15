@@ -14,10 +14,10 @@ const VERDICT = {
 const LANG_LABEL = Object.fromEntries(Object.entries(CODE_LANGUAGES).map(([k, v]) => [k, v.label]));
 
 const Bullets = ({ items }) => (
-  <ul className="mt-2 space-y-1.5 text-sm text-slate-300">
+  <ul className="mt-2 space-y-1.5 text-sm text-zinc-300">
     {items.map((x, i) => (
       <li key={i} className="flex gap-2">
-        <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-slate-500" />
+        <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-zinc-500" />
         <span>{x}</span>
       </li>
     ))}
@@ -31,15 +31,15 @@ export default function ReportView({ interview, report, turns }) {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-3 pb-24 pt-5 sm:px-6">
-      <div className="rounded-3xl bg-[#070a12] p-4 text-white sm:p-6">
+      <div className="rounded-3xl bg-[#0b0b0c] p-4 text-white sm:p-6">
         {/* header */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <Link href="/interview" className="text-sm text-slate-400 hover:text-white">
+            <Link href="/interview" className="text-sm text-zinc-400 hover:text-white">
               ← All interviews
             </Link>
             <h1 className="mt-2 text-2xl font-semibold tracking-tight">Interview report</h1>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-zinc-400">
               {interview.role} · {interview.level} · {interview.sourceLabel} · {date}
             </p>
           </div>
@@ -51,13 +51,13 @@ export default function ReportView({ interview, report, turns }) {
         {/* score + radar */}
         <div className="mt-5 grid gap-4 lg:grid-cols-[1.15fr_1fr]">
           <section className={`${panel} p-5`}>
-            <h2 className="text-sm font-medium text-slate-300">Your overall performance</h2>
+            <h2 className="text-sm font-medium text-zinc-300">Your overall performance</h2>
             <div className="mt-4 flex flex-col items-center gap-5 sm:flex-row">
               <ScoreRing score={report.overall} size={140} empty={noAnswers} />
               <div className="text-center sm:text-left">
                 <p className="text-xl font-semibold text-[#4d8dff]">{noAnswers ? 'No answers given' : report.label}</p>
-                <p className="mt-1 text-sm text-slate-400">{noAnswers ? 'Answer at least one question to get a score.' : head[1]}</p>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-sm text-zinc-400">{noAnswers ? 'Answer at least one question to get a score.' : head[1]}</p>
+                <p className="mt-1 text-xs text-zinc-500">
                   Based on {report.answered} of {report.total} questions
                 </p>
               </div>
@@ -69,22 +69,22 @@ export default function ReportView({ interview, report, turns }) {
                 ))}
               </div>
             )}
-            {report.summary && <p className="mt-5 text-sm leading-7 text-slate-300">{report.summary}</p>}
+            {report.summary && <p className="mt-5 text-sm leading-7 text-zinc-300">{report.summary}</p>}
           </section>
 
           <section className={`${panel} p-5`}>
-            <h2 className="text-sm font-medium text-slate-300">Skills analysis</h2>
+            <h2 className="text-sm font-medium text-zinc-300">Skills analysis</h2>
             <div className="mt-2">
               <Radar items={radarItems(noAnswers ? null : report.scores)} />
             </div>
-            <p className="mt-1 text-center text-xs text-slate-500">Confidence is judged from how decisive your wording sounds.</p>
+            <p className="mt-1 text-center text-xs text-zinc-500">Confidence is judged from how decisive your wording sounds.</p>
           </section>
         </div>
 
         {/* feedback */}
         {(report.strengths?.length > 0 || report.weaknesses?.length > 0) && (
           <section className={`${panel} mt-4 p-5`}>
-            <h2 className="text-sm font-medium text-slate-300">Feedback</h2>
+            <h2 className="text-sm font-medium text-zinc-300">Feedback</h2>
             <ul className="mt-3 space-y-3">
               {report.weaknesses?.map((x, i) => (
                 <FeedbackRow key={`w${i}`} kind="warn" text={x} />
@@ -98,7 +98,7 @@ export default function ReportView({ interview, report, turns }) {
 
         {/* question by question */}
         <section className="mt-6">
-          <h2 className="text-sm font-medium text-slate-300">Question by question</h2>
+          <h2 className="text-sm font-medium text-zinc-300">Question by question</h2>
           <div className="mt-3 space-y-3">
             {report.questions.map((q) => {
               const v = q.verdict ? VERDICT[q.verdict] : null;
@@ -106,7 +106,7 @@ export default function ReportView({ interview, report, turns }) {
                 <details key={q.index} className={`${panel} overflow-hidden`}>
                   <summary className="flex cursor-pointer list-none items-start justify-between gap-4 px-5 py-4 hover:bg-white/[0.03]">
                     <span className="min-w-0">
-                      <span className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                      <span className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
                         <span>Q{q.index + 1}</span>
                         <span>·</span>
                         <span>{q.origin === 'resume' ? 'From your resume' : q.origin === 'coding' ? `Live coding${q.language ? ` · ${LANG_LABEL[q.language] ?? q.language}` : ''}` : q.topic}</span>
@@ -117,18 +117,18 @@ export default function ReportView({ interview, report, turns }) {
                     {q.score !== null ? (
                       <span className={`shrink-0 text-lg font-semibold tabular-nums ${tone(q.score)}`}>{q.score}</span>
                     ) : (
-                      <span className="shrink-0 text-xs text-slate-500">Not answered</span>
+                      <span className="shrink-0 text-xs text-zinc-500">Not answered</span>
                     )}
                   </summary>
                   {q.score !== null && (
-                    <div className="space-y-3 border-t border-[#1b2440] px-5 py-4 text-sm leading-6 text-slate-300">
+                    <div className="space-y-3 border-t border-[#27272a] px-5 py-4 text-sm leading-6 text-zinc-300">
                       {q.feedback && <p>{q.feedback}</p>}
                       {q.origin === 'coding' && q.code && (
                         <div>
                           <p className="font-semibold text-white">Your code{q.language ? ` (${LANG_LABEL[q.language] ?? q.language})` : ''}</p>
-                          <pre className="mt-1 max-h-72 overflow-auto rounded-lg border border-[#1b2440] bg-[#070a12] p-3 font-mono text-xs leading-5 text-slate-200">{q.code}</pre>
+                          <pre className="mt-1 max-h-72 overflow-auto rounded-lg border border-[#27272a] bg-[#0b0b0c] p-3 font-mono text-xs leading-5 text-zinc-200">{q.code}</pre>
                           {(q.timeComplexity || q.spaceComplexity) && (
-                            <p className="mt-2 text-xs text-slate-400">
+                            <p className="mt-2 text-xs text-zinc-400">
                               {q.timeComplexity && <>Time {q.timeComplexity}</>}
                               {q.timeComplexity && q.spaceComplexity && ' · '}
                               {q.spaceComplexity && <>Space {q.spaceComplexity}</>}
@@ -146,7 +146,7 @@ export default function ReportView({ interview, report, turns }) {
                       {q.better && (
                         <div>
                           <p className="font-semibold text-white">A stronger answer</p>
-                          <p className="mt-1 text-slate-400">{q.better}</p>
+                          <p className="mt-1 text-zinc-400">{q.better}</p>
                         </div>
                       )}
                       {q.href && (
@@ -164,12 +164,12 @@ export default function ReportView({ interview, report, turns }) {
 
         {report.studyTopics?.length > 0 && (
           <section className={`${panel} mt-6 p-5`}>
-            <h2 className="text-sm font-medium text-slate-300">What to study next</h2>
+            <h2 className="text-sm font-medium text-zinc-300">What to study next</h2>
             <ul className="mt-3 space-y-3 text-sm">
               {report.studyTopics.map((s, i) => (
-                <li key={i} className="text-slate-300">
+                <li key={i} className="text-zinc-300">
                   <span className="font-semibold text-white">{s.topic}</span>
-                  {s.why && <span className="text-slate-400"> — {s.why}</span>}
+                  {s.why && <span className="text-zinc-400"> — {s.why}</span>}
                 </li>
               ))}
             </ul>
@@ -178,7 +178,7 @@ export default function ReportView({ interview, report, turns }) {
 
         {(report.resumeFlags?.length > 0 || report.resumeAdvice?.length > 0) && (
           <section className={`${panel} mt-4 p-5`}>
-            <h2 className="text-sm font-medium text-slate-300">About your resume</h2>
+            <h2 className="text-sm font-medium text-zinc-300">About your resume</h2>
             {report.resumeFlags?.length > 0 && (
               <>
                 <p className="mt-3 text-sm font-semibold">What interviewers may probe</p>
@@ -195,15 +195,15 @@ export default function ReportView({ interview, report, turns }) {
         )}
 
         <details className={`${panel} mt-4 overflow-hidden`}>
-          <summary className="cursor-pointer list-none px-5 py-4 text-sm font-medium text-slate-300 hover:bg-white/[0.03]">Full transcript</summary>
-          <div className="space-y-3 border-t border-[#1b2440] px-5 py-4 text-sm leading-6 text-slate-300">
+          <summary className="cursor-pointer list-none px-5 py-4 text-sm font-medium text-zinc-300 hover:bg-white/[0.03]">Full transcript</summary>
+          <div className="space-y-3 border-t border-[#27272a] px-5 py-4 text-sm leading-6 text-zinc-300">
             {turns.map((t, i) => (
               <div key={i}>
                 <span className={`font-semibold ${t.role === 'candidate' ? 'text-[#4d8dff]' : 'text-white'}`}>
                   {t.role === 'candidate' ? 'You' : t.kind === 'followup' ? 'Aria (follow-up)' : t.kind === 'code_feedback' ? 'Aria (code review)' : 'Aria'}:
                 </span>{' '}
                 {t.kind === 'code' ? (
-                  <pre className="mt-1 overflow-auto rounded-lg border border-[#1b2440] bg-[#070a12] p-3 font-mono text-xs leading-5">{t.text}</pre>
+                  <pre className="mt-1 overflow-auto rounded-lg border border-[#27272a] bg-[#0b0b0c] p-3 font-mono text-xs leading-5">{t.text}</pre>
                 ) : (
                   <span className="whitespace-pre-wrap">{t.text}</span>
                 )}

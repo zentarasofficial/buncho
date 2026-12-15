@@ -1,7 +1,7 @@
 // Shared look for the interview room and the report: score ring, radar chart, score boxes, feedback rows.
 // No hooks in this file, so it works in both server and client components.
 
-export const panel = 'rounded-2xl border border-[#1b2440] bg-[#0a0f1d]';
+export const panel = 'rounded-2xl border border-[#27272a] bg-[#111113]';
 
 export const tone = (s) => (s >= 70 ? 'text-emerald-400' : s >= 45 ? 'text-amber-400' : 'text-red-400');
 
@@ -48,7 +48,7 @@ export function ScoreRing({ score, size = 128, empty = false }) {
             <stop offset="1" stopColor="#3b6bff" />
           </linearGradient>
         </defs>
-        <circle cx="60" cy="60" r={r} fill="none" stroke="#17203a" strokeWidth="9" />
+        <circle cx="60" cy="60" r={r} fill="none" stroke="#27272a" strokeWidth="9" />
         <circle
           cx="60"
           cy="60"
@@ -72,10 +72,10 @@ export function ScoreRing({ score, size = 128, empty = false }) {
 export function StatBox({ label, value }) {
   const has = typeof value === 'number';
   return (
-    <div className="rounded-xl border border-[#1b2440] bg-[#0c1224] px-1.5 py-3 text-center">
-      <p className="text-[0.7rem] text-slate-400">{label}</p>
+    <div className="rounded-xl border border-[#27272a] bg-[#161618] px-1.5 py-3 text-center">
+      <p className="text-[0.7rem] text-zinc-400">{label}</p>
       <p className="mt-1 text-2xl font-semibold tabular-nums text-white">{has ? value : '–'}</p>
-      <p className={`text-[0.7rem] ${has ? tone(value) : 'text-slate-600'}`}>{has ? scoreWord(value) : ' '}</p>
+      <p className={`text-[0.7rem] ${has ? tone(value) : 'text-zinc-600'}`}>{has ? scoreWord(value) : ' '}</p>
     </div>
   );
 }
@@ -95,16 +95,16 @@ export function Radar({ items }) {
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto w-full max-w-[380px]" role="img" aria-label={`Skills: ${items.map((i) => `${i.label} ${i.value}`).join(', ')}`}>
       {[0.2, 0.4, 0.6, 0.8, 1].map((f) => (
-        <polygon key={f} points={ring(f)} fill="none" stroke="#1d2850" strokeWidth="1" />
+        <polygon key={f} points={ring(f)} fill="none" stroke="#2e2e32" strokeWidth="1" />
       ))}
       {items.map((_, i) => {
         const [x, y] = pt(i, 1);
-        return <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="#1d2850" strokeWidth="1" />;
+        return <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="#2e2e32" strokeWidth="1" />;
       })}
       <polygon points={shape} fill="rgba(59,107,255,.28)" stroke="#3b6bff" strokeWidth="2" strokeLinejoin="round" />
       {items.map((it, i) => {
         const [x, y] = pt(i, Math.max(0.04, it.value / 100));
-        return <circle key={i} cx={x} cy={y} r="4" fill="#3b6bff" stroke="#0a0f1d" strokeWidth="2" />;
+        return <circle key={i} cx={x} cy={y} r="4" fill="#3b6bff" stroke="#111113" strokeWidth="2" />;
       })}
       {items.map((it, i) => {
         const a = ang(i);
@@ -124,9 +124,9 @@ export function Radar({ items }) {
 
 export function FeedbackRow({ kind, text }) {
   return (
-    <li className="flex items-start justify-between gap-3 text-sm leading-6 text-slate-200">
+    <li className="flex items-start justify-between gap-3 text-sm leading-6 text-zinc-200">
       <span className="flex gap-2.5">
-        <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-slate-500" />
+        <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-zinc-500" />
         <span>{text}</span>
       </span>
       {kind === 'warn' ? (

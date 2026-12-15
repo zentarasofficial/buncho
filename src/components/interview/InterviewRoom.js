@@ -3,13 +3,12 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { FeedbackRow, Radar, ScoreRing, StatBox, headline, panel, radarItems, statItems } from './charts';
+import { FeedbackRow, headline, panel, statItems } from './charts';
 import CodingPanel from './CodingPanel';
 
 /* ------------------------------ small helpers ------------------------------ */
 
 const CPS = 14; // characters spoken per second, used to time the mouth between word events
-const DEFAULT_TIP = 'Be clear and specific. Structure your answer: context, your approach, trade-offs, result.';
 
 const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 
@@ -82,6 +81,8 @@ const ICONS = {
   card: '<rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
   bot: '<rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/>',
+  expand: '<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>',
+  shrink: '<path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>',
   bulb: '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/>',
 };
 
@@ -176,7 +177,7 @@ function SelfVideo({ stream }) {
 
 function Avatar({ letter }) {
   return (
-    <div className="grid h-full w-full place-items-center bg-gradient-to-br from-[#121a30] to-[#0a0f1d]">
+    <div className="grid h-full w-full place-items-center bg-gradient-to-br from-[#141416] to-[#111113]">
       <div className="grid h-24 w-24 place-items-center rounded-full bg-[#2f6bff]/80 text-4xl font-semibold uppercase sm:h-28 sm:w-28">{letter}</div>
     </div>
   );
@@ -226,7 +227,7 @@ function RoundBtn({ label, onClick, off, danger, pressed, disabled, children }) 
       ? 'bg-red-500/25 text-red-300 hover:bg-red-500/35'
       : pressed
         ? 'bg-white text-[#0b0d11]'
-        : 'bg-[#141b30] text-white hover:bg-[#1c2542]';
+        : 'bg-[#1a1a1d] text-white hover:bg-[#262629]';
   return (
     <button type="button" onClick={onClick} disabled={disabled} aria-label={label} title={label} className={`grid h-11 w-11 place-items-center rounded-full transition disabled:opacity-40 ${tone}`}>
       {children}
@@ -240,9 +241,88 @@ function Row({ ok, label, note }) {
       <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${ok ? 'bg-emerald-400' : 'bg-amber-400'}`} />
       <span>
         <span className="font-medium">{label}</span>
-        {note && <span className="block text-xs text-slate-400">{note}</span>}
+        {note && <span className="block text-xs text-zinc-400">{note}</span>}
       </span>
     </li>
+  );
+}
+
+/* ---------------------- score + transcript (see-through) ---------------------- */
+
+function InsightPanel({ open, onOpen, onClose, tab, setTab, live, hasScores, turns, thinking, listRef, openClass, buttonClass }) {
+  if (!open) {
+    return (
+      <button type="button" onClick={onOpen} className={`${buttonClass} z-10 flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-xs font-medium backdrop-blur hover:bg-black/75`}>
+        <Icon name="grid" size={13} /> Score &amp; transcript
+      </button>
+    );
+  }
+  const head = headline(live.overall);
+  return (
+    <div className={`${openClass} flex flex-col overflow-hidden rounded-xl border border-white/10 bg-black/50 text-white backdrop-blur-sm`}>
+      <div className="flex shrink-0 items-center gap-1 border-b border-white/10 p-1.5">
+        {[
+          ['performance', 'Score'],
+          ['transcript', 'Transcript'],
+        ].map(([k, l]) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => setTab(k)}
+            aria-pressed={tab === k}
+            className={`rounded-lg px-3 py-1 text-xs font-semibold transition ${tab === k ? 'bg-white/20 text-white' : 'text-zinc-300 hover:text-white'}`}
+          >
+            {l}
+          </button>
+        ))}
+        <button type="button" onClick={onClose} aria-label="Hide score and transcript" title="Hide" className="ml-auto grid h-7 w-7 place-items-center rounded-lg text-zinc-300 hover:bg-white/15 hover:text-white">
+          <Icon name="close" size={14} />
+        </button>
+      </div>
+
+      {tab === 'performance' ? (
+        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3">
+          <div className="flex items-center gap-3">
+            <span className="text-4xl font-semibold tabular-nums">{hasScores ? live.overall : '–'}</span>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-white">{hasScores ? head[0] : 'Waiting for your first answer'}</p>
+              <p className="text-xs leading-4 text-zinc-300">{hasScores ? head[1] : 'Your live score appears after you answer.'}</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-4 gap-1.5">
+            {statItems(live.scores).map(([label, value]) => (
+              <div key={label} className="rounded-lg bg-white/10 px-1 py-1.5 text-center">
+                <p className="text-[0.65rem] text-zinc-300">{label}</p>
+                <p className="text-base font-semibold tabular-nums">{hasScores && typeof value === 'number' ? value : '–'}</p>
+              </div>
+            ))}
+          </div>
+          {live.feedback?.length > 0 && (
+            <ul className="space-y-2 text-xs">
+              {live.feedback.map((f, i) => (
+                <FeedbackRow key={i} kind={f.kind} text={f.text} />
+              ))}
+            </ul>
+          )}
+        </div>
+      ) : (
+        <div ref={listRef} className="min-h-0 flex-1 space-y-2 overflow-y-auto p-3 text-xs leading-5">
+          {turns.map((t, i) => (
+            <div key={i} className={t.role === 'candidate' ? 'ml-5 rounded-lg bg-white/15 px-2.5 py-1.5' : 'mr-5 rounded-lg bg-black/40 px-2.5 py-1.5'}>
+              <p className="text-[0.6rem] font-semibold uppercase tracking-wider text-zinc-300">
+                {t.role === 'candidate' ? (t.kind === 'code' ? 'You · code' : 'You') : t.kind === 'followup' ? 'Aria · follow-up' : t.kind === 'code_feedback' ? 'Aria · code review' : 'Aria'}
+              </p>
+              {t.kind === 'code' ? (
+                <pre className="mt-1 max-h-32 overflow-auto rounded bg-black/50 p-2 font-mono text-[0.7rem] leading-4">{t.text}</pre>
+              ) : (
+                <p className="mt-0.5 whitespace-pre-wrap">{t.coding ? `Coding problem: ${t.coding.title}` : t.text}</p>
+              )}
+            </div>
+          ))}
+          {thinking && <p className="text-zinc-400">Aria is thinking…</p>}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -273,7 +353,10 @@ export default function InterviewRoom({
   const [aiAudioOn, setAiAudioOn] = useState(true);
   const [captionsOn, setCaptionsOn] = useState(true);
   const [tab, setTab] = useState('performance'); // performance | transcript
-  const [showScores, setShowScores] = useState(true);
+  const [insightOpen, setInsightOpen] = useState(true); // see-through score + transcript on your camera
+  const [codeInsightOpen, setCodeInsightOpen] = useState(false); // the same panel while coding
+  const [isFull, setIsFull] = useState(false);
+  const [fsOk, setFsOk] = useState(false);
   const [answer, setAnswer] = useState('');
   const [interim, setInterim] = useState('');
   const [listening, setListening] = useState(false);
@@ -411,6 +494,27 @@ export default function InterviewRoom({
 
   useEffect(() => {
     setSupportsSR(Boolean(window.SpeechRecognition || window.webkitSpeechRecognition));
+  }, []);
+
+  // Full screen option, and start with the side panel closed on small phones
+  useEffect(() => {
+    setFsOk(Boolean(document.fullscreenEnabled));
+    const onChange = () => setIsFull(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onChange);
+    if (window.innerWidth < 640) setInsightOpen(false);
+    return () => {
+      document.removeEventListener('fullscreenchange', onChange);
+      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+    };
+  }, []);
+
+  const toggleFullscreen = useCallback(() => {
+    try {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen();
+    } catch {
+      /* the browser refused full screen */
+    }
   }, []);
 
   // Moves the mouth every frame and publishes the loudness for the waveform
@@ -604,7 +708,7 @@ export default function InterviewRoom({
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
-  }, [turns, tab, thinking]);
+  }, [turns, tab, thinking, insightOpen, codeInsightOpen]);
 
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -734,8 +838,6 @@ export default function InterviewRoom({
 
   const hasText = Boolean((answer + interim).trim());
   const youSpeaking = micOn && micLevel > 0.12 && !aiSpeaking;
-  const captionYou = `${answer} ${interim}`.trim().slice(-220);
-  const head = headline(live.overall);
 
   const status =
     phase === 'ending'
@@ -752,19 +854,11 @@ export default function InterviewRoom({
                 ? 'Ready. Start speaking when you are ready.'
                 : 'Type your answer in the Transcript tab.';
 
-  const nav = [
-    ['home', 'Interview', '/interview', true],
-    ['clock', 'History', '/interview', false],
-    ['book', 'Question bank', '/problems', false],
-    ['grid', 'Dashboard', '/dashboard', false],
-    ['card', 'Plans', '/pricing', false],
-    ['settings', 'Settings', '/settings', false],
-  ];
 
   /* -------------------------------- render -------------------------------- */
 
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col bg-[#070a12] text-white">
+    <div className="fixed inset-0 z-[100] flex flex-col bg-[#0b0b0c] text-white">
       <style>{CSS}</style>
 
       {/* ============================== LOBBY ============================== */}
@@ -784,7 +878,7 @@ export default function InterviewRoom({
                   </RoundBtn>
                 </div>
               </div>
-              <div className="mt-3 flex items-center gap-3 text-xs text-slate-400" aria-label="Microphone level">
+              <div className="mt-3 flex items-center gap-3 text-xs text-zinc-400" aria-label="Microphone level">
                 <Icon name="mic" size={16} />
                 <div className="flex h-4 flex-1 items-end gap-1">
                   {Array.from({ length: 16 }).map((_, i) => (
@@ -798,7 +892,7 @@ export default function InterviewRoom({
             <div className="flex flex-col justify-center">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#4d8dff]">AI Mock Interview</p>
               <h1 className="mt-2 text-2xl font-semibold sm:text-3xl">Ready to join?</h1>
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-sm text-zinc-400">
                 {role} · {level} · {total} questions
               </p>
               <ul className="mt-5 space-y-3">
@@ -811,10 +905,10 @@ export default function InterviewRoom({
               <button type="button" onClick={join} className="mt-6 rounded-full bg-[#2f6bff] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#2f6bff]/30 transition hover:bg-[#4a80ff]">
                 Join interview
               </button>
-              <Link href="/interview" className="mt-3 text-center text-sm text-slate-400 hover:text-white">
+              <Link href="/interview" className="mt-3 text-center text-sm text-zinc-400 hover:text-white">
                 Back
               </Link>
-              <p className="mt-4 text-xs leading-5 text-slate-500">
+              <p className="mt-4 text-xs leading-5 text-zinc-500">
                 Your video is never uploaded. Voice to text is done by your browser&rsquo;s speech service. Only the text of your answers is sent to Buncho.
               </p>
             </div>
@@ -827,25 +921,36 @@ export default function InterviewRoom({
         <>
           {/* top bar */}
           <header className="flex shrink-0 items-center gap-3 px-3 py-3 sm:px-5">
-            <Link href="/" className="hidden w-[206px] shrink-0 items-center gap-2 text-lg font-bold tracking-tight lg:flex xl:w-[216px]">
+            <Link href="/" className="flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight">
               <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-500 text-[#04140a]">b</span>
-              buncho.
+              <span className="hidden sm:inline">buncho.</span>
             </Link>
             <div className={`${panel} flex min-w-0 flex-1 items-center justify-between gap-3 px-4 py-2.5`}>
               <div className="flex min-w-0 items-center gap-3">
                 <span className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-emerald-400" />
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold">Interview in progress</p>
-                  <p className="truncate text-xs text-slate-400">
+                  <p className="truncate text-xs text-zinc-400">
                     {role} · {level}
                   </p>
                 </div>
               </div>
               <div className="flex shrink-0 items-center gap-3">
-                <span className="hidden items-center gap-1.5 text-sm tabular-nums text-slate-300 sm:flex">
+                <span className="hidden items-center gap-1.5 text-sm tabular-nums text-zinc-300 sm:flex">
                   <Icon name="clock" size={16} />
                   {fmt(seconds)}
                 </span>
+                {fsOk && (
+                  <button
+                    type="button"
+                    onClick={toggleFullscreen}
+                    aria-label={isFull ? 'Exit full screen' : 'Full screen'}
+                    title={isFull ? 'Exit full screen' : 'Full screen'}
+                    className="grid h-9 w-9 place-items-center rounded-lg border border-white/15 text-zinc-300 transition hover:bg-white/10 hover:text-white"
+                  >
+                    <Icon name={isFull ? 'shrink' : 'expand'} size={18} />
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setConfirmEnd(true)}
@@ -860,49 +965,10 @@ export default function InterviewRoom({
           </header>
 
           <div className="min-h-0 flex-1 overflow-y-auto lg:overflow-hidden">
-            <div className={`grid gap-3 px-3 pb-4 sm:px-5 lg:h-full ${codingActive ? 'lg:grid-cols-[minmax(0,1fr)_330px] xl:grid-cols-[minmax(0,1fr)_360px]' : 'lg:grid-cols-[206px_minmax(0,1fr)_330px] xl:grid-cols-[216px_minmax(0,1fr)_360px]'}`}>
-              {/* ---------- left menu ---------- */}
-              {!codingActive && (
-              <aside className={`${panel} hidden flex-col p-3 lg:flex`}>
-                <nav className="space-y-1">
-                  {nav.map(([icon, label, href, active]) => (
-                    <Link
-                      key={label}
-                      href={href}
-                      className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${active ? 'bg-[#2f6bff] text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}
-                    >
-                      <Icon name={icon} size={18} />
-                      {label}
-                    </Link>
-                  ))}
-                </nav>
-                <div className="mt-auto rounded-xl border border-[#1b2440] bg-[#0c1224] p-4">
-                  {credits.isPro ? (
-                    <>
-                      <p className="text-xs text-slate-400">Your plan</p>
-                      <p className="mt-1 text-2xl font-semibold">Pro</p>
-                      <p className="text-xs text-slate-400">Unlimited interviews</p>
-                      <Link href="/billing" className="mt-3 block rounded-lg border border-[#2f6bff]/60 py-2 text-center text-sm font-medium text-[#4d8dff] hover:bg-[#2f6bff]/10">
-                        Manage plan
-                      </Link>
-                    </>
-                  ) : (
-                    <>
-                      <p className="text-xs text-slate-400">Free interviews</p>
-                      <p className="mt-1 text-3xl font-semibold tabular-nums">{credits.left ?? 0}</p>
-                      <p className="text-xs text-slate-400">left this month</p>
-                      <Link href="/pricing" className="mt-3 block rounded-lg border border-[#2f6bff]/60 py-2 text-center text-sm font-medium text-[#4d8dff] hover:bg-[#2f6bff]/10">
-                        See plans
-                      </Link>
-                    </>
-                  )}
-                </div>
-              </aside>
-              )}
-
-              {/* ---------- centre: live coding workspace ---------- */}
+            <div className="mx-auto flex w-full max-w-[1700px] flex-col gap-3 px-3 pb-4 sm:px-5 lg:h-full">
+              {/* ---------- live coding workspace ---------- */}
               {codingActive && (
-                <section className="flex min-h-0 min-w-0 flex-col lg:overflow-hidden">
+                <section className="flex min-h-0 min-w-0 flex-col lg:flex-1 lg:overflow-hidden">
                   <CodingPanel
                     key={`${id}:${lastInterviewer.q}`}
                     problem={codingProblem}
@@ -915,7 +981,7 @@ export default function InterviewRoom({
                     onSkip={() => sendCode({ skipCode: true })}
                     onContinue={continueAfterCode}
                     interviewer={
-                      <div className={`relative h-full w-full bg-gradient-to-b from-[#0f1830] to-[#080c18] ${aiSpeaking ? 'ring-2 ring-inset ring-[#3b6bff]' : ''}`}>
+                      <div className={`relative h-full w-full bg-gradient-to-b from-[#17171a] to-[#0d0d0f] ${aiSpeaking ? 'ring-2 ring-inset ring-[#3b6bff]' : ''}`}>
                         <div className="absolute inset-0 flex justify-center pt-1">
                           <AIFace mouthRef={mouthRef} speaking={aiSpeaking} thinking={codeBusy} listening={false} />
                         </div>
@@ -923,279 +989,193 @@ export default function InterviewRoom({
                       </div>
                     }
                     self={
-                      <div className="relative h-full w-full bg-[#0c1224]">
+                      <div className="relative h-full w-full bg-[#161618]">
                         {hasVideo && camOn ? <SelfVideo stream={stream} /> : <Avatar letter={first[0]} />}
                         <span className="absolute left-2 top-2 rounded bg-black/60 px-1.5 py-0.5 text-[0.65rem] font-medium">{first} (You)</span>
                       </div>
                     }
                   />
+                  <InsightPanel
+                    open={codeInsightOpen}
+                    onOpen={() => setCodeInsightOpen(true)}
+                    onClose={() => setCodeInsightOpen(false)}
+                    tab={tab}
+                    setTab={setTab}
+                    live={live}
+                    hasScores={hasScores}
+                    turns={turns}
+                    thinking={thinking}
+                    listRef={listRef}
+                    openClass="fixed bottom-4 left-4 z-30 h-[45vh] w-[22rem] max-w-[calc(100vw-2rem)]"
+                    buttonClass="fixed bottom-4 left-4"
+                  />
                 </section>
               )}
 
-              {/* ---------- centre: video, question, tip ---------- */}
+              {/* ---------- interviewer, you, and the question ---------- */}
               {!codingActive && (
-              <section className="flex min-w-0 flex-col gap-3 lg:overflow-y-auto">
-                <div className="relative h-[58vh] min-h-[320px] shrink-0 sm:h-[44vh] lg:h-[48vh]">
-                  <div className="grid h-full grid-rows-2 gap-3 sm:grid-cols-[1.25fr_1fr] sm:grid-rows-1">
-                    {/* interviewer */}
-                    <div
-                      className={`relative min-h-0 overflow-hidden rounded-2xl bg-gradient-to-b from-[#0f1830] to-[#080c18] transition ${aiSpeaking ? 'ring-2 ring-[#3b6bff]' : 'ring-1 ring-[#1b2440]'}`}
-                      aria-label="AI interviewer"
-                    >
-                      <div className="absolute inset-x-0 top-0 flex h-[82%] justify-center pt-4">
-                        <AIFace mouthRef={mouthRef} speaking={aiSpeaking} thinking={thinking} listening={listening && !aiSpeaking && !thinking} />
-                      </div>
-                      <div className="absolute left-3 top-3 flex items-center gap-2 rounded-lg border border-[#2a4fd6]/50 bg-[#0a0f1d]/80 px-3 py-1.5 text-xs font-medium">
-                        <span className="h-2 w-2 rounded-full bg-[#3b6bff]" />
-                        Aria · AI Interviewer
+                <section className="flex min-w-0 flex-col gap-3 lg:h-full lg:min-h-0 lg:overflow-y-auto">
+                  <div className="relative h-[58vh] min-h-[320px] shrink-0 sm:h-[50vh] lg:h-auto lg:min-h-[260px] lg:flex-1">
+                    <div className="grid h-full grid-rows-2 gap-3 sm:grid-cols-2 sm:grid-rows-1">
+                      {/* interviewer */}
+                      <div
+                        className={`relative min-h-0 overflow-hidden rounded-2xl bg-gradient-to-b from-[#17171a] to-[#0d0d0f] transition ${aiSpeaking ? 'ring-2 ring-[#3b6bff]' : 'ring-1 ring-[#27272a]'}`}
+                        aria-label="AI interviewer"
+                      >
+                        <div className="absolute inset-x-0 top-0 flex h-[82%] justify-center pt-4">
+                          <AIFace mouthRef={mouthRef} speaking={aiSpeaking} thinking={thinking} listening={listening && !aiSpeaking && !thinking} />
+                        </div>
+                        <div className="absolute left-3 top-3 flex items-center gap-2 rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium">
+                          <span className="h-2 w-2 rounded-full bg-[#3b6bff]" />
+                          Aria · AI Interviewer
+                          {aiSpeaking && (
+                            <span className="flex h-3 items-end gap-0.5" aria-hidden="true">
+                              {[0, 0.2, 0.4].map((d) => (
+                                <span key={d} className="ai-bar h-3 w-0.5 rounded bg-[#5ab0ff]" style={{ animationDelay: `${d}s` }} />
+                              ))}
+                            </span>
+                          )}
+                        </div>
                         {aiSpeaking && (
-                          <span className="flex h-3 items-end gap-0.5" aria-hidden="true">
-                            {[0, 0.2, 0.4].map((d) => (
-                              <span key={d} className="ai-bar h-3 w-0.5 rounded bg-[#5ab0ff]" style={{ animationDelay: `${d}s` }} />
-                            ))}
-                          </span>
+                          <button type="button" onClick={stopSpeaking} className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-black/60 px-3 py-1 text-xs font-medium hover:bg-black/80">
+                            <Icon name="skip" size={12} /> Skip
+                          </button>
+                        )}
+                        {captionsOn && (
+                          <div className="absolute inset-x-3 bottom-[4.75rem] max-h-[30%] overflow-y-auto rounded-xl bg-black/70 px-3 py-2 text-sm leading-6">
+                            {thinking ? <span className="text-zinc-300">Aria is thinking…</span> : <span className={aiSpeaking ? 'text-white' : 'text-zinc-300'}>{lastInterviewer?.text}</span>}
+                          </div>
                         )}
                       </div>
-                      {aiSpeaking && (
-                        <button type="button" onClick={stopSpeaking} className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-black/60 px-3 py-1 text-xs font-medium hover:bg-black/80">
-                          <Icon name="skip" size={12} /> Skip
-                        </button>
-                      )}
-                      {captionsOn && (
-                        <div className="absolute inset-x-3 bottom-[4.75rem] max-h-[30%] overflow-y-auto rounded-xl bg-black/70 px-3 py-2 text-sm leading-6">
-                          {thinking ? <span className="text-slate-300">Aria is thinking…</span> : <span className={aiSpeaking ? 'text-white' : 'text-slate-300'}>{lastInterviewer?.text}</span>}
-                        </div>
-                      )}
-                    </div>
 
-                    {/* you */}
-                    <div className={`relative min-h-0 overflow-hidden rounded-2xl bg-[#0c1224] transition ${youSpeaking ? 'ring-2 ring-emerald-400' : 'ring-1 ring-[#1b2440]'}`} aria-label="You">
-                      {hasVideo && camOn ? <SelfVideo stream={stream} /> : <Avatar letter={first[0]} />}
-                      <div className="absolute left-3 top-3 flex items-center gap-2 rounded-lg bg-black/60 px-3 py-1.5 text-xs font-medium">
-                        {!micOn && <Icon name="micOff" size={12} />}
-                        {first} (You)
+                      {/* you, with the see-through score and transcript on top */}
+                      <div className={`relative min-h-0 overflow-hidden rounded-2xl bg-[#161618] transition ${youSpeaking ? 'ring-2 ring-emerald-400' : 'ring-1 ring-[#27272a]'}`} aria-label="You">
+                        {hasVideo && camOn ? <SelfVideo stream={stream} /> : <Avatar letter={first[0]} />}
+                        <div className="absolute left-3 top-3 flex items-center gap-2 rounded-lg bg-black/60 px-3 py-1.5 text-xs font-medium">
+                          {!micOn && <Icon name="micOff" size={12} />}
+                          {first} (You)
+                        </div>
+                        <InsightPanel
+                          open={insightOpen}
+                          onOpen={() => setInsightOpen(true)}
+                          onClose={() => setInsightOpen(false)}
+                          tab={tab}
+                          setTab={setTab}
+                          live={live}
+                          hasScores={hasScores}
+                          turns={turns}
+                          thinking={thinking}
+                          listRef={listRef}
+                          openClass="fixed inset-x-3 bottom-3 top-20 z-30 sm:absolute sm:inset-x-2 sm:bottom-16 sm:top-12 sm:z-10"
+                          buttonClass="absolute right-3 top-3"
+                        />
                       </div>
-                      {captionsOn && captionYou && <div className="absolute inset-x-3 bottom-[4.75rem] rounded-xl bg-black/70 px-3 py-2 text-sm leading-6">{captionYou}</div>}
                     </div>
-                  </div>
 
-                  {/* controls */}
-                  <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-black/55 p-1.5 backdrop-blur">
-                    <RoundBtn label={micOn ? 'Mute' : 'Unmute'} off={!micOn} onClick={() => setMicOn((v) => !v)}>
-                      <Icon name={micOn ? 'mic' : 'micOff'} size={20} />
-                    </RoundBtn>
-                    <RoundBtn label={camOn && hasVideo ? 'Stop video' : 'Start video'} off={!camOn || !hasVideo} disabled={!hasVideo} onClick={() => setCamOn((v) => !v)}>
-                      <Icon name={camOn && hasVideo ? 'video' : 'videoOff'} size={20} />
-                    </RoundBtn>
-                    <RoundBtn label="Captions" pressed={captionsOn} onClick={() => setCaptionsOn((v) => !v)}>
-                      <Icon name="cc" size={20} />
-                    </RoundBtn>
-                    <RoundBtn
-                      label={aiAudioOn ? 'Interviewer audio on' : 'Interviewer audio off'}
-                      off={!aiAudioOn}
-                      onClick={() => {
-                        if (aiAudioOn) stopSpeaking();
-                        setAiAudioOn((v) => !v);
-                      }}
-                    >
-                      <Icon name={aiAudioOn ? 'speaker' : 'speakerOff'} size={20} />
-                    </RoundBtn>
-                    <RoundBtn label="Repeat question" disabled={thinking || phase === 'ending'} onClick={repeat}>
-                      <Icon name="repeat" size={20} />
-                    </RoundBtn>
-                    <RoundBtn label="End interview" danger disabled={phase === 'ending'} onClick={() => setConfirmEnd(true)}>
-                      <Icon name="end" size={20} />
-                    </RoundBtn>
-                  </div>
-                </div>
-
-                {/* AI question card */}
-                <div className={`${panel} border-[#2a4fd6]/60 p-5 shadow-[0_0_40px_-14px_rgba(47,107,255,0.6)]`}>
-                  <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-[#4d8dff]">
-                    <Icon name="bot" size={18} />
-                    AI question
-                    {lastInterviewer?.kind === 'followup' && (
-                      <span className="rounded-full bg-amber-400/15 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-amber-300">Follow-up</span>
-                    )}
-                    <span className="ml-auto text-xs font-normal text-slate-400">
-                      Question {question} of {total}
-                    </span>
-                  </div>
-                  <p className="mt-3 text-lg leading-8 sm:text-xl">{lastInterviewer?.text}</p>
-                  <div className="mt-4">
-                    <Waveform levelRef={levelRef} />
-                  </div>
-                  {captionYou && (
-                    <p className="mt-1 text-sm leading-6 text-slate-300">
-                      <span className="text-slate-500">You: </span>
-                      {captionYou}
-                    </p>
-                  )}
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                    <p className="flex items-center gap-2 text-xs text-slate-400">
-                      <span className={`h-1.5 w-1.5 rounded-full ${listening ? 'bg-emerald-400' : 'bg-[#3b6bff]'}`} />
-                      {status}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={send}
-                      disabled={!hasText || thinking || phase === 'ending'}
-                      className={`flex h-10 items-center gap-2 rounded-full px-5 text-sm font-semibold transition disabled:opacity-40 ${hasText && !thinking ? 'bg-[#2f6bff] text-white hover:bg-[#4a80ff]' : 'bg-white/10 text-white'}`}
-                    >
-                      <Icon name="send" size={16} />
-                      {thinking ? 'Thinking…' : 'Done answering'}
-                    </button>
-                  </div>
-                  {error && (
-                    <p role="alert" className="mt-3 text-sm text-red-300">
-                      {error}
-                    </p>
-                  )}
-                </div>
-
-                {/* AI tip */}
-                <div className={`${panel} flex items-center gap-3 px-4 py-3`}>
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#2f6bff]/15 text-[#4d8dff]">
-                    <Icon name="bulb" size={18} />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#4d8dff]">AI tip</p>
-                    <p className="text-sm text-slate-300">{live.tip || DEFAULT_TIP}</p>
-                  </div>
-                </div>
-              </section>
-              )}
-
-              {/* ---------- right: performance / transcript ---------- */}
-              <aside className="flex min-w-0 flex-col gap-3 pb-2 lg:overflow-y-auto">
-                <div className={`${panel} flex p-1`} role="tablist">
-                  {[
-                    ['performance', 'Performance'],
-                    ['transcript', 'Transcript'],
-                  ].map(([k, l]) => (
-                    <button
-                      key={k}
-                      type="button"
-                      role="tab"
-                      aria-selected={tab === k}
-                      onClick={() => setTab(k)}
-                      className={`flex-1 rounded-xl py-2 text-sm font-medium transition ${tab === k ? 'bg-[#2f6bff] text-white' : 'text-slate-400 hover:text-white'}`}
-                    >
-                      {l}
-                    </button>
-                  ))}
-                </div>
-
-                {tab === 'performance' && (
-                  <>
-                    {!showScores ? (
-                      <div className={`${panel} p-5 text-center`}>
-                        <p className="text-sm text-slate-300">Live scores are hidden, like in a real interview.</p>
-                        <button type="button" onClick={() => setShowScores(true)} className="mt-3 text-sm font-medium text-[#4d8dff] hover:underline">
-                          Show live scores
-                        </button>
-                      </div>
-                    ) : (
-                      <>
-                        <div className={`${panel} p-4`}>
-                          <div className="flex items-center justify-between">
-                            <h2 className="text-sm font-medium text-slate-300">Your overall performance</h2>
-                            <button type="button" onClick={() => setShowScores(false)} className="text-xs text-slate-500 hover:text-white">
-                              Hide
-                            </button>
-                          </div>
-                          <div className="mt-3 flex items-center gap-4">
-                            <ScoreRing score={live.overall} size={116} empty={!hasScores} />
-                            <div className="min-w-0">
-                              <p className="text-lg font-semibold text-[#4d8dff]">{hasScores ? head[0] : 'Waiting for your first answer'}</p>
-                              <p className="text-sm leading-5 text-slate-400">{hasScores ? head[1] : 'Your live score appears after you answer.'}</p>
-                            </div>
-                          </div>
-                          <div className="mt-4 grid grid-cols-4 gap-2">
-                            {statItems(live.scores).map(([label, value]) => (
-                              <StatBox key={label} label={label} value={hasScores ? value : undefined} />
-                            ))}
-                          </div>
-                        </div>
-
-                        <div className={`${panel} p-4`}>
-                          <h2 className="text-sm font-medium text-slate-300">Skills analysis</h2>
-                          <div className="mt-2">
-                            <Radar items={radarItems(hasScores ? live.scores : null)} />
-                          </div>
-                        </div>
-
-                        <div className={`${panel} p-4`}>
-                          <h2 className="text-sm font-medium text-slate-300">Real-time feedback</h2>
-                          {live.feedback?.length ? (
-                            <ul className="mt-3 space-y-3">
-                              {live.feedback.map((f, i) => (
-                                <FeedbackRow key={i} kind={f.kind} text={f.text} />
-                              ))}
-                            </ul>
-                          ) : (
-                            <p className="mt-3 text-sm text-slate-500">Feedback on your latest answer shows up here.</p>
-                          )}
-                        </div>
-                      </>
-                    )}
-                  </>
-                )}
-
-                {tab === 'transcript' && (
-                  <div className={`${panel} flex min-h-[420px] flex-1 flex-col lg:min-h-0`}>
-                    <div ref={listRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4 text-sm leading-6">
-                      {turns.map((t, i) => (
-                        <div key={i} className={t.role === 'candidate' ? 'ml-6 rounded-xl bg-[#2f6bff]/15 px-3 py-2' : 'mr-6 rounded-xl bg-white/5 px-3 py-2'}>
-                          <p className="text-[0.65rem] font-semibold uppercase tracking-wider text-slate-400">
-                            {t.role === 'candidate' ? (t.kind === 'code' ? 'You · code' : 'You') : t.kind === 'followup' ? 'Aria · follow-up' : t.kind === 'code_feedback' ? 'Aria · code review' : 'Aria'}
-                          </p>
-                          {t.kind === 'code' ? (
-                            <pre className="mt-1 max-h-48 overflow-auto rounded-lg bg-[#070a12] p-2 font-mono text-xs leading-5">{t.text}</pre>
-                          ) : (
-                            <p className="mt-0.5 whitespace-pre-wrap">{t.coding ? `Coding problem: ${t.coding.title}` : t.text}</p>
-                          )}
-                        </div>
-                      ))}
-                      {thinking && <p className="text-xs text-slate-500">Aria is thinking…</p>}
-                    </div>
-                    {codingActive ? (
-                      <p className="shrink-0 border-t border-[#1b2440] p-3 text-xs text-slate-400">This is a coding question. Write your answer in the code editor and press Submit code.</p>
-                    ) : (
-                    <div className="shrink-0 border-t border-[#1b2440] p-3">
-                      <label htmlFor="iv-answer" className="text-xs font-medium text-slate-400">
-                        Your answer {listening && <span className="text-emerald-400">(listening)</span>}
-                      </label>
-                      <textarea
-                        id="iv-answer"
-                        value={answer}
-                        onChange={(e) => updateAnswer(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
-                            e.preventDefault();
-                            send();
-                          }
+                    {/* controls */}
+                    <div className="absolute bottom-3 left-1/2 flex -tranzinc-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-black/55 p-1.5 backdrop-blur">
+                      <RoundBtn label={micOn ? 'Mute' : 'Unmute'} off={!micOn} onClick={() => setMicOn((v) => !v)}>
+                        <Icon name={micOn ? 'mic' : 'micOff'} size={20} />
+                      </RoundBtn>
+                      <RoundBtn label={camOn && hasVideo ? 'Stop video' : 'Start video'} off={!camOn || !hasVideo} disabled={!hasVideo} onClick={() => setCamOn((v) => !v)}>
+                        <Icon name={camOn && hasVideo ? 'video' : 'videoOff'} size={20} />
+                      </RoundBtn>
+                      <RoundBtn label="Captions" pressed={captionsOn} onClick={() => setCaptionsOn((v) => !v)}>
+                        <Icon name="cc" size={20} />
+                      </RoundBtn>
+                      <RoundBtn
+                        label={aiAudioOn ? 'Interviewer audio on' : 'Interviewer audio off'}
+                        off={!aiAudioOn}
+                        onClick={() => {
+                          if (aiAudioOn) stopSpeaking();
+                          setAiAudioOn((v) => !v);
                         }}
-                        rows={4}
-                        disabled={thinking}
-                        placeholder="Speak, or type your answer here. You can fix mistakes before sending."
-                        className="mt-1 w-full resize-none rounded-lg border border-[#1b2440] bg-[#070a12] px-3 py-2 text-sm outline-none focus:border-[#3b6bff] disabled:opacity-60"
-                      />
-                      {interim && <p className="mt-1 text-xs italic text-slate-500">{interim}</p>}
-                      <div className="mt-2 flex items-center justify-between gap-2">
-                        <button type="button" onClick={() => updateAnswer('')} disabled={!answer} className="text-xs text-slate-400 hover:text-white disabled:opacity-40">
+                      >
+                        <Icon name={aiAudioOn ? 'speaker' : 'speakerOff'} size={20} />
+                      </RoundBtn>
+                      <RoundBtn label="Repeat question" disabled={thinking || phase === 'ending'} onClick={repeat}>
+                        <Icon name="repeat" size={20} />
+                      </RoundBtn>
+                      {fsOk && (
+                        <RoundBtn label={isFull ? 'Exit full screen' : 'Full screen'} pressed={isFull} onClick={toggleFullscreen}>
+                          <Icon name={isFull ? 'shrink' : 'expand'} size={20} />
+                        </RoundBtn>
+                      )}
+                      <RoundBtn label="End interview" danger disabled={phase === 'ending'} onClick={() => setConfirmEnd(true)}>
+                        <Icon name="end" size={20} />
+                      </RoundBtn>
+                    </div>
+                  </div>
+
+                  {/* AI question + your answer box */}
+                  <div className={`${panel} shrink-0 p-4 sm:p-5`}>
+                    <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-[#4d8dff]">
+                      <Icon name="bot" size={18} />
+                      AI question
+                      {lastInterviewer?.kind === 'followup' && (
+                        <span className="rounded-full bg-amber-400/15 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-amber-300">Follow-up</span>
+                      )}
+                      <span className="ml-auto text-xs font-normal text-zinc-400">
+                        Question {question} of {total}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-lg leading-7 sm:text-xl">{lastInterviewer?.text}</p>
+                    <div className="mt-2">
+                      <Waveform levelRef={levelRef} />
+                    </div>
+
+                    <label htmlFor="iv-answer" className="mt-1 block text-xs font-medium text-zinc-400">
+                      Your answer {listening && <span className="text-emerald-400">(listening)</span>}
+                    </label>
+                    <textarea
+                      id="iv-answer"
+                      value={answer}
+                      onChange={(e) => updateAnswer(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+                          e.preventDefault();
+                          send();
+                        }
+                      }}
+                      rows={3}
+                      disabled={thinking}
+                      placeholder="Speak, or type your answer here. You can fix mistakes before sending."
+                      className="mt-1 w-full resize-none rounded-lg border border-[#27272a] bg-[#0b0b0c] px-3 py-2 text-sm outline-none focus:border-[#3b6bff] disabled:opacity-60"
+                    />
+                    {interim && <p className="mt-1 text-xs italic text-zinc-500">{interim}</p>}
+
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
+                        <p className="flex items-center gap-2 text-xs text-zinc-400">
+                          <span className={`h-1.5 w-1.5 rounded-full ${listening ? 'bg-emerald-400' : 'bg-[#3b6bff]'}`} />
+                          {status}
+                        </p>
+                        <button type="button" onClick={() => updateAnswer('')} disabled={!answer} className="text-xs text-zinc-400 hover:text-white disabled:opacity-40">
                           Clear
                         </button>
-                        <label className="flex cursor-pointer items-center gap-1.5 text-xs text-slate-400">
+                        <label className="flex cursor-pointer items-center gap-1.5 text-xs text-zinc-400">
                           <input type="checkbox" checked={autoSend} onChange={(e) => setAutoSend(e.target.checked)} />
                           Auto-send after a 5s pause
                         </label>
                       </div>
+                      <button
+                        type="button"
+                        onClick={send}
+                        disabled={!hasText || thinking || phase === 'ending'}
+                        className={`flex h-10 items-center gap-2 rounded-full px-5 text-sm font-semibold transition disabled:opacity-40 ${hasText && !thinking ? 'bg-[#2f6bff] text-white hover:bg-[#4a80ff]' : 'bg-white/10 text-white'}`}
+                      >
+                        <Icon name="send" size={16} />
+                        {thinking ? 'Thinking…' : 'Done answering'}
+                      </button>
                     </div>
+                    {error && (
+                      <p role="alert" className="mt-3 text-sm text-red-300">
+                        {error}
+                      </p>
                     )}
                   </div>
-                )}
-              </aside>
+                </section>
+              )}
             </div>
           </div>
         </>
@@ -1206,7 +1186,7 @@ export default function InterviewRoom({
         <div className="absolute inset-0 z-30 grid place-items-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="end-h">
           <div className={`w-full max-w-sm p-6 ${panel}`}>
             <h2 id="end-h" className="text-lg font-semibold">End the interview?</h2>
-            <p className="mt-2 text-sm text-slate-400">You will get a report for the questions you have answered so far.</p>
+            <p className="mt-2 text-sm text-zinc-400">You will get a report for the questions you have answered so far.</p>
             <div className="mt-5 flex justify-end gap-3">
               <button type="button" onClick={() => setConfirmEnd(false)} className="rounded-full bg-white/10 px-4 py-2 text-sm font-medium hover:bg-white/20">
                 Keep going
@@ -1221,11 +1201,11 @@ export default function InterviewRoom({
 
       {/* wrapping up */}
       {phase === 'ending' && (
-        <div className="absolute inset-0 z-40 grid place-items-center bg-[#070a12]/90">
+        <div className="absolute inset-0 z-40 grid place-items-center bg-[#0b0b0c]/90">
           <div className="text-center">
             <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-white/20 border-t-[#3b6bff]" />
             <p className="mt-4 text-sm font-medium">Preparing your report…</p>
-            <p className="mt-1 text-xs text-slate-500">This takes a few seconds.</p>
+            <p className="mt-1 text-xs text-zinc-500">This takes a few seconds.</p>
           </div>
         </div>
       )}
