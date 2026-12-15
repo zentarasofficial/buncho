@@ -1,14 +1,17 @@
 import Link from 'next/link';
+import { CODE_LANGUAGES } from '@/lib/interview/code';
 import { FeedbackRow, Radar, ScoreRing, StatBox, headline, panel, radarItems, statItems, tone } from './charts';
-import { SOURCES } from '@/lib/interview/config';
 
 const VERDICT = {
   strong: ['Strong', 'bg-emerald-400/15 text-emerald-300'],
+  correct: ['Correct', 'bg-emerald-400/15 text-emerald-300'],
   partial: ['Partial', 'bg-amber-400/15 text-amber-300'],
   shallow: ['Shallow', 'bg-amber-400/15 text-amber-300'],
   incorrect: ['Incorrect', 'bg-red-400/15 text-red-300'],
   dont_know: ['Did not know', 'bg-red-400/15 text-red-300'],
 };
+
+const LANG_LABEL = Object.fromEntries(Object.entries(CODE_LANGUAGES).map(([k, v]) => [k, v.label]));
 
 const Bullets = ({ items }) => (
   <ul className="mt-2 space-y-1.5 text-sm text-slate-300">
@@ -37,7 +40,7 @@ export default function ReportView({ interview, report, turns }) {
             </Link>
             <h1 className="mt-2 text-2xl font-semibold tracking-tight">Interview report</h1>
             <p className="mt-1 text-sm text-slate-400">
-              {interview.role} · {interview.level} · {SOURCES[interview.source]?.label} · {date}
+              {interview.role} · {interview.level} · {interview.sourceLabel} · {date}
             </p>
           </div>
           <Link href="/interview" className="rounded-full bg-[#2f6bff] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#2f6bff]/30 hover:bg-[#4a80ff]">
@@ -106,7 +109,7 @@ export default function ReportView({ interview, report, turns }) {
                       <span className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
                         <span>Q{q.index + 1}</span>
                         <span>·</span>
-                        <span>{q.origin === 'resume' ? 'From your resume' : q.topic}</span>
+                        <span>{q.origin === 'resume' ? 'From your resume' : q.origin === 'coding' ? `Live coding${q.language ? ` · ${LANG_LABEL[q.language] ?? q.language}` : ''}` : q.topic}</span>
                         {v && <span className={`rounded-full px-2 py-0.5 font-semibold ${v[1]}`}>{v[0]}</span>}
                       </span>
                       <span className="mt-1 block text-sm font-medium leading-6">{q.text}</span>
@@ -120,6 +123,20 @@ export default function ReportView({ interview, report, turns }) {
                   {q.score !== null && (
                     <div className="space-y-3 border-t border-[#1b2440] px-5 py-4 text-sm leading-6 text-slate-300">
                       {q.feedback && <p>{q.feedback}</p>}
+                      {q.origin === 'coding' && q.code && (
+                        <div>
+                          <p className="font-semibold text-white">Your code{q.language ? ` (${LANG_LABEL[q.language] ?? q.language})` : ''}</p>
+                          <pre className="mt-1 max-h-72 overflow-auto rounded-lg border border-[#1b2440] bg-[#070a12] p-3 font-mono text-xs leading-5 text-slate-200">{q.code}</pre>
+                          {(q.timeComplexity || q.spaceComplexity) && (
+                            <p className="mt-2 text-xs text-slate-400">
+                              {q.timeComplexity && <>Time {q.timeComplexity}</>}
+                              {q.timeComplexity && q.spaceComplexity && ' · '}
+                              {q.spaceComplexity && <>Space {q.spaceComplexity}</>}
+                            </p>
+                          )}
+                          {q.failingCase && <p className="mt-2 text-xs text-amber-300">Failing case: {q.failingCase}</p>}
+                        </div>
+                      )}
                       {q.missing?.length > 0 && (
                         <div>
                           <p className="font-semibold text-white">What was missing</p>
@@ -181,12 +198,16 @@ export default function ReportView({ interview, report, turns }) {
           <summary className="cursor-pointer list-none px-5 py-4 text-sm font-medium text-slate-300 hover:bg-white/[0.03]">Full transcript</summary>
           <div className="space-y-3 border-t border-[#1b2440] px-5 py-4 text-sm leading-6 text-slate-300">
             {turns.map((t, i) => (
-              <p key={i}>
+              <div key={i}>
                 <span className={`font-semibold ${t.role === 'candidate' ? 'text-[#4d8dff]' : 'text-white'}`}>
-                  {t.role === 'candidate' ? 'You' : t.kind === 'followup' ? 'Aria (follow-up)' : 'Aria'}:
+                  {t.role === 'candidate' ? 'You' : t.kind === 'followup' ? 'Aria (follow-up)' : t.kind === 'code_feedback' ? 'Aria (code review)' : 'Aria'}:
                 </span>{' '}
-                <span className="whitespace-pre-wrap">{t.text}</span>
-              </p>
+                {t.kind === 'code' ? (
+                  <pre className="mt-1 overflow-auto rounded-lg border border-[#1b2440] bg-[#070a12] p-3 font-mono text-xs leading-5">{t.text}</pre>
+                ) : (
+                  <span className="whitespace-pre-wrap">{t.text}</span>
+                )}
+              </div>
             ))}
           </div>
         </details>

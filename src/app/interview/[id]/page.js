@@ -3,7 +3,7 @@ import { prisma } from '@/lib/prisma';
 import { getOrCreateUser } from '@/lib/user';
 import { liveStats, publicTurn } from '@/lib/interview/engine';
 import { getInterviewQuota } from '@/lib/interview/quota';
-import { LEVELS } from '@/lib/interview/config';
+import { LEVELS, sourceLabel } from '@/lib/interview/config';
 import InterviewRoom from '@/components/interview/InterviewRoom';
 import ReportView from '@/components/interview/ReportView';
 
@@ -23,7 +23,7 @@ export default async function InterviewPage({ params }) {
   if (iv.status === 'COMPLETED' && iv.report) {
     return (
       <ReportView
-        interview={{ id: iv.id, role: iv.role, level, source: iv.source, createdAt: iv.createdAt }}
+        interview={{ id: iv.id, role: iv.role, level, sourceLabel: sourceLabel(iv.source, iv.meta), createdAt: iv.createdAt }}
         report={iv.report}
         turns={rawTurns.map(publicTurn)}
       />

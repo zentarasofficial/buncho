@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FeedbackRow, Radar, ScoreRing, StatBox, headline, panel, radarItems, statItems } from './charts';
+import CodingPanel from './CodingPanel';
 
 /* ------------------------------ small helpers ------------------------------ */
 
@@ -283,6 +284,8 @@ export default function InterviewRoom({
   const [autoSend, setAutoSend] = useState(false);
   const [supportsSR, setSupportsSR] = useState(true);
   const [supportsTTS, setSupportsTTS] = useState(true);
+  const [codeBusy, setCodeBusy] = useState(false);
+  const [codeResult, setCodeResult] = useState(null); // the interviewer's review of the code you just submitted
 
   const streamRef = useRef(null);
   const recRef = useRef(null);
@@ -301,7 +304,9 @@ export default function InterviewRoom({
   const startListeningRef = useRef(() => {});
   const sendRef = useRef(() => {});
   const latest = useRef({});
-  latest.current = { phase, micOn, thinking, aiAudioOn, autoSend, supportsSR };
+  const codingProblem = [...turns].reverse().find((t) => t.role === 'interviewer')?.coding ?? null;
+  const codingActive = phase === 'live' && Boolean(codingProblem);
+  latest.current = { phase, micOn, thinking, aiAudioOn, autoSend, supportsSR, codingActive };
 
   const hasVideo = Boolean(stream && stream.getVideoTracks().length > 0);
   const lastInterviewer = [...turns].reverse().find((t) => t.role === 'interviewer');
@@ -528,7 +533,7 @@ export default function InterviewRoom({
 
   const startListening = useCallback(() => {
     const L = latest.current;
-    if (!L.micOn || L.phase !== 'live' || L.thinking || aiSpeakingRef.current || !L.supportsSR) return;
+    if (!L.micOn || L.phase !== 'live' || L.thinking || L.codingActive || aiSpeakingRef.current || !L.supportsSR) return;
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) return;
     wantListenRef.current = true;
@@ -585,9 +590,9 @@ export default function InterviewRoom({
 
   // Listen only when it is your turn
   useEffect(() => {
-    if (phase === 'live' && micOn && !aiSpeaking && !thinking && supportsSR) startListening();
+    if (phase === 'live' && micOn && !aiSpeaking && !thinking && !codingActive && supportsSR) startListening();
     else stopListening();
-  }, [phase, micOn, aiSpeaking, thinking, supportsSR, startListening, stopListening]);
+  }, [phase, micOn, aiSpeaking, thinking, codingActive, supportsSR, startListening, stopListening]);
 
   /* ---- timer, scrolling, cleanup ---- */
 
@@ -643,7 +648,7 @@ export default function InterviewRoom({
 
   async function send() {
     const text = `${answerRef.current} ${interimRef.current}`.trim();
-    if (!text || latest.current.thinking || latest.current.phase !== 'live') return;
+    if (!text || latest.current.thinking || latest.current.codingActive || latest.current.phase !== 'live') return;
     clearTimeout(silenceRef.current);
     stopSpeaking();
     stopListening();
@@ -670,6 +675,42 @@ export default function InterviewRoom({
     }
   }
   sendRef.current = send;
+
+  // Sends your code (or a skip) and shows the interviewer's review. The next question appears when you press Next.
+  async function sendCode(body) {
+    if (codeBusy || latest.current.phase !== 'live') return;
+    stopSpeaking();
+    setCodeBusy(true);
+    setError('');
+    try {
+      const { ok, data } = await post(id, body);
+      if (!ok) {
+        setError(data.error || 'Something went wrong. Your code is saved in the editor, try submitting again.');
+        setCodeBusy(false);
+        return;
+      }
+      const added = data.added ?? [];
+      const review = added.find((t) => t.kind === 'code_feedback');
+      if (data.live) setLive(data.live);
+      setCodeResult({ verdict: review?.verdict, text: review?.text ?? '', review: review?.review, done: Boolean(data.done), added });
+      setCodeBusy(false);
+      if (review?.text) speak(review.text);
+    } catch {
+      setError('Network problem. Your code is saved in the editor, try submitting again.');
+      setCodeBusy(false);
+    }
+  }
+
+  function continueAfterCode() {
+    const r = codeResult;
+    stopSpeaking();
+    setCodeResult(null);
+    if (!r) return;
+    if (r.done) return finish();
+    setTurns((t) => [...t, ...r.added]);
+    const next = r.added.filter((t) => t.role === 'interviewer' && t.kind !== 'code_feedback').pop();
+    if (next) speak(next.text);
+  }
 
   async function endInterview() {
     setConfirmEnd(false);
@@ -819,8 +860,9 @@ export default function InterviewRoom({
           </header>
 
           <div className="min-h-0 flex-1 overflow-y-auto lg:overflow-hidden">
-            <div className="grid gap-3 px-3 pb-4 sm:px-5 lg:h-full lg:grid-cols-[206px_minmax(0,1fr)_330px] xl:grid-cols-[216px_minmax(0,1fr)_360px]">
+            <div className={`grid gap-3 px-3 pb-4 sm:px-5 lg:h-full ${codingActive ? 'lg:grid-cols-[minmax(0,1fr)_330px] xl:grid-cols-[minmax(0,1fr)_360px]' : 'lg:grid-cols-[206px_minmax(0,1fr)_330px] xl:grid-cols-[216px_minmax(0,1fr)_360px]'}`}>
               {/* ---------- left menu ---------- */}
+              {!codingActive && (
               <aside className={`${panel} hidden flex-col p-3 lg:flex`}>
                 <nav className="space-y-1">
                   {nav.map(([icon, label, href, active]) => (
@@ -856,8 +898,42 @@ export default function InterviewRoom({
                   )}
                 </div>
               </aside>
+              )}
+
+              {/* ---------- centre: live coding workspace ---------- */}
+              {codingActive && (
+                <section className="flex min-h-0 min-w-0 flex-col lg:overflow-hidden">
+                  <CodingPanel
+                    key={`${id}:${lastInterviewer.q}`}
+                    problem={codingProblem}
+                    draftKey={`buncho-code:${id}:${lastInterviewer.q}`}
+                    qLabel={`Question ${question} of ${total}`}
+                    busy={codeBusy}
+                    error={error}
+                    result={codeResult}
+                    onSubmit={(code, language) => sendCode({ code, language })}
+                    onSkip={() => sendCode({ skipCode: true })}
+                    onContinue={continueAfterCode}
+                    interviewer={
+                      <div className={`relative h-full w-full bg-gradient-to-b from-[#0f1830] to-[#080c18] ${aiSpeaking ? 'ring-2 ring-inset ring-[#3b6bff]' : ''}`}>
+                        <div className="absolute inset-0 flex justify-center pt-1">
+                          <AIFace mouthRef={mouthRef} speaking={aiSpeaking} thinking={codeBusy} listening={false} />
+                        </div>
+                        <span className="absolute left-2 top-2 rounded bg-black/60 px-1.5 py-0.5 text-[0.65rem] font-medium">Aria · AI Interviewer</span>
+                      </div>
+                    }
+                    self={
+                      <div className="relative h-full w-full bg-[#0c1224]">
+                        {hasVideo && camOn ? <SelfVideo stream={stream} /> : <Avatar letter={first[0]} />}
+                        <span className="absolute left-2 top-2 rounded bg-black/60 px-1.5 py-0.5 text-[0.65rem] font-medium">{first} (You)</span>
+                      </div>
+                    }
+                  />
+                </section>
+              )}
 
               {/* ---------- centre: video, question, tip ---------- */}
+              {!codingActive && (
               <section className="flex min-w-0 flex-col gap-3 lg:overflow-y-auto">
                 <div className="relative h-[58vh] min-h-[320px] shrink-0 sm:h-[44vh] lg:h-[48vh]">
                   <div className="grid h-full grid-rows-2 gap-3 sm:grid-cols-[1.25fr_1fr] sm:grid-rows-1">
@@ -988,6 +1064,7 @@ export default function InterviewRoom({
                   </div>
                 </div>
               </section>
+              )}
 
               {/* ---------- right: performance / transcript ---------- */}
               <aside className="flex min-w-0 flex-col gap-3 pb-2 lg:overflow-y-auto">
@@ -1071,13 +1148,20 @@ export default function InterviewRoom({
                       {turns.map((t, i) => (
                         <div key={i} className={t.role === 'candidate' ? 'ml-6 rounded-xl bg-[#2f6bff]/15 px-3 py-2' : 'mr-6 rounded-xl bg-white/5 px-3 py-2'}>
                           <p className="text-[0.65rem] font-semibold uppercase tracking-wider text-slate-400">
-                            {t.role === 'candidate' ? 'You' : t.kind === 'followup' ? 'Aria · follow-up' : 'Aria'}
+                            {t.role === 'candidate' ? (t.kind === 'code' ? 'You · code' : 'You') : t.kind === 'followup' ? 'Aria · follow-up' : t.kind === 'code_feedback' ? 'Aria · code review' : 'Aria'}
                           </p>
-                          <p className="mt-0.5 whitespace-pre-wrap">{t.text}</p>
+                          {t.kind === 'code' ? (
+                            <pre className="mt-1 max-h-48 overflow-auto rounded-lg bg-[#070a12] p-2 font-mono text-xs leading-5">{t.text}</pre>
+                          ) : (
+                            <p className="mt-0.5 whitespace-pre-wrap">{t.coding ? `Coding problem: ${t.coding.title}` : t.text}</p>
+                          )}
                         </div>
                       ))}
                       {thinking && <p className="text-xs text-slate-500">Aria is thinking…</p>}
                     </div>
+                    {codingActive ? (
+                      <p className="shrink-0 border-t border-[#1b2440] p-3 text-xs text-slate-400">This is a coding question. Write your answer in the code editor and press Submit code.</p>
+                    ) : (
                     <div className="shrink-0 border-t border-[#1b2440] p-3">
                       <label htmlFor="iv-answer" className="text-xs font-medium text-slate-400">
                         Your answer {listening && <span className="text-emerald-400">(listening)</span>}
@@ -1108,6 +1192,7 @@ export default function InterviewRoom({
                         </label>
                       </div>
                     </div>
+                    )}
                   </div>
                 )}
               </aside>

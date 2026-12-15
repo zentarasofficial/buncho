@@ -7,7 +7,7 @@ import { getAllTopics } from '@/lib/questions/data';
 import { getCompany } from '@/lib/companies';
 import { COMPANY_FILTER_PRO_ONLY } from '@/lib/problems';
 import { getInterviewQuota } from '@/lib/interview/quota';
-import { SOURCES, FREE_INTERVIEWS_PER_MONTH } from '@/lib/interview/config';
+import { SECTIONS, FREE_INTERVIEWS_PER_MONTH, sourceLabel } from '@/lib/interview/config';
 import SetupForm from '@/components/interview/SetupForm';
 import { ProBadge } from '@/components/ProBadge';
 import { BackLink, Eyebrow, Gradient, Hero, card } from '@/components/ui';
@@ -33,7 +33,7 @@ export default async function InterviewSetupPage({ searchParams }) {
       where: { userId: user.id },
       orderBy: { createdAt: 'desc' },
       take: 10,
-      select: { id: true, role: true, source: true, status: true, overallScore: true, createdAt: true },
+      select: { id: true, role: true, source: true, meta: true, status: true, overallScore: true, createdAt: true },
     }),
   ]);
 
@@ -65,7 +65,7 @@ export default async function InterviewSetupPage({ searchParams }) {
             An interviewer that <Gradient>pushes back.</Gradient>
           </h1>
           <p className="mt-3 max-w-2xl text-base text-muted">
-            Answer by voice or text. The AI asks follow-ups when your answer is shallow or wrong, then gives you a detailed report on accuracy, depth, clarity and confidence.
+            Answer by voice or text, or write code in a live editor. The AI asks follow-ups when your answer is shallow or wrong, then gives you a detailed report on accuracy, depth, clarity and confidence.
           </p>
           <p className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-line bg-surface/80 px-3.5 py-1.5 text-sm">
             {quota.isPro ? (
@@ -86,12 +86,12 @@ export default async function InterviewSetupPage({ searchParams }) {
       </Hero>
 
       {quota.canStart ? (
-        <SetupForm sources={SOURCES} groups={groups} isPro={quota.isPro} left={quota.left} company={company} />
+        <SetupForm sections={SECTIONS} groups={groups} isPro={quota.isPro} left={quota.left} company={company} />
       ) : (
         <section className={`${card} mt-6 p-6 text-center sm:p-8`}>
           <h2 className="text-xl font-semibold">You have used your {FREE_INTERVIEWS_PER_MONTH} free interviews this month</h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-            Your free interviews come back on {resets}. Or upgrade to Buncho Pro and practise as much as you like, using your resume, the question bank or both.
+            Your free interviews come back on {resets}. Or upgrade to Buncho Pro and practise as much as you like, using your resume, the question bank, live coding or any mix.
           </p>
           <Link
             href="/pricing"
@@ -112,7 +112,7 @@ export default async function InterviewSetupPage({ searchParams }) {
                   <span className="min-w-0">
                     <span className="block truncate font-medium">{p.role}</span>
                     <span className="block text-xs text-muted">
-                      {SOURCES[p.source]?.label} · {dateFmt(p.createdAt)}
+                      {sourceLabel(p.source, p.meta)} · {dateFmt(p.createdAt)}
                     </span>
                   </span>
                   {p.status === 'COMPLETED' ? (

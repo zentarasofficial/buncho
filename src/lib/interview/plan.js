@@ -1,7 +1,7 @@
 import { getAllTopics } from '@/lib/questions/data';
 import { companySlug as slugOfCompany } from '@/lib/companies';
 import { llmJson } from '@/lib/ai/llm';
-import { LEVELS } from './config';
+import { LEVELS, splitCounts } from './config';
 
 export class PlanError extends Error {}
 
@@ -107,48 +107,117 @@ ${resumeText}
   };
 }
 
-const interleave = (a, b) => {
-  const out = [];
-  for (let i = 0; i < Math.max(a.length, b.length); i += 1) {
-    if (a[i]) out.push(a[i]);
-    if (b[i]) out.push(b[i]);
+async function codingProblems({ role, level, count }) {
+  const system =
+    'You are a senior engineer writing coding problems for a live coding round of a technical interview. Reply with JSON only. ' +
+    'Every problem must be correct, self-contained and solvable without running any special setup.';
+
+  const user = `Target role: ${role}
+Level: ${LEVELS[level] ?? level}
+
+Write exactly ${count} different coding problems.
+
+Rules:
+- Each problem can be solved in 15 to 25 minutes, in any of Java, Python, JavaScript or C++, with no external libraries.
+- The solution is a function (or a small class) that takes arguments and returns a value. No file or network access, no reading from stdin.
+- Cover different patterns (for example hashing, strings, two pointers or sliding window, stack or queue, sorting and searching, trees or graphs, dynamic programming, a small class design).
+- Match the difficulty to the level: fresher mostly EASY, junior EASY to MEDIUM, mid MEDIUM, senior MEDIUM to HARD.
+- For AI, ML, data or backend roles, prefer practical problems (top-k, sliding window metrics, text chunking, batching, rate limiter, LRU cache) over puzzle tricks. Classic algorithm problems are fine too.
+- The statement must define the input, the output and the edge cases. Give 2 examples and check each example by hand before you write it.
+- "hint" names the function to write, in plain words, for example: twoSum(nums, target) returns the two indices.
+- "solutionNotes" is hidden from the candidate: the expected approach, the best time and space complexity, and the edge cases that break wrong solutions.
+
+JSON shape:
+{"problems":[{"title":"","statement":"","hint":"","examples":[{"input":"","output":"","explanation":""}],"constraints":[""],"difficulty":"EASY|MEDIUM|HARD","topic":"short pattern name","solutionNotes":""}]}`;
+
+  const out = await llmJson({ system, user, maxTokens: 3000, temperature: 0.6 });
+  const strings = (v, n, len) => (Array.isArray(v) ? v.map((x) => str(x, len)).filter(Boolean).slice(0, n) : []);
+
+  return (Array.isArray(out?.problems) ? out.problems : [])
+    .map((q) => {
+      const title = str(q?.title, 80);
+      const statement = str(q?.statement, 1600);
+      const examples = (Array.isArray(q?.examples) ? q.examples : [])
+        .map((e) => ({ input: str(e?.input, 240), output: str(e?.output, 240), explanation: str(e?.explanation, 300) }))
+        .filter((e) => e.input && e.output)
+        .slice(0, 3);
+      const difficulty = ['EASY', 'MEDIUM', 'HARD'].includes(String(q?.difficulty).toUpperCase()) ? String(q.difficulty).toUpperCase() : 'MEDIUM';
+      const hint = str(q?.hint, 140);
+      return {
+        type: 'coding',
+        origin: 'coding',
+        // What Aria says out loud. The full problem is shown in the editor.
+        text: `Now a coding question: ${title}. Read the full problem on your screen, pick a language, write your solution, and press Submit when you are done.`,
+        title,
+        statement,
+        hint,
+        examples,
+        constraints: strings(q?.constraints, 6, 140),
+        topic: `Coding: ${str(q?.topic, 30) || 'Problem solving'}`,
+        solutionNotes: str(q?.solutionNotes, 1000),
+        difficulty,
+        bankId: null,
+        topicSlug: null,
+        focus: '',
+        context: '',
+      };
+    })
+    .filter((q) => q.title && q.statement.length > 30 && q.examples.length > 0)
+    .slice(0, count);
+}
+
+/** Random order for a mixed interview: no fixed pattern, never 3 of the same kind in a row, and coding problems are not back to back. */
+function shuffleMix(items) {
+  if (new Set(items.map((i) => i.origin)).size < 2) return items;
+  const arr = [...items];
+  const bad = (a) =>
+    a.some((x, i) => i >= 2 && x.origin === a[i - 1].origin && x.origin === a[i - 2].origin) ||
+    a.some((x, i) => i >= 1 && x.type === 'coding' && a[i - 1].type === 'coding');
+  for (let attempt = 0; attempt < 50; attempt += 1) {
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    if (!bad(arr)) break;
   }
-  return out;
-};
+  return arr;
+}
 
 /**
  * Builds the list of questions for an interview. Returns { items, meta }. Throws PlanError with a message the user can read.
+ * `sections` is any non-empty mix of 'resume', 'bank' and 'coding'. The questions of all chosen parts are shuffled together.
  * `company` is a company slug: when set, bank questions come only from the questions tagged to that company.
  */
-export async function buildPlan({ source, role, level, count, topicSlugs, resumeText, isPro, company = '' }) {
+export async function buildPlan({ sections, role, level, count, topicSlugs, resumeText, isPro, company = '' }) {
+  const n = splitCounts(count, sections);
+  const busy = new PlanError('The AI is busy right now. Please try again in a minute.');
+
+  // The resume questions and the coding problems do not depend on each other, so write them at the same time
+  const [resumeOut, codingItems] = await Promise.all([
+    n.resume > 0 ? resumeQuestions({ role, level, count: n.resume, resumeText }).catch(() => { throw busy; }) : null,
+    n.coding > 0 ? codingProblems({ role, level, count: n.coding }).catch(() => { throw busy; }) : [],
+  ]);
+
   let resumeItems = [];
   let skills = [];
   let summary = '';
   let flags = [];
-
-  if (source !== 'BANK') {
-    const wanted = source === 'RESUME' ? count : Math.ceil(count / 2);
-    let out;
-    try {
-      out = await resumeQuestions({ role, level, count: wanted, resumeText });
-    } catch {
-      throw new PlanError('The AI is busy right now. Please try again in a minute.');
-    }
-    if (out.questions.length < Math.min(3, wanted)) {
+  if (resumeOut) {
+    if (resumeOut.questions.length < Math.min(3, n.resume)) {
       throw new PlanError('We could not build enough questions from that resume. Add more detail about your projects and try again.');
     }
-    skills = out.skills;
-    summary = out.summary;
-    flags = out.flags;
-    resumeItems = out.questions.map((q) => ({ ...q, origin: 'resume', bankId: null, topicSlug: null }));
+    skills = resumeOut.skills;
+    summary = resumeOut.summary;
+    flags = resumeOut.flags;
+    resumeItems = resumeOut.questions.map((q) => ({ ...q, origin: 'resume', bankId: null, topicSlug: null }));
   }
+  if (n.coding > 0 && !codingItems.length) throw new PlanError('We could not prepare the coding problems. Please try again.');
 
-  const bankCount = count - resumeItems.length;
   let bankItems = [];
-  if (bankCount > 0) {
+  if (n.bank > 0) {
     const pool = bankPool({ topicSlugs, isPro, company });
     if (!pool.length) throw new PlanError('No questions are available for those topics.');
-    bankItems = pickBank(pool, bankCount, level, skills).map((q) => ({
+    bankItems = pickBank(pool, n.bank, level, skills).map((q) => ({
       text: q.title,
       origin: 'bank',
       bankId: q.id,
@@ -160,7 +229,7 @@ export async function buildPlan({ source, role, level, count, topicSlugs, resume
     }));
   }
 
-  const items = interleave(resumeItems, bankItems);
+  const items = shuffleMix([...resumeItems, ...bankItems, ...codingItems]);
   if (!items.length) throw new PlanError('We could not build an interview. Please try again.');
-  return { items, meta: { summary, flags, skills } };
+  return { items, meta: { summary, flags, skills, sections } };
 }

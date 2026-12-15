@@ -6,7 +6,8 @@ import { COMPANY_FILTER_PRO_ONLY } from '@/lib/problems';
 import { getInterviewQuota, createInterviewIfAllowed } from '@/lib/interview/quota';
 import { readResume } from '@/lib/interview/resume';
 import { buildPlan, PlanError } from '@/lib/interview/plan';
-import { LEVELS, QUESTION_COUNTS, SOURCES, FREE_INTERVIEWS_PER_MONTH } from '@/lib/interview/config';
+import { questionTurn } from '@/lib/interview/engine';
+import { LEVELS, QUESTION_COUNTS, SECTION_KEYS, FREE_INTERVIEWS_PER_MONTH, sectionsOfSource, sourceOf } from '@/lib/interview/config';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -26,14 +27,16 @@ export async function POST(req) {
     if (!user) return json({ ok: false, error: 'Please log in.' }, 401);
 
     const form = await req.formData();
-    const source = String(form.get('source') ?? '');
+    // New form: sections = any mix of resume, bank, coding. Old form: a single `source` value.
+    const picked = form.getAll('sections').map(String).filter((k) => SECTION_KEYS.includes(k));
+    const sections = SECTION_KEYS.filter((k) => (picked.length ? picked : form.get('source') ? sectionsOfSource(String(form.get('source'))) : []).includes(k));
     const level = String(form.get('level') ?? '');
     const count = Number(form.get('count'));
     const role = String(form.get('role') ?? '').trim().slice(0, 80) || 'AI Engineer';
-    if (!SOURCES[source]) return json({ ok: false, error: 'Choose how to build the interview.' }, 400);
+    if (!sections.length) return json({ ok: false, error: 'Choose at least one part for the interview.' }, 400);
     if (!LEVELS[level]) return json({ ok: false, error: 'Choose your level.' }, 400);
     if (!QUESTION_COUNTS.includes(count)) return json({ ok: false, error: 'Choose the number of questions.' }, 400);
-    if (source === 'RESUME' && form.get('company')) return json({ ok: false, error: 'Company interviews use the question bank.' }, 400);
+    if (form.get('company') && !sections.includes('bank')) return json({ ok: false, error: 'Company interviews include the question bank.' }, 400);
 
     const known = new Set(getAllTopics().map((t) => t.slug));
     const topicSlugs = [...new Set(form.getAll('topics').map(String))].filter((s) => known.has(s)).slice(0, 30);
@@ -54,7 +57,7 @@ export async function POST(req) {
     }
 
     let resumeText = '';
-    if (source !== 'BANK') {
+    if (sections.includes('resume')) {
       const resume = await readResume(form.get('resume'), form.get('resumeText'));
       if (resume.error) return json({ ok: false, error: resume.error }, 400);
       resumeText = resume.text;
@@ -62,15 +65,15 @@ export async function POST(req) {
 
     let plan;
     try {
-      plan = await buildPlan({ source, role, level, count, topicSlugs, resumeText, isPro: quota.isPro, company });
+      plan = await buildPlan({ sections, role, level, count, topicSlugs, resumeText, isPro: quota.isPro, company });
     } catch (err) {
       if (err instanceof PlanError) return json({ ok: false, error: err.message }, 400);
       throw err;
     }
 
-    const first = { role: 'interviewer', kind: 'question', q: 0, text: plan.items[0].text, at: new Date().toISOString() };
+    const first = questionTurn(plan.items, 0);
     const created = await createInterviewIfAllowed(user.id, {
-      source,
+      source: sourceOf(sections),
       role,
       level,
       plan: plan.items,

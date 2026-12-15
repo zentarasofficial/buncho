@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { card, ctaBtn } from '@/components/ui';
 import { CompanyAvatar } from '@/components/companies/CompanyGrid';
+import { SECTION_KEYS, splitCounts } from '@/lib/interview/config';
+import { CODE_LANGUAGES } from '@/lib/interview/code';
 
 const LEVELS = [
   ['fresher', 'Fresher (0–1 yr)'],
@@ -18,9 +20,9 @@ const ROLES = ['AI Engineer', 'GenAI / LLM Engineer', 'Machine Learning Engineer
 const label = 'block text-sm font-semibold';
 const field = 'mt-2 w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-sm outline-none focus:border-accent';
 
-export default function SetupForm({ sources, groups, isPro, left, company = null }) {
+export default function SetupForm({ sections: info, groups, isPro, left, company = null }) {
   const router = useRouter();
-  const [source, setSource] = useState(company ? 'BANK' : 'BOTH');
+  const [picked, setPicked] = useState(company ? ['bank'] : ['resume', 'bank']);
   const [role, setRole] = useState('AI Engineer');
   const [level, setLevel] = useState('junior');
   const [count, setCount] = useState(8);
@@ -32,8 +34,22 @@ export default function SetupForm({ sources, groups, isPro, left, company = null
   const [error, setError] = useState('');
   const [upgrade, setUpgrade] = useState(false);
 
-  const needsResume = source !== 'BANK';
-  const needsBank = source !== 'RESUME';
+  const sections = SECTION_KEYS.filter((k) => picked.includes(k)); // always in the same order
+  const needsResume = sections.includes('resume');
+  const needsBank = sections.includes('bank');
+  const needsCoding = sections.includes('coding');
+  const n = splitCounts(count, sections);
+  const parts = [n.resume && `${n.resume} from your resume`, n.bank && `${n.bank} core subject`, n.coding && `${n.coding} live coding`].filter(Boolean);
+  const total = n.resume + n.bank + n.coding;
+  const minutes = [(total - n.coding) * 3 + n.coding * 12, (total - n.coding) * 5 + n.coding * 20];
+
+  // Tick or untick a part. At least one part stays on. A company interview always keeps the question bank.
+  const togglePart = (key) =>
+    setPicked((p) => {
+      if (!p.includes(key)) return [...p, key];
+      if (p.length === 1 || (company && key === 'bank')) return p;
+      return p.filter((x) => x !== key);
+    });
 
   const toggleTopic = (slug) => setTopics((t) => (t.includes(slug) ? t.filter((x) => x !== slug) : [...t, slug]));
 
@@ -49,7 +65,7 @@ export default function SetupForm({ sources, groups, isPro, left, company = null
     }
 
     const fd = new FormData();
-    fd.set('source', source);
+    sections.forEach((k) => fd.append('sections', k));
     fd.set('role', role);
     fd.set('level', level);
     fd.set('count', String(count));
@@ -85,35 +101,44 @@ export default function SetupForm({ sources, groups, isPro, left, company = null
           <div>
             <p className="font-semibold">Practising for {company.name}</p>
             <p className="text-sm text-muted">
-              Questions come only from the {company.count} tagged to {company.name}. Choose &ldquo;Resume + question bank&rdquo; to mix in your resume.
+              Questions come only from the {company.count} tagged to {company.name}. Tick &ldquo;Resume based&rdquo; or &ldquo;Live coding&rdquo; to mix those in.
             </p>
           </div>
         </section>
       )}
 
-      {/* 1. Source */}
+      {/* 1. What the interview contains: tick any mix, the questions are shuffled together */}
       <section className={`${card} p-5 sm:p-6`}>
-        <h2 className="text-base font-semibold">1. What should the interview be based on?</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Interview source">
-          {Object.entries(sources).map(([key, s]) => {
-            const on = source === key;
-            const disabled = Boolean(company) && key === 'RESUME';
+        <h2 className="text-base font-semibold">1. What should the interview include?</h2>
+        <p className="mt-1 text-sm text-muted">Tick one or more. With more than one, the questions come in a random order, like a real interviewer.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3" role="group" aria-label="Interview parts">
+          {SECTION_KEYS.map((key) => {
+            const s = info[key];
+            const on = picked.includes(key);
+            const locked = (on && picked.length === 1) || (Boolean(company) && key === 'bank');
             return (
               <button
                 key={key}
                 type="button"
-                role="radio"
+                role="checkbox"
                 aria-checked={on}
-                disabled={disabled}
-                onClick={() => setSource(key)}
-                className={`rounded-xl border p-4 text-left transition disabled:cursor-not-allowed disabled:opacity-40 ${on ? 'border-accent bg-accent-soft' : 'border-line hover:border-muted'}`}
+                disabled={locked}
+                onClick={() => togglePart(key)}
+                className={`relative rounded-xl border p-4 text-left transition disabled:cursor-default ${on ? 'border-accent bg-accent-soft' : 'border-line hover:border-muted'}`}
               >
-                <span className="block text-sm font-semibold">{s.label}</span>
+                <span aria-hidden="true" className={`absolute right-3 top-3 grid h-5 w-5 place-items-center rounded-md border text-xs font-bold ${on ? 'border-accent bg-accent text-white' : 'border-line'}`}>
+                  {on ? '✓' : ''}
+                </span>
+                <span className="block pr-6 text-sm font-semibold">{s.label}</span>
                 <span className="mt-1 block text-xs leading-5 text-muted">{s.desc}</span>
               </button>
             );
           })}
         </div>
+        <p className="mt-4 text-sm text-muted">
+          <span className="font-semibold text-ink">{total} questions:</span> {parts.join(', ')}
+          {sections.length > 1 && ' · shuffled'}
+        </p>
       </section>
 
       {/* 2. Role, level, length */}
@@ -130,7 +155,7 @@ export default function SetupForm({ sources, groups, isPro, left, company = null
           </select>
         </div>
         <div className="sm:col-span-2">
-          <span className={label}>Number of questions</span>
+          <span className={label}>Number of questions{needsCoding && !needsResume && !needsBank ? ' (coding problems are capped at 3)' : ''}</span>
           <div className="mt-2 flex gap-2">
             {COUNTS.map((c) => (
               <button
@@ -143,10 +168,20 @@ export default function SetupForm({ sources, groups, isPro, left, company = null
                 {c}
               </button>
             ))}
-            <span className="ml-1 self-center text-xs text-muted">about {count * 3} to {count * 5} minutes</span>
+            <span className="ml-1 self-center text-xs text-muted">about {minutes[0]} to {minutes[1]} minutes</span>
           </div>
         </div>
       </section>
+
+      {/* Live coding */}
+      {needsCoding && (
+        <section className={`${card} p-5 sm:p-6`}>
+          <h2 className="text-base font-semibold">Live coding</h2>
+          <p className="mt-1 text-sm text-muted">
+            You get a code editor and pick {Object.values(CODE_LANGUAGES).map((l) => l.label).join(', ')} for each problem. There is no autocomplete or code suggestion, like a real interview. Press Submit when you are done and the AI interviewer tells you if your code is correct and why. It reads your code; it does not run it.
+          </p>
+        </section>
+      )}
 
       {/* 3. Resume */}
       {needsResume && (
@@ -224,7 +259,7 @@ export default function SetupForm({ sources, groups, isPro, left, company = null
 
       <div className="flex flex-col items-start gap-2">
         <button type="submit" disabled={busy} className={ctaBtn}>
-          {busy ? (needsResume ? 'Reading your resume and preparing questions…' : 'Preparing your interview…') : 'Start interview'}
+          {busy ? (needsResume ? 'Reading your resume and preparing questions…' : needsCoding ? 'Preparing questions and coding problems…' : 'Preparing your interview…') : 'Start interview'}
         </button>
         {!isPro && left !== null && (
           <p className="text-xs text-muted">This uses 1 of your {left} remaining free interview{left === 1 ? '' : 's'} this month.</p>
