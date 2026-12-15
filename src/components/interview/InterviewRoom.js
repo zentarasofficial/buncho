@@ -249,7 +249,7 @@ function Row({ ok, label, note }) {
 
 /* ------- see-through panels: transcript on the interviewer, score on you ------- */
 
-const SHADOW = { textShadow: '0 1px 3px rgba(0,0,0,0.9)' };
+const SHADOW = { textShadow: '0 1px 3px rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.7)' }; // keeps the text readable with no background
 
 function TranscriptPanel({ open, onOpen, onClose, turns, thinking, listRef }) {
   if (!open) {
@@ -260,7 +260,7 @@ function TranscriptPanel({ open, onOpen, onClose, turns, thinking, listRef }) {
     );
   }
   return (
-    <div className="fixed inset-x-3 bottom-3 top-20 z-30 flex flex-col overflow-hidden rounded-xl border border-white/10 bg-black/70 backdrop-blur sm:absolute sm:inset-x-auto sm:bottom-16 sm:right-2 sm:top-12 sm:z-10 sm:w-[40%] sm:min-w-[190px] sm:bg-black/20 sm:backdrop-blur-0">
+    <div className="fixed inset-x-3 bottom-3 top-20 z-30 flex flex-col overflow-hidden rounded-xl border border-white/10 bg-black/70 backdrop-blur sm:absolute sm:inset-x-auto sm:bottom-16 sm:right-2 sm:top-12 sm:z-10 sm:w-[40%] sm:min-w-[190px] sm:border-transparent sm:bg-transparent sm:backdrop-blur-0">
       <div className="flex shrink-0 items-center justify-between px-3 py-1.5">
         <span className="text-[0.7rem] font-semibold uppercase tracking-wider text-white/80" style={SHADOW}>Transcript</span>
         <button type="button" onClick={onClose} aria-label="Hide transcript" title="Hide" className="grid h-6 w-6 place-items-center rounded-md text-white/80 hover:bg-white/15 hover:text-white">
@@ -274,7 +274,7 @@ function TranscriptPanel({ open, onOpen, onClose, turns, thinking, listRef }) {
               {t.role === 'candidate' ? (t.kind === 'code' ? 'You · code' : 'You') : t.kind === 'followup' ? 'Aria · follow-up' : t.kind === 'code_feedback' ? 'Aria · code review' : 'Aria'}
             </p>
             {t.kind === 'code' ? (
-              <pre className="mt-0.5 max-h-28 overflow-auto rounded bg-black/40 p-1.5 font-mono text-[0.68rem] leading-4">{t.text}</pre>
+              <pre className="mt-0.5 max-h-28 overflow-auto rounded bg-black/40 p-1.5 sm:bg-transparent font-mono text-[0.68rem] leading-4">{t.text}</pre>
             ) : (
               <p className="whitespace-pre-wrap">{t.coding ? `Coding problem: ${t.coding.title}` : t.text}</p>
             )}
@@ -296,7 +296,7 @@ function ScorePanel({ open, onOpen, onClose, live, hasScores }) {
   }
   const head = headline(live.overall);
   return (
-    <div className="fixed inset-x-3 bottom-3 top-20 z-30 flex flex-col overflow-hidden rounded-xl border border-white/10 bg-black/70 backdrop-blur sm:absolute sm:inset-x-auto sm:bottom-16 sm:right-2 sm:top-12 sm:z-10 sm:w-[30%] sm:min-w-[150px] sm:bg-black/15 sm:backdrop-blur-0">
+    <div className="fixed inset-x-3 bottom-3 top-20 z-30 flex flex-col overflow-hidden rounded-xl border border-white/10 bg-black/70 backdrop-blur sm:absolute sm:inset-x-auto sm:bottom-16 sm:right-2 sm:top-12 sm:z-10 sm:w-[30%] sm:min-w-[150px] sm:border-transparent sm:bg-transparent sm:backdrop-blur-0">
       <div className="flex shrink-0 items-center justify-between px-3 py-1.5">
         <span className="text-[0.7rem] font-semibold uppercase tracking-wider text-white/80" style={SHADOW}>Score</span>
         <button type="button" onClick={onClose} aria-label="Hide score" title="Hide" className="grid h-6 w-6 place-items-center rounded-md text-white/80 hover:bg-white/15 hover:text-white">
@@ -310,7 +310,7 @@ function ScorePanel({ open, onOpen, onClose, live, hasScores }) {
         </div>
         <ul className="mt-1.5 space-y-1">
           {statItems(live.scores).map(([label, value]) => (
-            <li key={label} className="flex items-center justify-between rounded-lg bg-black/25 px-2.5 py-1 text-[0.8rem]">
+            <li key={label} className="flex items-center justify-between rounded-lg bg-black/25 px-2.5 py-1 text-[0.8rem] sm:bg-transparent">
               <span className="text-white/85">{label}</span>
               <span className="font-semibold tabular-nums">{hasScores && typeof value === 'number' ? value : '–'}</span>
             </li>
