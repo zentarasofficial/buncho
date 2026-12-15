@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CODE_LANGUAGES, CODE_LANGUAGE_KEYS, DEFAULT_CODE_LANGUAGE, MAX_CODE_CHARS, starterFor } from '@/lib/interview/code';
+import { COLORS, highlight, suggest } from '@/lib/interview/highlight';
 
 const panel = 'rounded-2xl border border-[#27272a] bg-[#111113]';
 
@@ -30,15 +31,37 @@ const write = (k, v) => {
 
 /* ------------------------------- the editor ------------------------------- */
 
+const FONT = '13px ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace';
+const PAD = 12; // padding around the code, in px
+const LH = 24; // line height, in px
+
 /**
- * A plain code editor: line numbers, Tab to indent, Enter keeps the indent.
- * It is a textarea on purpose: no autocomplete, no suggestions, no auto-closing brackets, no spell check.
+ * A small VS Code style editor: line numbers, syntax colors, Tab to indent, Enter keeps the indent.
+ * It is a transparent textarea on top of a colored copy of the code, so typing stays native and simple.
+ * Suggestions (like `public static void main` or `def`) show in a list. Nothing is inserted until you press Tab or Enter on one.
  */
-function CodeEditor({ value, onChange, tab, disabled }) {
+function CodeEditor({ value, onChange, lang, tab, disabled, assist }) {
   const area = useRef(null);
+  const layer = useRef(null);
   const gutter = useRef(null);
+  const skip = useRef(false);
+  const [sugg, setSugg] = useState(null);
   const lines = value.split('\n').length;
   const pad = ' '.repeat(tab);
+  const tokens = useMemo(() => highlight(value, lang), [value, lang]);
+  const charW = useMemo(() => {
+    try {
+      const ctx = document.createElement('canvas').getContext('2d');
+      ctx.font = FONT;
+      return ctx.measureText('M').width;
+    } catch {
+      return 7.8;
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!assist || disabled) setSugg(null);
+  }, [assist, disabled, lang]);
 
   // Types text at the caret. execCommand keeps Ctrl+Z working; setRangeText is the fallback.
   const insert = (t) => {
@@ -65,8 +88,61 @@ function CodeEditor({ value, onChange, tab, disabled }) {
     onChange(el.value);
   };
 
+  // Look at the word before the caret and list matching suggestions
+  const compute = (el) => {
+    const pos = el.selectionStart;
+    if (!assist || disabled || pos !== el.selectionEnd) return setSugg(null);
+    const before = el.value.slice(0, pos);
+    const lineStart = before.lastIndexOf('\n') + 1;
+    const word = before.slice(lineStart).match(/[#A-Za-z_]\w*$/)?.[0];
+    const items = word ? suggest(lang, word) : [];
+    if (!items.length) return setSugg(null);
+    const line = before.split('\n').length - 1;
+    const col = pos - lineStart - word.length;
+    const height = items.length * LH + 8;
+    let top = PAD + (line + 1) * LH;
+    if (top + height > el.scrollTop + el.clientHeight) top = PAD + line * LH - height; // no room below: open above
+    const left = Math.max(PAD, Math.min(PAD + col * charW, el.scrollLeft + el.clientWidth - 300));
+    setSugg({ items, index: 0, start: pos - word.length, end: pos, left, top });
+  };
+
+  const accept = (item) => {
+    const el = area.current;
+    if (!el || !sugg) return;
+    const before = el.value.slice(0, sugg.start);
+    const indent = before.slice(before.lastIndexOf('\n') + 1).match(/^[ \t]*/)[0];
+    const raw = item.insert.replace(/\n/g, `\n${indent}`);
+    const mark = raw.indexOf('$0');
+    const text = raw.replace('$0', '');
+    skip.current = true;
+    el.focus();
+    el.setSelectionRange(sugg.start, sugg.end);
+    if (!document.execCommand('insertText', false, text)) {
+      el.setRangeText(text, sugg.start, sugg.end, 'end');
+      onChange(el.value);
+    }
+    skip.current = false;
+    const caret = sugg.start + (mark >= 0 ? mark : text.length);
+    el.setSelectionRange(caret, caret);
+    setSugg(null);
+  };
+
   const onKeyDown = (e) => {
     const el = e.currentTarget;
+    if (sugg) {
+      const n = sugg.items.length;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        setSugg({ ...sugg, index: (sugg.index + (e.key === 'ArrowDown' ? 1 : n - 1)) % n });
+        return;
+      }
+      if ((e.key === 'Enter' || e.key === 'Tab') && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        accept(sugg.items[sugg.index]);
+        return;
+      }
+      if (e.key === 'Escape' || e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Home' || e.key === 'End') setSugg(null);
+    }
     if (e.key === 'Tab' && !e.ctrlKey && !e.metaKey && !e.altKey) {
       e.preventDefault();
       const multi = el.value.slice(el.selectionStart, el.selectionEnd).includes('\n');
@@ -82,34 +158,76 @@ function CodeEditor({ value, onChange, tab, disabled }) {
     }
   };
 
+  const textStyle = { font: FONT, lineHeight: `${LH}px`, tabSize: tab };
+
   return (
-    <div className="flex min-h-0 flex-1 overflow-hidden rounded-xl border border-[#27272a] bg-[#0b0b0c] font-mono text-[13px] leading-6 focus-within:border-[#3b6bff]">
-      <div ref={gutter} aria-hidden="true" className="select-none overflow-hidden border-r border-[#27272a] bg-[#111113] pb-8 pl-3 pr-2 pt-3 text-right text-zinc-600">
+    <div className="flex min-h-0 flex-1 overflow-hidden rounded-xl border border-[#2d2d30] bg-[#1e1e1e] focus-within:border-[#3b6bff]">
+      <div ref={gutter} aria-hidden="true" className="select-none overflow-hidden border-r border-[#2d2d30] pl-3 pr-3 text-right text-[#858585]" style={{ ...textStyle, paddingTop: PAD, paddingBottom: 40 }}>
         {Array.from({ length: lines }, (_, i) => (
           <div key={i}>{i + 1}</div>
         ))}
       </div>
-      <textarea
-        ref={area}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        onKeyDown={onKeyDown}
-        onScroll={(e) => {
-          if (gutter.current) gutter.current.scrollTop = e.currentTarget.scrollTop;
-        }}
-        disabled={disabled}
-        maxLength={MAX_CODE_CHARS}
-        wrap="off"
-        spellCheck={false}
-        autoComplete="off"
-        autoCorrect="off"
-        autoCapitalize="off"
-        data-gramm="false"
-        data-gramm_editor="false"
-        aria-label="Code editor"
-        style={{ tabSize: tab }}
-        className="min-w-0 flex-1 resize-none overflow-auto whitespace-pre bg-transparent py-3 pl-3 pr-3 text-zinc-100 caret-white outline-none disabled:opacity-60"
-      />
+
+      <div className="relative min-w-0 flex-1">
+        <textarea
+          ref={area}
+          value={value}
+          onChange={(e) => {
+            onChange(e.target.value);
+            if (!skip.current) compute(e.target);
+          }}
+          onKeyDown={onKeyDown}
+          onClick={() => setSugg(null)}
+          onBlur={() => setSugg(null)}
+          onScroll={(e) => {
+            const el = e.currentTarget;
+            if (layer.current) layer.current.style.transform = `translate(${-el.scrollLeft}px, ${-el.scrollTop}px)`;
+            if (gutter.current) gutter.current.scrollTop = el.scrollTop;
+          }}
+          disabled={disabled}
+          maxLength={MAX_CODE_CHARS}
+          wrap="off"
+          spellCheck={false}
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="off"
+          data-gramm="false"
+          data-gramm_editor="false"
+          aria-label="Code editor"
+          style={{ ...textStyle, padding: PAD }}
+          className="absolute inset-0 h-full w-full resize-none overflow-auto whitespace-pre border-0 bg-transparent text-transparent caret-white outline-none selection:bg-[#264f78] disabled:opacity-60"
+        />
+        {/* the colored copy of the code, and the suggestion list, move together when you scroll */}
+        <div ref={layer} className="pointer-events-none absolute left-0 top-0 z-10 min-w-full">
+          <pre aria-hidden="true" className="m-0 whitespace-pre" style={{ ...textStyle, padding: PAD, color: COLORS.text }}>
+            {tokens.map((t, i) => (
+              <span key={i} style={{ color: t.color }}>
+                {t.text}
+              </span>
+            ))}
+            {'\n '}
+          </pre>
+          {sugg && (
+            <div role="listbox" aria-label="Suggestions" className="pointer-events-auto absolute z-20 w-72 overflow-hidden rounded-md border border-[#454545] bg-[#252526] py-1 font-sans text-[13px] shadow-xl shadow-black/60" style={{ left: sugg.left, top: sugg.top }}>
+              {sugg.items.map((it, i) => (
+                <div
+                  key={it.label}
+                  role="option"
+                  aria-selected={i === sugg.index}
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    accept(it);
+                  }}
+                  className={`flex h-6 cursor-pointer items-center justify-between gap-3 px-2 ${i === sugg.index ? 'bg-[#04395e] text-white' : 'text-[#cccccc] hover:bg-[#2a2d2e]'}`}
+                >
+                  <span className="truncate">{it.label}</span>
+                  <span className="shrink-0 text-[11px] text-[#858585]">{it.detail}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
@@ -120,6 +238,7 @@ export default function CodingPanel({ problem, draftKey, qLabel, interviewer, se
   const [language, setLanguage] = useState(() => read(`${draftKey}:lang`) || DEFAULT_CODE_LANGUAGE);
   const [drafts, setDrafts] = useState({});
   const [confirmSkip, setConfirmSkip] = useState(false);
+  const [assist, setAssist] = useState(true); // code suggestions
 
   const starters = useMemo(() => Object.fromEntries(CODE_LANGUAGE_KEYS.map((k) => [k, starterFor(k, problem.hint)])), [problem.hint]);
   const lang = CODE_LANGUAGES[language] ? language : DEFAULT_CODE_LANGUAGE;
@@ -209,12 +328,16 @@ export default function CodingPanel({ problem, draftKey, qLabel, interviewer, se
               </button>
             ))}
           </div>
-          <button type="button" onClick={reset} disabled={busy || Boolean(result) || !changed} className="ml-auto text-xs text-zinc-400 hover:text-white disabled:opacity-40">
+          <label className="ml-auto flex cursor-pointer items-center gap-1.5 text-xs text-zinc-400 hover:text-white">
+            <input type="checkbox" checked={assist} onChange={(e) => setAssist(e.target.checked)} />
+            Suggestions
+          </label>
+          <button type="button" onClick={reset} disabled={busy || Boolean(result) || !changed} className="text-xs text-zinc-400 hover:text-white disabled:opacity-40">
             Reset code
           </button>
         </div>
 
-        <CodeEditor value={code} onChange={setCode} tab={CODE_LANGUAGES[lang].tab} disabled={busy || Boolean(result)} />
+        <CodeEditor value={code} onChange={setCode} lang={lang} tab={CODE_LANGUAGES[lang].tab} disabled={busy || Boolean(result)} assist={assist} />
 
         <div className="mt-3 flex shrink-0 flex-wrap items-center justify-between gap-3">
           <p className="text-xs text-zinc-500">The AI interviewer reads your code. It does not run it. Name your function as described and handle edge cases.</p>

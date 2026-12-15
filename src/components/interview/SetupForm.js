@@ -178,7 +178,7 @@ export default function SetupForm({ sections: info, groups, isPro, left, company
         <section className={`${card} p-5 sm:p-6`}>
           <h2 className="text-base font-semibold">Live coding</h2>
           <p className="mt-1 text-sm text-muted">
-            You get a code editor and pick {Object.values(CODE_LANGUAGES).map((l) => l.label).join(', ')} for each problem. There is no autocomplete or code suggestion, like a real interview. Press Submit when you are done and the AI interviewer tells you if your code is correct and why. It reads your code; it does not run it.
+            You get a code editor and pick {Object.values(CODE_LANGUAGES).map((l) => l.label).join(', ')} for each problem. The editor has VS Code style colors and suggestions (for example public static void main or def) that you accept with Tab or Enter; nothing is typed for you, and you can switch suggestions off. Press Submit when you are done and the AI interviewer tells you if your code is correct and why. It reads your code; it does not run it.
           </p>
         </section>
       )}

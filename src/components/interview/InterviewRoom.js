@@ -247,7 +247,81 @@ function Row({ ok, label, note }) {
   );
 }
 
-/* ---------------------- score + transcript (see-through) ---------------------- */
+/* ------- see-through panels: transcript on the interviewer, score on you ------- */
+
+const SHADOW = { textShadow: '0 1px 3px rgba(0,0,0,0.9)' };
+
+function TranscriptPanel({ open, onOpen, onClose, turns, thinking, listRef }) {
+  if (!open) {
+    return (
+      <button type="button" onClick={onOpen} className="absolute right-3 top-3 z-10 flex items-center gap-1.5 rounded-full bg-black/50 px-3 py-1.5 text-xs font-medium hover:bg-black/70">
+        <Icon name="grid" size={13} /> Transcript
+      </button>
+    );
+  }
+  return (
+    <div className="fixed inset-x-3 bottom-3 top-20 z-30 flex flex-col overflow-hidden rounded-xl border border-white/10 bg-black/70 backdrop-blur sm:absolute sm:inset-x-auto sm:bottom-16 sm:right-2 sm:top-12 sm:z-10 sm:w-[40%] sm:min-w-[190px] sm:bg-black/20 sm:backdrop-blur-0">
+      <div className="flex shrink-0 items-center justify-between px-3 py-1.5">
+        <span className="text-[0.7rem] font-semibold uppercase tracking-wider text-white/80" style={SHADOW}>Transcript</span>
+        <button type="button" onClick={onClose} aria-label="Hide transcript" title="Hide" className="grid h-6 w-6 place-items-center rounded-md text-white/80 hover:bg-white/15 hover:text-white">
+          <Icon name="close" size={13} />
+        </button>
+      </div>
+      <div ref={listRef} className="min-h-0 flex-1 space-y-2 overflow-y-auto px-3 pb-3 text-xs leading-5 text-white" style={SHADOW}>
+        {turns.map((t, i) => (
+          <div key={i}>
+            <p className="text-[0.6rem] font-semibold uppercase tracking-wider text-white/70">
+              {t.role === 'candidate' ? (t.kind === 'code' ? 'You · code' : 'You') : t.kind === 'followup' ? 'Aria · follow-up' : t.kind === 'code_feedback' ? 'Aria · code review' : 'Aria'}
+            </p>
+            {t.kind === 'code' ? (
+              <pre className="mt-0.5 max-h-28 overflow-auto rounded bg-black/40 p-1.5 font-mono text-[0.68rem] leading-4">{t.text}</pre>
+            ) : (
+              <p className="whitespace-pre-wrap">{t.coding ? `Coding problem: ${t.coding.title}` : t.text}</p>
+            )}
+          </div>
+        ))}
+        {thinking && <p className="text-white/70">Aria is thinking…</p>}
+      </div>
+    </div>
+  );
+}
+
+function ScorePanel({ open, onOpen, onClose, live, hasScores }) {
+  if (!open) {
+    return (
+      <button type="button" onClick={onOpen} className="absolute right-3 top-3 z-10 flex items-center gap-1.5 rounded-full bg-black/50 px-3 py-1.5 text-xs font-medium hover:bg-black/70">
+        <Icon name="grid" size={13} /> Score
+      </button>
+    );
+  }
+  const head = headline(live.overall);
+  return (
+    <div className="fixed inset-x-3 bottom-3 top-20 z-30 flex flex-col overflow-hidden rounded-xl border border-white/10 bg-black/70 backdrop-blur sm:absolute sm:inset-x-auto sm:bottom-16 sm:right-2 sm:top-12 sm:z-10 sm:w-[30%] sm:min-w-[150px] sm:bg-black/15 sm:backdrop-blur-0">
+      <div className="flex shrink-0 items-center justify-between px-3 py-1.5">
+        <span className="text-[0.7rem] font-semibold uppercase tracking-wider text-white/80" style={SHADOW}>Score</span>
+        <button type="button" onClick={onClose} aria-label="Hide score" title="Hide" className="grid h-6 w-6 place-items-center rounded-md text-white/80 hover:bg-white/15 hover:text-white">
+          <Icon name="close" size={13} />
+        </button>
+      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3 text-white" style={SHADOW}>
+        <div className="flex items-baseline gap-2">
+          <span className="text-3xl font-semibold tabular-nums">{hasScores ? live.overall : '–'}</span>
+          <span className="text-xs font-semibold">{hasScores ? head[0] : 'No answer yet'}</span>
+        </div>
+        <ul className="mt-1.5 space-y-1">
+          {statItems(live.scores).map(([label, value]) => (
+            <li key={label} className="flex items-center justify-between rounded-lg bg-black/25 px-2.5 py-1 text-[0.8rem]">
+              <span className="text-white/85">{label}</span>
+              <span className="font-semibold tabular-nums">{hasScores && typeof value === 'number' ? value : '–'}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------------- score + transcript in one panel (used while coding) ---------------------- */
 
 function InsightPanel({ open, onOpen, onClose, tab, setTab, live, hasScores, turns, thinking, listRef, openClass, buttonClass }) {
   if (!open) {
@@ -353,7 +427,8 @@ export default function InterviewRoom({
   const [aiAudioOn, setAiAudioOn] = useState(true);
   const [captionsOn, setCaptionsOn] = useState(true);
   const [tab, setTab] = useState('performance'); // performance | transcript
-  const [insightOpen, setInsightOpen] = useState(true); // see-through score + transcript on your camera
+  const [scoreOpen, setScoreOpen] = useState(true); // see-through score on your camera
+  const [transcriptOpen, setTranscriptOpen] = useState(true); // see-through transcript on the interviewer
   const [codeInsightOpen, setCodeInsightOpen] = useState(false); // the same panel while coding
   const [isFull, setIsFull] = useState(false);
   const [fsOk, setFsOk] = useState(false);
@@ -501,7 +576,10 @@ export default function InterviewRoom({
     setFsOk(Boolean(document.fullscreenEnabled));
     const onChange = () => setIsFull(Boolean(document.fullscreenElement));
     document.addEventListener('fullscreenchange', onChange);
-    if (window.innerWidth < 640) setInsightOpen(false);
+    if (window.innerWidth < 640) {
+      setScoreOpen(false);
+      setTranscriptOpen(false);
+    }
     return () => {
       document.removeEventListener('fullscreenchange', onChange);
       if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
@@ -708,7 +786,7 @@ export default function InterviewRoom({
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
-  }, [turns, tab, thinking, insightOpen, codeInsightOpen]);
+  }, [turns, tab, thinking, transcriptOpen, codeInsightOpen]);
 
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -921,10 +999,6 @@ export default function InterviewRoom({
         <>
           {/* top bar */}
           <header className="flex shrink-0 items-center gap-3 px-3 py-3 sm:px-5">
-            <Link href="/" className="flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight">
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-500 text-[#04140a]">b</span>
-              <span className="hidden sm:inline">buncho.</span>
-            </Link>
             <div className={`${panel} flex min-w-0 flex-1 items-center justify-between gap-3 px-4 py-2.5`}>
               <div className="flex min-w-0 items-center gap-3">
                 <span className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-emerald-400" />
@@ -959,7 +1033,6 @@ export default function InterviewRoom({
                 >
                   End interview
                 </button>
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-[#2f6bff] text-sm font-semibold uppercase">{first[0]}</span>
               </div>
             </div>
           </header>
@@ -1042,10 +1115,11 @@ export default function InterviewRoom({
                           </button>
                         )}
                         {captionsOn && (
-                          <div className="absolute inset-x-3 bottom-[4.75rem] max-h-[30%] overflow-y-auto rounded-xl bg-black/70 px-3 py-2 text-sm leading-6">
+                          <div className="absolute bottom-[4.75rem] left-3 max-h-[30%] w-[52%] overflow-y-auto rounded-xl bg-black/70 px-3 py-2 text-sm leading-6">
                             {thinking ? <span className="text-zinc-300">Aria is thinking…</span> : <span className={aiSpeaking ? 'text-white' : 'text-zinc-300'}>{lastInterviewer?.text}</span>}
                           </div>
                         )}
+                        <TranscriptPanel open={transcriptOpen} onOpen={() => setTranscriptOpen(true)} onClose={() => setTranscriptOpen(false)} turns={turns} thinking={thinking} listRef={listRef} />
                       </div>
 
                       {/* you, with the see-through score and transcript on top */}
@@ -1055,25 +1129,12 @@ export default function InterviewRoom({
                           {!micOn && <Icon name="micOff" size={12} />}
                           {first} (You)
                         </div>
-                        <InsightPanel
-                          open={insightOpen}
-                          onOpen={() => setInsightOpen(true)}
-                          onClose={() => setInsightOpen(false)}
-                          tab={tab}
-                          setTab={setTab}
-                          live={live}
-                          hasScores={hasScores}
-                          turns={turns}
-                          thinking={thinking}
-                          listRef={listRef}
-                          openClass="fixed inset-x-3 bottom-3 top-20 z-30 sm:absolute sm:inset-x-2 sm:bottom-16 sm:top-12 sm:z-10"
-                          buttonClass="absolute right-3 top-3"
-                        />
+                        <ScorePanel open={scoreOpen} onOpen={() => setScoreOpen(true)} onClose={() => setScoreOpen(false)} live={live} hasScores={hasScores} />
                       </div>
                     </div>
 
                     {/* controls */}
-                    <div className="absolute bottom-3 left-1/2 flex -tranzinc-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-black/55 p-1.5 backdrop-blur">
+                    <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-black/60 p-1.5 backdrop-blur">
                       <RoundBtn label={micOn ? 'Mute' : 'Unmute'} off={!micOn} onClick={() => setMicOn((v) => !v)}>
                         <Icon name={micOn ? 'mic' : 'micOff'} size={20} />
                       </RoundBtn>
