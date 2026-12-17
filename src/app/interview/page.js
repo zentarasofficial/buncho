@@ -62,7 +62,7 @@ export default async function InterviewSetupPage({ searchParams }) {
 
       <Hero className="mt-3">
         <div className="px-6 py-9 sm:px-10 sm:py-12">
-          <Eyebrow>AI Mock Interview</Eyebrow>
+          <Eyebrow>AI Interview</Eyebrow>
           <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
             An interviewer that <Gradient>pushes back.</Gradient>
           </h1>
