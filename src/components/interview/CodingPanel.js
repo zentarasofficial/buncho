@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { CODE_LANGUAGES, CODE_LANGUAGE_KEYS, DEFAULT_CODE_LANGUAGE, MAX_CODE_CHARS, starterFor } from '@/lib/interview/code';
 import { COLORS, highlight, suggest } from '@/lib/interview/highlight';
 
-const panel = 'rounded-2xl border border-[#27272a] bg-[#111113]';
+const panel = 'rounded-2xl border border-white/[0.08] bg-[#111113]';
 
 const DIFF = { EASY: 'bg-emerald-400/15 text-emerald-300', MEDIUM: 'bg-amber-400/15 text-amber-300', HARD: 'bg-red-400/15 text-red-300' };
 const VERDICT = {
@@ -161,7 +161,7 @@ function CodeEditor({ value, onChange, lang, tab, disabled, assist }) {
   const textStyle = { font: FONT, lineHeight: `${LH}px`, tabSize: tab };
 
   return (
-    <div className="flex min-h-0 flex-1 overflow-hidden rounded-xl border border-[#2d2d30] bg-[#1e1e1e] focus-within:border-[#3b6bff]">
+    <div className="flex min-h-0 flex-1 overflow-hidden rounded-xl border border-[#2d2d30] bg-[#1e1e1e] focus-within:border-emerald-400/60">
       <div ref={gutter} aria-hidden="true" className="select-none overflow-hidden border-r border-[#2d2d30] pl-3 pr-3 text-right text-[#858585]" style={{ ...textStyle, paddingTop: PAD, paddingBottom: 40 }}>
         {Array.from({ length: lines }, (_, i) => (
           <div key={i}>{i + 1}</div>
@@ -283,7 +283,7 @@ export default function CodingPanel({ problem, draftKey, qLabel, interviewer, se
           <p className="mt-2 whitespace-pre-wrap text-zinc-300">{problem.statement}</p>
 
           {problem.examples.map((e, i) => (
-            <div key={i} className="mt-4 rounded-xl border border-[#27272a] bg-[#0b0b0c] p-3">
+            <div key={i} className="mt-4 rounded-xl border border-white/[0.08] bg-[#09090b] p-3">
               <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Example {i + 1}</p>
               <p className="mt-1 whitespace-pre-wrap font-mono text-xs text-zinc-200">
                 <span className="text-zinc-500">Input: </span>
@@ -313,7 +313,7 @@ export default function CodingPanel({ problem, draftKey, qLabel, interviewer, se
       {/* ---------- right: editor ---------- */}
       <section className={`${panel} flex min-h-[460px] min-w-0 flex-col p-3 lg:min-h-0`}>
         <div className="flex shrink-0 flex-wrap items-center gap-2 pb-3">
-          <div className="flex rounded-lg bg-[#0b0b0c] p-0.5" role="tablist" aria-label="Language">
+          <div className="flex rounded-lg bg-[#09090b] p-0.5" role="tablist" aria-label="Language">
             {CODE_LANGUAGE_KEYS.map((k) => (
               <button
                 key={k}
@@ -322,7 +322,7 @@ export default function CodingPanel({ problem, draftKey, qLabel, interviewer, se
                 aria-selected={lang === k}
                 disabled={busy || Boolean(result)}
                 onClick={() => pickLanguage(k)}
-                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition disabled:opacity-60 ${lang === k ? 'bg-[#2f6bff] text-white' : 'text-zinc-400 hover:text-white'}`}
+                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition disabled:opacity-60 ${lang === k ? 'bg-emerald-400 text-black' : 'text-zinc-400 hover:text-white'}`}
               >
                 {CODE_LANGUAGES[k].label}
               </button>
@@ -368,7 +368,7 @@ export default function CodingPanel({ problem, draftKey, qLabel, interviewer, se
                   type="button"
                   onClick={() => onSubmit(code, lang)}
                   disabled={busy || Boolean(result) || !changed}
-                  className="rounded-full bg-[#2f6bff] px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#2f6bff]/30 transition hover:bg-[#4a80ff] disabled:opacity-40 disabled:shadow-none"
+                  className="rounded-full bg-emerald-400 px-6 py-2.5 text-sm font-semibold text-black shadow-lg shadow-emerald-400/20 transition hover:bg-emerald-300 disabled:opacity-40 disabled:shadow-none"
                 >
                   {busy ? 'Reviewing…' : 'Submit code'}
                 </button>
@@ -384,10 +384,10 @@ export default function CodingPanel({ problem, draftKey, qLabel, interviewer, se
 
         {/* the interviewer's review, shown after Submit */}
         {(busy || result) && (
-          <div className="absolute inset-0 z-10 grid place-items-center overflow-y-auto rounded-2xl bg-[#0b0b0c]/90 p-4">
+          <div className="absolute inset-0 z-10 grid place-items-center overflow-y-auto rounded-2xl bg-[#09090b]/90 p-4">
             {busy && !result ? (
               <div className="text-center">
-                <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-white/20 border-t-[#3b6bff]" />
+                <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-white/20 border-t-emerald-400" />
                 <p className="mt-4 text-sm font-medium">Aria is reading your code…</p>
               </div>
             ) : (
@@ -427,7 +427,7 @@ export default function CodingPanel({ problem, draftKey, qLabel, interviewer, se
                 )}
 
                 <div className="mt-5 flex justify-end">
-                  <button type="button" onClick={onContinue} className="rounded-full bg-[#2f6bff] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#4a80ff]">
+                  <button type="button" onClick={onContinue} className="rounded-full bg-emerald-400 px-6 py-2.5 text-sm font-semibold text-black hover:bg-emerald-300">
                     {result.done ? 'See my report' : 'Next question'}
                   </button>
                 </div>
