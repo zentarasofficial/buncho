@@ -340,7 +340,7 @@ export default function CodingPanel({ problem, draftKey, qLabel, interviewer, se
         <CodeEditor value={code} onChange={setCode} lang={lang} tab={CODE_LANGUAGES[lang].tab} disabled={busy || Boolean(result)} assist={assist} />
 
         <div className="mt-3 flex shrink-0 flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-zinc-500">The AI interviewer reads your code. It does not run it. Name your function as described and handle edge cases.</p>
+          <p className="text-xs text-zinc-500">The interviewer reviews your code but does not run it. Name your function as described and handle edge cases.</p>
           <div className="flex items-center gap-2">
             {confirmSkip ? (
               <>

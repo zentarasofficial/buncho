@@ -198,12 +198,12 @@ function SelfVideo({ stream }) {
   return <video ref={ref} autoPlay muted playsInline className="h-full w-full object-cover" style={{ transform: 'scaleX(-1)' }} />;
 }
 
-function Avatar({ letter, off }) {
+function Avatar({ letter, off, covered }) {
   return (
     <div className="grid h-full w-full place-items-center bg-gradient-to-br from-[#18181b] to-[#0f0f11]">
       <div className="text-center">
         <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-emerald-400/90 to-teal-600/90 text-3xl font-semibold uppercase text-black sm:h-24 sm:w-24 sm:text-4xl">{letter}</div>
-        {off && <p className="mt-3 text-xs font-medium text-zinc-400">Camera is off</p>}
+        {off && <p className="mt-3 text-xs font-medium text-zinc-400">{covered ? 'Camera is covered' : 'Camera is off'}</p>}
       </div>
     </div>
   );
@@ -414,11 +414,11 @@ export default function InterviewRoom({
   const [tab, setTab] = useState('performance'); // performance | transcript
   const [panelOpen, setPanelOpen] = useState(false); // side panel: live score and transcript
   const [trackOk, setTrackOk] = useState(true); // the camera track is live (not unplugged, not blocked by the OS)
-  const [camRequired, setCamRequired] = useState(false); // set when you join with a working camera
   const [camWarnings, setCamWarnings] = useState(0); // how many times the camera was turned off
   const [graceLeft, setGraceLeft] = useState(0); // seconds left before the interview pauses
   const [camPaused, setCamPaused] = useState(false);
   const [camError, setCamError] = useState('');
+  const [covered, setCovered] = useState(false); // the lens is covered (shutter closed, hand or tape over it)
   const [isFull, setIsFull] = useState(false);
   const [fsOk, setFsOk] = useState(false);
   const [answer, setAnswer] = useState('');
@@ -451,6 +451,7 @@ export default function InterviewRoom({
   const startListeningRef = useRef(() => {});
   const stopSpeakingRef = useRef(() => {});
   const repeatRef = useRef(() => {});
+  const endRef = useRef(() => {});
   const sendRef = useRef(() => {});
   const latest = useRef({});
   const warnedRef = useRef(false);
@@ -460,8 +461,8 @@ export default function InterviewRoom({
   latest.current = { phase, micOn, thinking, aiAudioOn, autoSend, supportsSR, codingActive, camPaused };
 
   const hasVideo = Boolean(stream && stream.getVideoTracks().length > 0);
-  const camActive = hasVideo && camOn && trackOk; // what the interviewer (and you) actually see
-  const camOff = camRequired && !camActive;
+  const camActive = hasVideo && camOn && trackOk && !covered; // what the interviewer (and you) actually see
+  const camOff = !camActive; // the camera must be on for the whole interview
   const lastInterviewer = [...turns].reverse().find((t) => t.role === 'interviewer');
   const question = Math.min((lastInterviewer?.q ?? 0) + 1, total);
   const hasScores = live.answered > 0 && live.scores;
@@ -529,6 +530,61 @@ export default function InterviewRoom({
     };
   }, [stream]);
 
+  // Detects a covered lens (privacy shutter, hand, tape). The picture is checked twice a second: a covered lens gives an almost
+  // black and flat image. Nothing is stored or sent, the small frame is only measured.
+  useEffect(() => {
+    const track = stream?.getVideoTracks()[0];
+    if (!track || !camOn || !trackOk) {
+      setCovered(false);
+      return undefined;
+    }
+    const video = document.createElement('video');
+    video.muted = true;
+    video.playsInline = true;
+    video.srcObject = new MediaStream([track]);
+    video.play().catch(() => {});
+    const canvas = document.createElement('canvas');
+    canvas.width = 48;
+    canvas.height = 27;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    let dark = 0;
+    let clear = 0;
+    const timer = setInterval(() => {
+      if (!ctx || video.readyState < 2 || !video.videoWidth) return;
+      try {
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const px = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let sum = 0;
+        let sq = 0;
+        const n = px.length / 4;
+        for (let i = 0; i < px.length; i += 4) {
+          const l = 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2];
+          sum += l;
+          sq += l * l;
+        }
+        const mean = sum / n;
+        const std = Math.sqrt(Math.max(0, sq / n - mean * mean));
+        if (mean < 14 && std < 8) {
+          dark += 1;
+          clear = 0;
+          if (dark >= 4) setCovered(true); // about 2 seconds of black
+        } else {
+          clear += 1;
+          dark = 0;
+          if (clear >= 2) setCovered(false);
+        }
+      } catch {
+        /* the frame could not be read, ignore */
+      }
+    }, 500);
+    return () => {
+      clearInterval(timer);
+      video.pause();
+      video.srcObject = null;
+      setCovered(false);
+    };
+  }, [stream, camOn, trackOk]);
+
   // Turns the camera back on. If the browser already closed the camera, it is opened again.
   const enableCamera = useCallback(async () => {
     setCamError('');
@@ -536,6 +592,7 @@ export default function InterviewRoom({
     const track = current?.getVideoTracks()[0];
     if (track && track.readyState === 'live') {
       setCamOn(true);
+      if (covered) setCamError('The camera is on but the lens looks covered. Open the shutter or remove whatever is blocking it.');
       return;
     }
     if (!navigator.mediaDevices?.getUserMedia) {
@@ -553,10 +610,10 @@ export default function InterviewRoom({
     } catch {
       setCamError('Could not start the camera. Allow camera access in the address bar and make sure no other app is using it.');
     }
-  }, []);
+  }, [covered]);
 
-  // Camera off in the middle of the interview: warn straight away, give a short time to fix it, then pause
-  const GRACE = 15;
+  // Camera off in the middle of the interview: pause at once and give 60 seconds. If it is still off, the interview is ended and submitted.
+  const GRACE = 60;
   useEffect(() => {
     if (phase !== 'live' || !camOff) {
       warnedRef.current = false;
@@ -568,16 +625,16 @@ export default function InterviewRoom({
       warnedRef.current = true;
       setCamWarnings((n) => n + 1);
     }
+    setCamPaused(true);
     setGraceLeft(GRACE);
+    let left = GRACE;
     const t = setInterval(() => {
-      setGraceLeft((g) => {
-        if (g <= 1) {
-          clearInterval(t);
-          setCamPaused(true);
-          return 0;
-        }
-        return g - 1;
-      });
+      left -= 1;
+      setGraceLeft(left);
+      if (left <= 0) {
+        clearInterval(t);
+        endRef.current();
+      }
     }, 1000);
     return () => clearInterval(t);
   }, [phase, camOff]);
@@ -881,7 +938,7 @@ export default function InterviewRoom({
   /* ---- actions ---- */
 
   function join() {
-    setCamRequired(hasVideo); // with a working camera, it has to stay on
+    if (!camActive) return;
     setPhase('live');
     setSeconds(0);
     const started = turns.some((t) => t.role === 'candidate');
@@ -988,6 +1045,7 @@ export default function InterviewRoom({
       setPhase('live');
     }
   }
+  endRef.current = endInterview;
 
   const hasText = Boolean((answer + interim).trim());
   const youSpeaking = micOn && micLevel > 0.12 && !aiSpeaking;
@@ -1013,9 +1071,9 @@ export default function InterviewRoom({
 
   const toggleCam = useCallback(() => {
     if (camActive) setCamOn(false);
-    else if (hasVideo && trackOk) setCamOn(true);
+    else if (hasVideo && trackOk && !covered) setCamOn(true);
     else enableCamera();
-  }, [camActive, hasVideo, trackOk, enableCamera]);
+  }, [camActive, hasVideo, trackOk, covered, enableCamera]);
 
   // Keyboard shortcuts while you are in the interview (ignored while typing)
   useEffect(() => {
@@ -1035,12 +1093,7 @@ export default function InterviewRoom({
 
   const selfFeed = (
     <>
-      {camActive ? <SelfVideo stream={stream} /> : <Avatar letter={first[0]} off />}
-      {camOff && !camPaused && (
-        <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1.5 bg-amber-400/90 px-3 py-1.5 text-xs font-semibold text-black">
-          <Icon name="alert" size={13} /> Camera off · {graceLeft}s to turn it on
-        </div>
-      )}
+      {camActive ? <SelfVideo stream={stream} /> : <Avatar letter={first[0]} off covered={covered} />}
     </>
   );
 
@@ -1056,7 +1109,7 @@ export default function InterviewRoom({
           <div className="iv-in grid w-full max-w-5xl gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-center">
             <div>
               <div className={`relative aspect-video overflow-hidden rounded-2xl bg-[#111113] ring-1 ring-white/10 ${!micOn ? '' : ''}`}>
-                {camActive ? <SelfVideo stream={stream} /> : <Avatar letter={first[0]} off />}
+                {camActive ? <SelfVideo stream={stream} /> : <Avatar letter={first[0]} off covered={covered} />}
                 <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-lg bg-black/55 px-2.5 py-1 text-xs font-medium backdrop-blur-md">
                   {!micOn && <Icon name="micOff" size={12} />}
                   {first}
@@ -1083,7 +1136,7 @@ export default function InterviewRoom({
 
             <div className="flex flex-col">
               <span className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-emerald-300">
-                <Icon name="bot" size={13} /> AI mock interview
+                <Icon name="bot" size={13} /> Interview
               </span>
               <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Ready to join?</h1>
               <div className="mt-4 flex flex-wrap gap-2 text-xs text-zinc-300">
@@ -1094,7 +1147,7 @@ export default function InterviewRoom({
               </div>
 
               <ul className="mt-6 space-y-2.5">
-                <Check ok={camActive} label="Camera" note={hasVideo ? (camActive ? 'Working. Keep it on during the interview' : 'Off. Turn it on to continue') : 'Not available'} />
+                <Check ok={camActive} label="Camera" note={camActive ? 'Working. Keep it on during the interview' : covered ? 'Covered. Open the shutter' : hasVideo ? 'Off. Turn it on to continue' : 'Not detected. Allow camera access'} />
                 <Check ok={Boolean(stream?.getAudioTracks().length) && micOn} label="Microphone" note={micOn ? 'Working' : 'Muted or blocked'} />
                 <Check ok={supportsTTS} label="Interviewer voice" note={supportsTTS ? 'Aria will speak the questions' : 'Not supported here. Questions show as captions'} />
                 <Check ok={supportsSR} label="Voice to text" note={supportsSR ? 'Your answers are typed as you speak' : 'Use Chrome or Edge, or type your answers'} />
@@ -1105,17 +1158,20 @@ export default function InterviewRoom({
                 </button>
               )}
               {(mediaNote || camError) && <p className="mt-4 rounded-xl border border-amber-400/20 bg-amber-400/[0.07] px-3.5 py-2.5 text-xs leading-5 text-amber-200">{camError || mediaNote}</p>}
-              {hasVideo && !camActive && (
-                <p className="mt-4 rounded-xl border border-amber-400/20 bg-amber-400/[0.07] px-3.5 py-2.5 text-xs leading-5 text-amber-200">Your camera is off. It needs to stay on during the interview, so turn it on before you join.</p>
+              {!camActive && (
+                <p role="alert" className="mt-4 flex items-start gap-2 rounded-xl border border-amber-400/25 bg-amber-400/[0.08] px-3.5 py-2.5 text-xs leading-5 text-amber-200">
+                  <span className="mt-0.5 shrink-0"><Icon name="alert" size={14} /></span>
+                  {covered ? 'Your camera is covered. Open the privacy shutter or remove whatever is over the lens so your face is visible.' : 'Your camera must be on to start the interview, and it has to stay on until the end. Turn it on and allow camera access in your browser.'} Covering the camera during the interview also pauses it.
+                </p>
               )}
 
               <div className="mt-6 flex items-center gap-3">
                 <button
                   type="button"
-                  onClick={join}
-                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-emerald-400 px-6 text-sm font-semibold text-black shadow-lg shadow-emerald-400/20 transition duration-200 hover:bg-emerald-300 active:scale-[0.98] sm:flex-none sm:px-10"
+                  onClick={camActive ? join : enableCamera}
+                  className={`flex h-12 flex-1 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition duration-200 active:scale-[0.98] sm:flex-none sm:px-10 ${camActive ? 'bg-emerald-400 text-black shadow-lg shadow-emerald-400/20 hover:bg-emerald-300' : 'bg-amber-400 text-black hover:bg-amber-300'}`}
                 >
-                  <Icon name="play" size={15} /> Join interview
+                  {camActive ? <><Icon name="play" size={15} /> Join interview</> : <><Icon name="video" size={16} /> {covered ? 'Uncover camera to join' : 'Turn on camera to join'}</>}
                 </button>
                 <Link href="/interview" className="flex h-12 items-center rounded-full px-5 text-sm font-medium text-zinc-400 transition hover:bg-white/[0.06] hover:text-white">
                   Back
@@ -1140,10 +1196,8 @@ export default function InterviewRoom({
                 <Icon name="bot" size={17} />
               </span>
               <div className="min-w-0 leading-tight">
-                <p className="truncate text-sm font-semibold">AI mock interview</p>
-                <p className="truncate text-xs text-zinc-500">
-                  {role} · {level}
-                </p>
+                <p className="truncate text-sm font-semibold">{role}</p>
+                <p className="truncate text-xs text-zinc-500">{level} interview</p>
               </div>
             </div>
 
@@ -1181,22 +1235,6 @@ export default function InterviewRoom({
             </div>
           </header>
 
-          {/* camera warning */}
-          {camOff && !camPaused && phase === 'live' && (
-            <div role="alert" className="iv-drop flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-amber-400/25 bg-amber-400/[0.1] px-4 py-2.5 sm:px-6">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-amber-400/20 text-amber-300">
-                <Icon name="alert" size={15} />
-              </span>
-              <p className="min-w-0 flex-1 text-sm text-amber-100">
-                <span className="font-semibold">Your camera is off.</span> Please turn it on. The interview pauses in <span className="font-semibold tabular-nums">{graceLeft}s</span>.
-                {camError && <span className="mt-0.5 block text-xs text-amber-200/80">{camError}</span>}
-              </p>
-              <button type="button" onClick={enableCamera} className="flex h-9 items-center gap-2 rounded-full bg-amber-400 px-4 text-xs font-semibold text-black transition hover:bg-amber-300 active:scale-95">
-                <Icon name="video" size={15} /> Turn on camera
-              </button>
-            </div>
-          )}
-
           {/* body: main stage and the side panel */}
           <div className="flex min-h-0 flex-1 gap-3 p-3 sm:p-4">
             <main className="iv-scroll flex min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-y-auto lg:overflow-hidden">
@@ -1219,7 +1257,7 @@ export default function InterviewRoom({
                         <div className="absolute inset-0 flex justify-center pt-1">
                           <AIFace mouthRef={mouthRef} speaking={aiSpeaking} thinking={codeBusy} listening={false} />
                         </div>
-                        <span className="absolute left-2 top-2 rounded bg-black/60 px-1.5 py-0.5 text-[0.65rem] font-medium">Aria · AI Interviewer</span>
+                        <span className="absolute left-2 top-2 rounded bg-black/60 px-1.5 py-0.5 text-[0.65rem] font-medium">Aria · Interviewer</span>
                       </div>
                     }
                     self={
@@ -1237,7 +1275,7 @@ export default function InterviewRoom({
                 <>
                   <div className="grid h-[46vh] min-h-[280px] shrink-0 grid-rows-2 gap-3 sm:grid-cols-2 sm:grid-rows-1 lg:h-auto lg:min-h-0 lg:flex-1">
                     {/* interviewer */}
-                    <Tile name="Aria · AI Interviewer" speaking={aiSpeaking}>
+                    <Tile name="Aria · Interviewer" speaking={aiSpeaking}>
                       <div className="absolute inset-0 bg-gradient-to-b from-[#18181b] to-[#0d0d0f]" />
                       <div className="absolute inset-x-0 bottom-0 top-9 flex justify-center">
                         <AIFace mouthRef={mouthRef} speaking={aiSpeaking} thinking={thinking} listening={listening && !aiSpeaking && !thinking} />
@@ -1429,10 +1467,17 @@ export default function InterviewRoom({
             <h2 id="cam-h" className="mt-5 text-xl font-semibold">
               Interview paused
             </h2>
-            <p className="mt-2 text-sm leading-6 text-zinc-400">Your camera was turned off. Please turn it back on to continue. The timer and your answer are on hold, and Aria will repeat the question when you are back.</p>
+            <p className="mt-2 text-sm leading-6 text-zinc-400">
+              {covered ? 'Your camera is covered or blocked. Open the shutter or remove whatever is over the lens so your face is visible.' : 'Your camera is off. Turn it on to continue where you left off.'} Aria will repeat the question.
+            </p>
+            <div className="mx-auto mt-5 w-fit rounded-2xl border border-amber-400/25 bg-amber-400/[0.08] px-6 py-3">
+              <p className="text-4xl font-semibold tabular-nums text-amber-200">{fmt(graceLeft)}</p>
+              <p className="mt-0.5 text-[0.7rem] uppercase tracking-wider text-amber-200/70">until the interview is submitted</p>
+            </div>
+            <p className="mt-3 text-xs leading-5 text-zinc-500">If the camera stays off, the interview ends automatically and your report is generated from the answers so far.</p>
             {camError && <p className="mt-3 rounded-lg bg-red-500/10 px-3 py-2 text-xs leading-5 text-red-300">{camError}</p>}
             <button type="button" onClick={enableCamera} className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-emerald-400 text-sm font-semibold text-black transition hover:bg-emerald-300 active:scale-[0.98]">
-              <Icon name="video" size={18} /> Turn on camera
+              <Icon name="video" size={18} /> {covered ? 'Check camera again' : 'Turn on camera'}
             </button>
             <button type="button" onClick={() => setConfirmEnd(true)} className="mt-3 text-sm font-medium text-zinc-500 transition hover:text-white">
               End interview instead
