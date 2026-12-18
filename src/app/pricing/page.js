@@ -186,6 +186,9 @@ export default async function PricingPage() {
         status={student?.status ?? null}
         adminNote={student?.adminNote ?? null}
         grantedCode={studentCode}
+        verifiedUntil={student?.verifiedUntil ?? null}
+        canRenew={student?.canRenew ?? false}
+        otp={student?.otp ?? null}
       />
 
       <p className="mx-auto mt-8 max-w-2xl text-center text-xs text-muted">

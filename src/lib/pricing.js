@@ -107,16 +107,44 @@ export async function findUsableCode(raw, userId) {
   if (!row || !row.active) return { ok: false, error: 'That code is not valid.' };
   if (row.startsAt && row.startsAt > now) return { ok: false, error: 'That code is not active yet.' };
   if (row.expiresAt && row.expiresAt < now) return { ok: false, error: 'That code has expired.' };
-  // Students-only codes work only for users the admin has approved at /admin/students.
+
+  // Students-only codes need a verification that is still inside its 30-day window.
+  // "Uses per person" then counts per window, so a student gets the discount again after re-verifying.
+  let windowStart = null;
   if (row.studentOnly) {
     if (!userId) return { ok: false, error: 'Log in to use this student code.' };
-    const verified = await prisma.studentVerification.count({ where: { userId, status: 'APPROVED' } });
-    if (!verified) return { ok: false, error: 'This code is only for verified students. Verify your student status on the pricing page first.' };
+    const v = await prisma.studentVerification.findUnique({
+      where: { userId },
+      select: { status: true, verifiedAt: true, verifiedUntil: true },
+    });
+    if (!v || v.status !== 'APPROVED' || !v.verifiedUntil) {
+      return { ok: false, error: 'This code is only for verified students. Verify your student status on the pricing page first.' };
+    }
+    if (v.verifiedUntil <= now) {
+      return { ok: false, error: 'Your student verification has expired. Verify again on the pricing page to use this code.' };
+    }
+    windowStart = v.verifiedAt ?? new Date(0);
   }
+
   if (row.maxRedemptions != null && row.redeemedCount >= row.maxRedemptions) return { ok: false, error: 'That code has been fully used.' };
+
   if (userId) {
-    const used = await prisma.payment.count({ where: { userId, discountCode: code, status: 'PAID' } });
-    if (used >= row.perUserLimit) return { ok: false, error: 'You have already used that code.' };
+    const used = await prisma.payment.count({
+      where: {
+        userId,
+        discountCode: code,
+        status: 'PAID',
+        ...(windowStart ? { paidAt: { gte: windowStart } } : {}),
+      },
+    });
+    if (used >= row.perUserLimit) {
+      return {
+        ok: false,
+        error: windowStart
+          ? 'You have already used your student discount for this verification period. You can use it again after you verify again.'
+          : 'You have already used that code.',
+      };
+    }
   }
   return { ok: true, row };
 }

@@ -116,6 +116,7 @@ model User {
   interviewExperiences InterviewExperience[]
   mockInterviews MockInterview[]
   studentVerification StudentVerification?
+  studentEmailCode StudentEmailCode?
 
   @@index([email])
 }
@@ -501,6 +502,24 @@ model StudentVerification {
   reviewedAt   DateTime?
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
+  verifiedAt    DateTime? // start of the current 30-day window
+  verifiedUntil DateTime? // the discount works only while this is in the future
+
+  @@index([collegeEmail])
 
   @@index([status, createdAt])
+}
+
+
+// A college-email verification code that was sent and not yet entered. One row per user, replaced on every new request.
+model StudentEmailCode {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  email       String
+  collegeName String
+  codeHash    String
+  expiresAt   DateTime
+  attempts    Int      @default(0)
+  sentAt      DateTime @default(now())
 }
