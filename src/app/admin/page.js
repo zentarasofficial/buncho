@@ -24,6 +24,12 @@ const ICONS = {
       <path d="M2 10h20" />
     </>
   ),
+  students: (
+    <>
+      <path d="M22 10L12 5 2 10l10 5 10-5z" />
+      <path d="M6 12v5c3 2 9 2 12 0v-5" />
+    </>
+  ),
   ads: (
     <>
       <rect x="3" y="4" width="18" height="16" rx="2" />
@@ -59,12 +65,13 @@ export default async function AdminHomePage() {
   const now = new Date();
   // A failed count shows "—" instead of breaking the whole page
   const safe = (p) => p.catch(() => null);
-  const [users, activePro, openSupport, adsAwaiting, adsLive] = await Promise.all([
+  const [users, activePro, openSupport, adsAwaiting, adsLive, studentsPending] = await Promise.all([
     safe(prisma.user.count()),
     safe(prisma.subscription.count({ where: { currentPeriodEnd: { gt: now } } })),
     safe(prisma.supportReport.count({ where: { status: 'OPEN' } })),
     safe(prisma.adBooking.count({ where: { status: 'PAID' } })),
     safe(prisma.adBooking.count({ where: { status: 'APPROVED', endsAt: { gt: now } } })),
+    safe(prisma.studentVerification.count({ where: { status: 'PENDING' } })),
   ]);
   const n = (v) => (v === null ? '—' : v.toLocaleString('en-IN'));
   const waiting = openSupport ?? 0;
@@ -84,6 +91,14 @@ export default async function AdminHomePage() {
       title: 'Pricing and offers',
       text: 'Set the Pro price, run offers, create promo codes and check recent payments.',
       stat: `${n(activePro)} active Pro`,
+    },
+    {
+      href: '/admin/students',
+      icon: 'students',
+      title: 'Student verification',
+      text: 'Check college emails and ID cards, approve students and send them their discount code.',
+      stat: (studentsPending ?? 0) > 0 ? `${n(studentsPending)} waiting for review` : 'Nothing waiting',
+      attention: (studentsPending ?? 0) > 0,
     },
     {
       href: '/admin/ads',

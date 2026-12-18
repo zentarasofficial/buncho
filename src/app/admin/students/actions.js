@@ -1,0 +1,81 @@
+'use server';
+
+import { revalidatePath } from 'next/cache';
+import { notFound, redirect } from 'next/navigation';
+import { prisma } from '@/lib/prisma';
+import { getOrCreateUser } from '@/lib/user';
+import { isAdmin } from '@/lib/admin';
+import { normalizeCode } from '@/lib/pricing';
+import { sendEmail } from '@/lib/email';
+
+/* Every export is a public endpoint, so each one re-checks admin rights on the server. */
+
+async function requireAdmin() {
+  const user = await getOrCreateUser();
+  if (!isAdmin(user)) notFound();
+}
+
+const go = (tab, kind, msg) => redirect(`/admin/students?tab=${tab}&${kind}=${encodeURIComponent(msg)}`);
+const idOf = (fd) => String(fd.get('id') ?? '').slice(0, 40);
+const noteOf = (fd) => String(fd.get('adminNote') ?? '').trim().slice(0, 500);
+
+function refresh() {
+  revalidatePath('/admin/students');
+  revalidatePath('/admin');
+  revalidatePath('/pricing');
+}
+
+/** PENDING -> APPROVED. Optionally attaches a students-only code and emails it. The ID photo is deleted. */
+export async function approveStudent(formData) {
+  await requireAdmin();
+  const id = idOf(formData);
+  const codeText = normalizeCode(formData.get('code'));
+  const note = noteOf(formData);
+
+  const v = await prisma.studentVerification.findUnique({
+    where: { id },
+    select: { status: true, user: { select: { email: true, name: true } } },
+  });
+  if (!v || v.status !== 'PENDING') return go('pending', 'error', 'That request is not waiting for review any more.');
+
+  let code = null;
+  if (codeText) {
+    const row = await prisma.discountCode.findUnique({ where: { code: codeText } });
+    if (!row || !row.studentOnly) return go('pending', 'error', 'Choose a code that is marked "Students only".');
+    code = row.code;
+  }
+
+  await prisma.studentVerification.update({
+    where: { id },
+    data: { status: 'APPROVED', grantedCode: code, adminNote: note || null, reviewedAt: new Date(), idImage: null, idImageType: null },
+  });
+  refresh();
+
+  let tail = '';
+  if (code && v.user?.email) {
+    const res = await sendEmail({
+      to: [v.user.email],
+      subject: 'You are verified: your Buncho student discount code',
+      message: `Hi ${v.user.name || 'there'},\n\nYour student status is verified. Use this code on the pricing page to get Buncho Pro at the student price:\n\n${code}\n\nLog in with this same account, go to Pricing, and enter the code (or tap "Apply my student code").`,
+    });
+    tail = res.ok ? ` The code ${code} was emailed to ${v.user.email}.` : ` Could not email the code (${res.error}). Send ${code} to them yourself.`;
+  } else if (!code) {
+    tail = ' No code was attached.';
+  }
+  return go('approved', 'ok', `Student approved.${tail}`);
+}
+
+/** PENDING or APPROVED -> REJECTED. A rejected (or revoked) student can no longer use students-only codes. */
+export async function rejectStudent(formData) {
+  await requireAdmin();
+  const id = idOf(formData);
+  const v = await prisma.studentVerification.findUnique({ where: { id }, select: { status: true } });
+  if (!v || v.status === 'REJECTED') return go('pending', 'error', 'That request is already rejected.');
+
+  await prisma.studentVerification.update({
+    where: { id },
+    data: { status: 'REJECTED', adminNote: noteOf(formData) || null, reviewedAt: new Date(), idImage: null, idImageType: null },
+  });
+  refresh();
+  return go('rejected', 'ok', 'Request rejected. The student sees your note and can submit again.');
+}

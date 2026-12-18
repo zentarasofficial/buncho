@@ -114,7 +114,8 @@ model User {
   adBookings       AdBooking[]
   // Interview experiences shared by the user (/interview-experiences/new)
   interviewExperiences InterviewExperience[]
-    mockInterviews MockInterview[]
+  mockInterviews MockInterview[]
+  studentVerification StudentVerification?
 
   @@index([email])
 }
@@ -274,7 +275,7 @@ model DiscountCode {
   currencies     String    @default("BOTH") // which payment currency it works for: BOTH, INR or USD
   note           String?
   createdAt      DateTime  @default(now())
-
+  studentOnly    Boolean   @default(false) // only works for users the admin has verified as students
   
   // Optional: also show this code in the banner at the top of the site (see OfferBanner)
   showBanner     Boolean   @default(false)
@@ -470,4 +471,36 @@ model MockInterview {
   completedAt  DateTime?
 
   @@index([userId, createdAt])
+}
+
+
+enum StudentMethod {
+  COLLEGE_EMAIL
+  ID_CARD
+}
+
+enum StudentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+// One row per user. The ID photo is stored here only while the request is waiting, and deleted when you approve or reject.
+model StudentVerification {
+  id           String        @id @default(cuid())
+  userId       String        @unique
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  method       StudentMethod
+  collegeName  String
+  collegeEmail String?
+  idImage      Bytes?
+  idImageType  String?
+  status       StudentStatus @default(PENDING)
+  adminNote    String?       @db.Text
+  grantedCode  String?
+  reviewedAt   DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([status, createdAt])
 }

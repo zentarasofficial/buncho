@@ -107,6 +107,12 @@ export async function findUsableCode(raw, userId) {
   if (!row || !row.active) return { ok: false, error: 'That code is not valid.' };
   if (row.startsAt && row.startsAt > now) return { ok: false, error: 'That code is not active yet.' };
   if (row.expiresAt && row.expiresAt < now) return { ok: false, error: 'That code has expired.' };
+  // Students-only codes work only for users the admin has approved at /admin/students.
+  if (row.studentOnly) {
+    if (!userId) return { ok: false, error: 'Log in to use this student code.' };
+    const verified = await prisma.studentVerification.count({ where: { userId, status: 'APPROVED' } });
+    if (!verified) return { ok: false, error: 'This code is only for verified students. Verify your student status on the pricing page first.' };
+  }
   if (row.maxRedemptions != null && row.redeemedCount >= row.maxRedemptions) return { ok: false, error: 'That code has been fully used.' };
   if (userId) {
     const used = await prisma.payment.count({ where: { userId, discountCode: code, status: 'PAID' } });
@@ -178,6 +184,7 @@ export async function getQuote({ userId = null, code = '', currency = 'INR' } = 
 /**
  * The promo code to show in the top banner, or null. Only codes the admin ticked "Show in the top banner" for,
  * that are switched on, already started, not expired and not fully used. If several qualify, the newest wins.
+ * Students-only codes are never shown in the public banner.
  */
 export async function getBannerCode() {
   try {
@@ -186,6 +193,7 @@ export async function getBannerCode() {
       where: {
         active: true,
         showBanner: true,
+        studentOnly: false,
         AND: [
           { OR: [{ startsAt: null }, { startsAt: { lte: now } }] },
           { OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] },

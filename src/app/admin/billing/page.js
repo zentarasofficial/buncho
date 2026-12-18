@@ -300,6 +300,15 @@ export default async function AdminBillingPage({ searchParams }) {
             </div>
             <div className="rounded-xl border border-line bg-surface-2/30 p-4 sm:col-span-2 lg:col-span-4">
               <label className="flex items-center gap-2.5 text-sm font-semibold">
+                <input type="checkbox" name="studentOnly" defaultChecked={editing?.studentOnly ?? false} className="h-4 w-4 accent-accent" />
+                Students only
+              </label>
+              <p className="mt-1 text-xs text-muted">
+                Only works for users you have verified at Admin → Student verification. Anyone else who types it is told to verify first. A students-only code cannot be shown in the top banner.
+              </p>
+            </div>
+            <div className="rounded-xl border border-line bg-surface-2/30 p-4 sm:col-span-2 lg:col-span-4">
+              <label className="flex items-center gap-2.5 text-sm font-semibold">
                 <input type="checkbox" name="showBanner" defaultChecked={editing?.showBanner ?? false} className="h-4 w-4 accent-accent" />
                 Also show this code in the banner at the top of the site
               </label>
@@ -340,6 +349,11 @@ export default async function AdminBillingPage({ searchParams }) {
                       <td className="py-3 pr-3">
                         <p className="font-semibold tracking-wide">{c.code}</p>
                         {c.note && <p className="text-xs text-muted">{c.note}</p>}
+                        {c.studentOnly && (
+                          <p className="mt-1">
+                            <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[0.7rem] font-semibold text-accent">Students only</span>
+                          </p>
+                        )}
                       </td>
                       <td className="py-3 pr-3">
                         {describeDeal(c.type, c.value)}

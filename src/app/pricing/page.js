@@ -4,7 +4,9 @@ import { getEntitlements } from '@/lib/subscription';
 import { getQuote, monthsLabel } from '@/lib/pricing';
 import { razorpayInternational } from '@/lib/razorpay';
 import { formatMoney } from '@/lib/money';
+import { getStudentStatus } from '@/lib/student';
 import CheckoutButton from '@/components/billing/CheckoutButton';
+import StudentVerify from '@/components/billing/StudentVerify';
 import { ProBadge } from '@/components/ProBadge';
 import Popup from '@/components/Popup';
 import { BackLink, Eyebrow, Gradient, Hero, card } from '@/components/ui';
@@ -51,6 +53,8 @@ function Item({ children, locked = false }) {
 export default async function PricingPage() {
   const user = await getOrCreateUser();
   const ent = await getEntitlements(user?.id ?? null);
+  const student = await getStudentStatus(user?.id ?? null);
+  const studentCode = student?.status === 'APPROVED' ? student.grantedCode : null;
   const [quote, usdQuote] = await Promise.all([
     getQuote({ userId: user?.id ?? null }),
     getQuote({ userId: user?.id ?? null, currency: 'USD' }),
@@ -171,10 +175,18 @@ export default async function PricingPage() {
               price={finalRupees}
               priceUsdCents={usdQuote.finalPaise}
               usdEnabled={usdEnabled}
+              studentCode={studentCode}
             />
           </div>
         </section>
       </div>
+
+      <StudentVerify
+        signedIn={Boolean(user)}
+        status={student?.status ?? null}
+        adminNote={student?.adminNote ?? null}
+        grantedCode={studentCode}
+      />
 
       <p className="mx-auto mt-8 max-w-2xl text-center text-xs text-muted">
         Each payment gives {period} of Pro and does not renew automatically. Your answers and progress are kept if Pro ends. You just lose access to full interview experiences, Pro-only questions, insights and PDF downloads.

@@ -12,8 +12,9 @@ import CurrencyDialog from './CurrencyDialog';
  * price: rupees the buyer pays now in INR (site-wide offer already included).
  * priceUsdCents: the same in US cents, for "other currency". usdEnabled: false when paying in USD is switched off.
  * open: false when the admin paused upgrades.
+ * studentCode: the students-only code the admin gave this (verified) student, or null.
  */
-export default function CheckoutButton({ signedIn, label = 'Upgrade to Pro', price, priceUsdCents, usdEnabled = false, open = true }) {
+export default function CheckoutButton({ signedIn, label = 'Upgrade to Pro', price, priceUsdCents, usdEnabled = false, open = true, studentCode = null }) {
   const [codeOpen, setCodeOpen] = useState(false);
   const [code, setCode] = useState('');
   const [applied, setApplied] = useState(null); // { code, appliesTo, inrRupees, listInrRupees, usdCents, listUsdCents, bonusDays, message }
@@ -37,11 +38,11 @@ export default function CheckoutButton({ signedIn, label = 'Upgrade to Pro', pri
     return <p className="rounded-xl bg-surface/70 px-4 py-3 text-center text-sm text-muted">Upgrades are paused for a short while. Please check back soon.</p>;
   }
 
-  function apply() {
+  function apply(codeToUse = code) {
     setCodeError(null);
     startCheck(async () => {
       try {
-        const res = await previewPrice({ code });
+        const res = await previewPrice({ code: codeToUse });
         if (!res.ok) {
           setApplied(null);
           return setCodeError(res.error);
@@ -176,7 +177,7 @@ export default function CheckoutButton({ signedIn, label = 'Upgrade to Pro', pri
             />
             <button
               type="button"
-              onClick={apply}
+              onClick={() => apply()}
               disabled={busy || checking || !code.trim()}
               className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface px-4 text-sm font-semibold transition hover:bg-surface-2 disabled:opacity-50"
             >
@@ -187,9 +188,24 @@ export default function CheckoutButton({ signedIn, label = 'Upgrade to Pro', pri
           {codeError && <p role="alert" className="cb-in mt-1.5 text-xs text-hard">{codeError}</p>}
         </div>
       ) : (
-        <button type="button" onClick={() => setCodeOpen(true)} className="text-xs font-semibold text-accent hover:underline">
-          Have a promo code?
-        </button>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+          {studentCode && (
+            <button
+              type="button"
+              disabled={busy || checking}
+              onClick={() => {
+                setCode(studentCode);
+                apply(studentCode);
+              }}
+              className="text-xs font-semibold text-accent hover:underline"
+            >
+              Apply my student code ({studentCode})
+            </button>
+          )}
+          <button type="button" onClick={() => setCodeOpen(true)} className="text-xs font-semibold text-accent hover:underline">
+            Have a promo code?
+          </button>
+        </div>
       )}
 
       <button type="button" onClick={openChooser} disabled={busy} aria-haspopup="dialog" className={`${ctaBtn} cb-shine relative w-full overflow-hidden`}>
