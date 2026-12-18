@@ -98,8 +98,12 @@ function dealFor(type, value, listMinor, currency) {
   return { discountMinor: 0, bonusDays: 0 };
 }
 
-/** Checks a promo code for this user. Returns { ok: true, row } or { ok: false, error }. */
-export async function findUsableCode(raw, userId) {
+/**
+ * Checks a promo code for this user. Returns { ok: true, row } or { ok: false, error }.
+ * showcase: ONLY for the public top banner (set on the server in /api/offer). It skips the "verified student" check so the
+ * banner can show the price of a students-only code to everyone. It never reveals the code and is never set from user input.
+ */
+export async function findUsableCode(raw, userId, { showcase = false } = {}) {
   const code = normalizeCode(raw);
   if (!code) return { ok: false, error: 'Enter a promo code.' };
   const row = await prisma.discountCode.findUnique({ where: { code } });
@@ -111,7 +115,7 @@ export async function findUsableCode(raw, userId) {
   // Students-only codes need a verification that is still inside its 30-day window.
   // "Uses per person" then counts per window, so a student gets the discount again after re-verifying.
   let windowStart = null;
-  if (row.studentOnly) {
+  if (row.studentOnly && !showcase) {
     if (!userId) return { ok: false, error: 'Log in to use this student code.' };
     const v = await prisma.studentVerification.findUnique({
       where: { userId },
@@ -154,7 +158,7 @@ export async function findUsableCode(raw, userId) {
  * All money fields are minor units: paise for INR, cents for USD (the names keep "Paise" so older code still works).
  * If a code was given but is invalid, `error` is set and the normal (offer or list) price is returned.
  */
-export async function getQuote({ userId = null, code = '', currency = 'INR' } = {}) {
+export async function getQuote({ userId = null, code = '', currency = 'INR', showcase = false } = {}) {
   const cur = currency === 'USD' ? 'USD' : 'INR';
   const settings = await getBillingSettings();
   const listMinor = cur === 'USD' ? settings.priceUsdCents : settings.priceInr * 100;
@@ -166,7 +170,7 @@ export async function getQuote({ userId = null, code = '', currency = 'INR' } = 
   let errorKind = null; // 'invalid' (bad code) or 'currency' (good code, but not for this currency)
 
   if (String(code ?? '').trim()) {
-    const found = await findUsableCode(code, userId);
+    const found = await findUsableCode(code, userId, { showcase });
     if (!found.ok) {
       error = found.error;
       errorKind = 'invalid';
@@ -212,7 +216,7 @@ export async function getQuote({ userId = null, code = '', currency = 'INR' } = 
 /**
  * The promo code to show in the top banner, or null. Only codes the admin ticked "Show in the top banner" for,
  * that are switched on, already started, not expired and not fully used. If several qualify, the newest wins.
- * Students-only codes are never shown in the public banner.
+ * A students-only code can be here too: the banner then shows the offer but never the code itself (see /api/offer).
  */
 export async function getBannerCode() {
   try {
@@ -221,7 +225,6 @@ export async function getBannerCode() {
       where: {
         active: true,
         showBanner: true,
-        studentOnly: false,
         AND: [
           { OR: [{ startsAt: null }, { startsAt: { lte: now } }] },
           { OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] },

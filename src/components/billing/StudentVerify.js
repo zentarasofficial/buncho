@@ -274,7 +274,7 @@ export default function StudentVerify({ signedIn, status, adminNote, grantedCode
                 <button type="button" onClick={copy} className="text-xs font-semibold text-accent hover:underline">{copied ? 'Copied' : 'Copy'}</button>
               </p>
             ) : (
-              <p className="mt-1 text-muted">We will email you your discount code shortly.</p>
+              <p className="mt-1 text-muted">No student discount code is available right now. It will appear here as soon as one is created.</p>
             )}
             {canRenew && !renewing && (
               <button type="button" onClick={() => setRenewing(true)} className="mt-3 text-xs font-semibold text-accent hover:underline">
@@ -289,7 +289,7 @@ export default function StudentVerify({ signedIn, status, adminNote, grantedCode
   }
 
   return (
-    <section aria-labelledby="student-h" className={`${card} mt-5 p-6 sm:p-7`}>
+    <section id="student" aria-labelledby="student-h" className={`${card} mt-5 scroll-mt-24 p-6 sm:p-7`}>
       <h2 id="student-h" className="text-lg font-semibold">Are you a student?</h2>
       <p className="mt-1 text-sm text-muted">
         Verify with your college email for instant access, or upload your college ID card if you do not have one. The student discount lasts 30 days, then you verify again to keep it.

@@ -12,35 +12,37 @@ export async function GET() {
 
     // 1) A promo code the admin chose to highlight wins over the site-wide offer
     if (promo) {
+      // A students-only code is shown to everyone as an offer (price and title), but its code text is never sent.
+      const student = Boolean(promo.studentOnly);
       const [inr, dollar] = await Promise.all([
-        getQuote({ code: promo.code, currency: 'INR' }),
-        getQuote({ code: promo.code, currency: 'USD' }),
+        getQuote({ code: promo.code, currency: 'INR', showcase: student }),
+        getQuote({ code: promo.code, currency: 'USD', showcase: student }),
       ]);
       const inrOk = inr.source === 'code';
       const usdOk = dollar.source === 'code';
       if (inrOk || usdOk) {
         const endsAt = promo.expiresAt ? new Date(promo.expiresAt).toISOString() : null;
-        return Response.json(
-          {
-            active: true,
-            kind: 'code',
-            key: ['code', promo.code, promo.type, promo.value, promo.bannerTitle, endsAt].join('|'),
-            code: promo.code,
-            name: promo.bannerTitle || '',
-            label: inr.dealLabel || dollar.dealLabel,
-            type: promo.type,
-            dealLabel: inr.dealLabel || dollar.dealLabel,
-            bonusDays: inrOk ? inr.bonusDays : dollar.bonusDays,
-            // null when the code does not work for that currency
-            listInr: inrOk ? Math.round(inr.listPaise / 100) : null,
-            finalInr: inrOk ? Math.round(inr.finalPaise / 100) : null,
-            listUsd: usdOk ? usd(dollar.listPaise) : null,
-            finalUsd: usdOk ? usd(dollar.finalPaise) : null,
-            periodLabel: inr.months === 1 ? '1 month' : `${inr.months} months`,
-            endsAt,
-          },
-          { headers: HEADERS },
-        );
+        const body = {
+          active: true,
+          kind: student ? 'student' : 'code',
+          key: student
+            ? ['student', promo.id, promo.type, promo.value, promo.bannerTitle, endsAt].join('|')
+            : ['code', promo.code, promo.type, promo.value, promo.bannerTitle, endsAt].join('|'),
+          name: promo.bannerTitle || (student ? 'Student offer' : ''),
+          label: inr.dealLabel || dollar.dealLabel,
+          type: promo.type,
+          dealLabel: inr.dealLabel || dollar.dealLabel,
+          bonusDays: inrOk ? inr.bonusDays : dollar.bonusDays,
+          // null when the code does not work for that currency
+          listInr: inrOk ? Math.round(inr.listPaise / 100) : null,
+          finalInr: inrOk ? Math.round(inr.finalPaise / 100) : null,
+          listUsd: usdOk ? usd(dollar.listPaise) : null,
+          finalUsd: usdOk ? usd(dollar.finalPaise) : null,
+          periodLabel: inr.months === 1 ? '1 month' : `${inr.months} months`,
+          endsAt,
+        };
+        if (!student) body.code = promo.code;
+        return Response.json(body, { headers: HEADERS });
       }
     }
 

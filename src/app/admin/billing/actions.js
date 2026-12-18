@@ -120,7 +120,6 @@ export async function createCode(formData) {
   if (startsAt && expiresAt && expiresAt <= startsAt) back('error', 'The end date must be after the start date.');
   if (maxRedemptions !== null && (!Number.isInteger(maxRedemptions) || maxRedemptions < 1)) back('error', 'Max uses must be 1 or more, or empty for unlimited.');
   if (perUserLimit < 1 || perUserLimit > 100) back('error', 'Uses per person must be 1 to 100.');
-  if (studentOnly && showBanner) back('error', 'A students-only code cannot be shown in the public top banner.');
 
   let message = null;
   try {
@@ -167,7 +166,6 @@ export async function updateCode(formData) {
   if (startsAt && expiresAt && expiresAt <= startsAt) back('error', 'The end date must be after the start date.');
   if (maxRedemptions !== null && (!Number.isInteger(maxRedemptions) || maxRedemptions < 1)) back('error', 'Max uses must be 1 or more, or empty for unlimited.');
   if (perUserLimit < 1 || perUserLimit > 100) back('error', 'Uses per person must be 1 to 100.');
-  if (studentOnly && showBanner) back('error', 'A students-only code cannot be shown in the public top banner.');
 
   let failed = false;
   try {
@@ -202,7 +200,6 @@ export async function toggleBanner(formData) {
   const id = text(formData, 'id', 40);
   const row = await prisma.discountCode.findUnique({ where: { id } });
   if (!row) back('error', 'Code not found.');
-  if (!row.showBanner && row.studentOnly) back('error', 'A students-only code cannot be shown in the public top banner.');
   await prisma.discountCode.update({ where: { id }, data: { showBanner: !row.showBanner } });
   refreshEverywhere();
   back('saved', `${row.code} is ${row.showBanner ? 'no longer' : 'now'} shown in the top banner.`);

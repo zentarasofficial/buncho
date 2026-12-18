@@ -82,6 +82,7 @@ export default function OfferBanner() {
 
   const left = endMs && now ? split(endMs - now) : null;
   const isDays = offer.type === 'EXTRA_DAYS';
+  const isStudent = offer.kind === 'student'; // a students-only code: the offer is shown, the code never is
   const isCode = offer.kind === 'code' && offer.code;
 
   const copyCode = async () => {
@@ -128,7 +129,7 @@ export default function OfferBanner() {
           <div className="mx-auto flex max-w-[76rem] flex-wrap items-center justify-center gap-x-3 gap-y-1.5 px-10 py-2.5 sm:gap-x-4 sm:px-14">
             <span className="inline-flex items-center gap-1 rounded-full bg-amber-300 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-950 shadow-sm">
               <Sparkle className="h-3 w-3" />
-              {isCode ? 'Promo code' : 'Limited offer'}
+              {isStudent ? 'Student offer' : isCode ? 'Promo code' : 'Limited offer'}
             </span>
 
             <p className="text-center text-sm leading-snug">
@@ -137,11 +138,13 @@ export default function OfferBanner() {
                 {' · '}
                 {isDays ? (
                   <>
-                    Get <span className="font-bold text-amber-200">{offer.bonusDays} bonus days free</span> with Buncho Pro
+                    {isStudent ? 'Verified students get ' : 'Get '}
+                    <span className="font-bold text-amber-200">{offer.bonusDays} bonus days free</span> with Buncho Pro
                   </>
                 ) : (
                   <>
-                    Pro for {offer.periodLabel} at{' '}
+                    {isStudent ? 'Verified students get Pro for ' : 'Pro for '}
+                    {offer.periodLabel} at{' '}
                     {offer.finalInr != null && (
                       <>
                         <s className="text-white/60">₹{offer.listInr}</s>{' '}
@@ -186,10 +189,10 @@ export default function OfferBanner() {
             )}
 
             <Link
-              href="/pricing"
+              href={isStudent ? '/pricing#student' : '/pricing'}
               className="ob-pulse inline-flex items-center gap-1 rounded-full bg-gradient-to-br from-amber-200 via-amber-300 to-amber-500 px-3.5 py-1 text-sm font-bold text-amber-950 shadow-md shadow-black/20 transition hover:brightness-105"
             >
-              {isCode ? 'Get Pro' : 'Claim offer'} <span aria-hidden="true">→</span>
+              {isStudent ? 'Verify as student' : isCode ? 'Get Pro' : 'Claim offer'} <span aria-hidden="true">→</span>
             </Link>
           </div>
 

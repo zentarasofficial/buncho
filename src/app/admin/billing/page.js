@@ -304,7 +304,7 @@ export default async function AdminBillingPage({ searchParams }) {
                 Students only
               </label>
               <p className="mt-1 text-xs text-muted">
-                Only works for users you have verified at Admin → Student verification. Anyone else who types it is told to verify first. A students-only code cannot be shown in the top banner.
+                Only works for users you have verified at Admin → Student verification. Anyone else who types it is told to verify first. If you also tick &ldquo;show in the top banner&rdquo; below, everyone sees the offer and price in the banner, but never the code itself. Verified students see the code on the pricing page.
               </p>
             </div>
             <div className="rounded-xl border border-line bg-surface-2/30 p-4 sm:col-span-2 lg:col-span-4">
@@ -313,7 +313,7 @@ export default async function AdminBillingPage({ searchParams }) {
                 Also show this code in the banner at the top of the site
               </label>
               <p className="mt-1 text-xs text-muted">
-                The banner shows the headline, the code (with a copy button), the discounted price and a countdown to the expiry date. It replaces the site-wide offer banner while it is live and disappears when the code expires, is turned off or is fully used. Leave unticked to keep the code private.
+                The banner shows the headline, the discounted price and a countdown to the expiry date. For a normal code it also shows the code with a copy button. For a &ldquo;Students only&rdquo; code it shows the headline and price with a &ldquo;Verify as student&rdquo; button, and never shows the code. It replaces the site-wide offer banner while it is live and disappears when the code expires, is turned off or is fully used. Leave unticked to keep the code private.
               </p>
               <div className="mt-3 max-w-md">
                 <label htmlFor="bannerTitle" className={label}>Banner headline (optional)</label>
