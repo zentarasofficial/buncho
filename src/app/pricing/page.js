@@ -181,9 +181,10 @@ export default async function PricingPage() {
         </section>
       </div>
 
-      <StudentVerify
+            <StudentVerify
         signedIn={Boolean(user)}
         status={student?.status ?? null}
+        method={student?.method ?? null}
         adminNote={student?.adminNote ?? null}
         grantedCode={studentCode}
         verifiedUntil={student?.verifiedUntil ?? null}
