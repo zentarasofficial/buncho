@@ -144,6 +144,12 @@ const UploadIcon = (p) => (
     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
   </Svg>
 );
+const ShieldAlertIcon = (p) => (
+  <Svg {...p}>
+    <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" />
+    <path d="M12 8v4M12 16h.01" />
+  </Svg>
+);
 
 /* ---------- animated status icons ---------- */
 
@@ -296,7 +302,7 @@ function Step({ n, label, state }) {
 
 /* ---------- main component ---------- */
 
-export default function StudentVerify({ signedIn, status, method: savedMethod, adminNote, grantedCode, verifiedUntil, canRenew, otp }) {
+export default function StudentVerify({ signedIn, status, adminNote, grantedCode, verifiedUntil, canRenew, otp }) {
   const router = useRouter();
   const dialogRef = useRef(null);
   const titleId = useId();
@@ -307,6 +313,7 @@ export default function StudentVerify({ signedIn, status, method: savedMethod, a
   const [collegeEmail, setCollegeEmail] = useState(otp?.email ?? '');
   const [otpEmail, setOtpEmail] = useState(otp?.email ?? null); // set once a code has been sent
   const [digits, setDigits] = useState(BLANK);
+  const [agree, setAgree] = useState(false);
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
   const [dragging, setDragging] = useState(false);
@@ -441,7 +448,7 @@ export default function StudentVerify({ signedIn, status, method: savedMethod, a
   const sendCode = (e) => {
     e?.preventDefault();
     return run(async () => {
-      const data = await postJson('/api/student-verification/email/send', { collegeName, collegeEmail });
+      const data = await postJson('/api/student-verification/email/send', { collegeName, collegeEmail, agree });
       setOtpEmail(data.email);
       setDigits(BLANK);
       setFocusKey((k) => k + 1);
@@ -449,17 +456,14 @@ export default function StudentVerify({ signedIn, status, method: savedMethod, a
     }, 'Sending code…');
   };
 
+  // A correct code verifies the student on the spot and the server sends the offer code. There is no admin review for email.
   const confirmCode = (code) =>
     run(async () => {
       try {
         const data = await postJson('/api/student-verification/email/confirm', { code });
-        if (data.auto) {
-          setResult({ code: data.code ?? null, verifiedUntil: data.verifiedUntil ?? null });
-          setConfetti(makeConfetti());
-          setOutcome('verified');
-        } else {
-          setOutcome('review');
-        }
+        setResult({ code: data.code ?? null, verifiedUntil: data.verifiedUntil ?? null });
+        setConfetti(makeConfetti());
+        setOutcome('verified');
         setRenewing(false);
         setRetry(false);
         setOtpEmail(null);
@@ -477,6 +481,7 @@ export default function StudentVerify({ signedIn, status, method: savedMethod, a
     e.preventDefault();
     return run(async () => {
       if (!file) throw new Error('Choose a photo of your college ID card.');
+      if (!agree) throw new Error('Please tick the box to confirm this is your own real college ID.');
       setBusyText('Optimizing photo…');
       const blob = await shrink(file);
       setBusyText('Uploading…');
@@ -552,6 +557,24 @@ export default function StudentVerify({ signedIn, status, method: savedMethod, a
     { id: 'ID_CARD', title: 'College ID card', sub: 'Upload a photo of your ID', badge: 'Manual review', Icon: IdIcon },
   ];
 
+  // The warning students must accept before a code is sent or an ID is uploaded
+  const warning = (
+    <div className="rounded-2xl border border-medium/40 bg-medium/10 p-3.5">
+      <div className="flex items-start gap-2.5">
+        <span className="mt-0.5 shrink-0 text-medium"><ShieldAlertIcon size={18} /></span>
+        <p className="text-xs leading-relaxed">
+          <span className="font-semibold">Use your own real college {method === 'COLLEGE_EMAIL' ? 'email' : 'ID'}.</span>{' '}
+          If we find a fake, temporary or someone else&rsquo;s {method === 'COLLEGE_EMAIL' ? 'email' : 'ID'}, we will{' '}
+          <span className="font-semibold">revoke your subscription</span> and <span className="font-semibold">no refund will be given</span>.
+        </p>
+      </div>
+      <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-xs">
+        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} disabled={busy} className="mt-0.5 h-4 w-4 shrink-0 accent-accent" />
+        <span>I confirm this is my own real college {method === 'COLLEGE_EMAIL' ? 'email address' : 'ID card'} and I understand the above.</span>
+      </label>
+    </div>
+  );
+
   const formScreen = (
     <div className="space-y-5 px-5 pb-6 pt-5">
       {status === 'EXPIRED' && (
@@ -616,10 +639,11 @@ export default function StudentVerify({ signedIn, status, method: savedMethod, a
               <MailIcon size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
               <input id="sv-email" type="email" value={collegeEmail} onChange={(e) => setCollegeEmail(e.target.value)} required disabled={busy} placeholder="you@yourcollege.ac.in" className={`${field} pl-10`} />
             </div>
-            <p className="mt-1.5 text-xs text-muted">We email a 6-digit code to this address. Use the email your college gave you, not a personal one.</p>
+            <p className="mt-1.5 text-xs text-muted">We email a 6-digit code to this address. Personal (Gmail, Yahoo…) and temporary emails are not accepted.</p>
           </div>
+          {warning}
           {error && <p role="alert" className="rounded-lg bg-hard/10 px-3 py-2 text-sm font-medium text-hard">{error}</p>}
-          <button type="submit" disabled={busy || cooldown > 0} className={primaryBtn}>
+          <button type="submit" disabled={busy || cooldown > 0 || !agree} className={primaryBtn}>
             {busy && <Spinner size={14} />}
             {busy ? busyText : cooldown > 0 ? `Wait ${cooldown}s to send again` : 'Send verification code'}
           </button>
@@ -644,6 +668,7 @@ export default function StudentVerify({ signedIn, status, method: savedMethod, a
               error && <p role="alert" className="rounded-lg bg-hard/10 px-3 py-2 text-sm font-medium text-hard">{error}</p>
             )}
           </div>
+          <p className="text-xs text-muted">Once the code is correct you are verified instantly and your student code is sent to this email.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <button type="button" onClick={sendCode} disabled={busy || cooldown > 0} className="text-xs font-semibold text-accent hover:underline disabled:text-muted disabled:no-underline">
               {cooldown > 0 ? `Resend code in ${cooldown}s` : 'Resend code'}
@@ -721,8 +746,9 @@ export default function StudentVerify({ signedIn, status, method: savedMethod, a
             </p>
           </div>
 
+          {warning}
           {error && <p role="alert" className="rounded-lg bg-hard/10 px-3 py-2 text-sm font-medium text-hard">{error}</p>}
-          <button type="submit" disabled={busy || !file} className={primaryBtn}>
+          <button type="submit" disabled={busy || !file || !agree} className={primaryBtn}>
             {busy && <Spinner size={14} />}
             {busy ? busyText : 'Submit for review'}
           </button>
@@ -767,6 +793,7 @@ export default function StudentVerify({ signedIn, status, method: savedMethod, a
           >
             {copied ? 'Copied ✓' : 'Copy code'}
           </button>
+          {confetti && <p className="mt-2 text-xs text-muted">We also emailed this code to you.</p>}
         </div>
       ) : (
         <p className="sv-up mt-5 rounded-xl bg-surface-2/60 px-4 py-3 text-sm text-muted" style={{ animationDelay: '.65s' }}>
@@ -792,18 +819,20 @@ export default function StudentVerify({ signedIn, status, method: savedMethod, a
           </button>
         )}
         <p className="text-xs text-muted">The discount lasts 30 days. Verify again after that to keep it.</p>
+        <p className="text-[0.7rem] leading-relaxed text-muted">
+          Reminder: a fake, temporary or someone else&rsquo;s email or ID means we revoke your subscription, with no refund.
+        </p>
       </div>
     </div>
   );
 
+  // Only ID cards wait for review now
   const reviewScreen = (
     <div className="px-5 pb-6 pt-8 text-center">
       <AnimatedClock />
-      <h3 className="sv-up mt-5 text-xl font-semibold tracking-tight" style={{ animationDelay: '.3s' }}>We&rsquo;re reviewing your request</h3>
+      <h3 className="sv-up mt-5 text-xl font-semibold tracking-tight" style={{ animationDelay: '.3s' }}>We&rsquo;re checking your ID card</h3>
       <p className="sv-up mx-auto mt-1 max-w-sm text-sm text-muted" style={{ animationDelay: '.4s' }}>
-        {(outcome ? method : savedMethod) === 'ID_CARD'
-          ? 'Our team is checking your ID card. We will email you your discount code as soon as you are approved.'
-          : 'Your college email is confirmed. Our team will approve it shortly and email you your discount code.'}
+        Our team is reviewing your ID card. We will email you your discount code as soon as you are approved.
       </p>
 
       <ol className="sv-up mx-auto mt-6 flex max-w-xs items-start justify-between text-xs" style={{ animationDelay: '.5s' }}>

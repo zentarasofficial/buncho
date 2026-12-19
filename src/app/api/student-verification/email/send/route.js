@@ -1,7 +1,7 @@
 import { prisma } from '@/lib/prisma';
 import { getOrCreateUser } from '@/lib/user';
 import { emailConfigured, parseEmails, sendEmail } from '@/lib/email';
-import { OTP_MINUTES, OTP_RESEND_SECONDS, PERSONAL_DOMAINS, hashOtp, newOtp, submissionBlock } from '@/lib/student';
+import { OTP_MINUTES, OTP_RESEND_SECONDS, emailBlockReason, hashOtp, newOtp, submissionBlock } from '@/lib/student';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,13 +15,15 @@ export async function POST(req) {
     const body = await req.json().catch(() => ({}));
     const collegeName = String(body.collegeName ?? '').trim().slice(0, 120);
     if (collegeName.length < 2) return fail('Enter your college name.');
+    if (body.agree !== true) return fail('Please tick the box to confirm this is your own real college email.');
 
     const { valid } = parseEmails(body.collegeEmail);
     if (valid.length !== 1) return fail('Enter one valid college email address.');
     const email = valid[0];
-    if (PERSONAL_DOMAINS.has(email.split('@')[1])) {
-      return fail('That looks like a personal email. Use the email your college gave you, or upload your ID card instead.');
-    }
+
+    // Personal and temporary / disposable addresses are refused before any code is sent
+    const blocked = emailBlockReason(email);
+    if (blocked) return fail(blocked);
 
     if (!emailConfigured()) return fail('Email verification is not available right now. Please upload your ID card instead.', 503);
 
@@ -42,7 +44,7 @@ export async function POST(req) {
 
     const prior = await prisma.studentEmailCode.findUnique({ where: { userId: user.id }, select: { sentAt: true } });
     if (prior && now.getTime() - prior.sentAt.getTime() < OTP_RESEND_SECONDS * 1000) {
-      return fail(`Please wait a minute before asking for another code.`, 429);
+      return fail('Please wait a minute before asking for another code.', 429);
     }
 
     const code = newOtp();

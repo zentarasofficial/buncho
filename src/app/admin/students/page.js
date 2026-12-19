@@ -52,10 +52,11 @@ export default async function AdminStudentsPage({ searchParams }) {
       <Link href="/admin" className="text-sm font-medium text-muted hover:text-ink">← Admin</Link>
       <h1 className="mt-2 text-2xl font-semibold tracking-tight">Student verification</h1>
       <p className="mt-1 text-sm text-muted">
-        College emails on academic domains (.edu, .ac.in and similar) are verified automatically with a code. Other emails and ID cards wait here for you.
+        A student who confirms their college email with the code is verified instantly and gets the code by email. Only ID cards wait here for you.
         Every verification lasts 30 days. Create students-only codes in{' '}
         <Link href="/admin/billing#promo-codes" className="font-semibold text-accent hover:underline">Pricing and offers</Link>.
-        The newest active students-only code is the one sent automatically.
+        The newest active students-only code is the one sent automatically. If you find a fake or temporary email or ID, open the Approved tab and use
+        &ldquo;Revoke&rdquo; with &ldquo;Also end their Pro plan&rdquo; ticked.
       </p>
 
       {sp.ok && <p role="status" className="mt-5 rounded-lg bg-accent-soft px-4 py-3 text-sm font-medium text-accent">{sp.ok}</p>}
@@ -102,7 +103,7 @@ export default async function AdminStudentsPage({ searchParams }) {
                   <div><dt className="text-xs text-muted">College</dt><dd className="font-medium">{r.collegeName}</dd></div>
                   <div>
                     <dt className="text-xs text-muted">Method</dt>
-                    <dd className="font-medium">{r.method === 'COLLEGE_EMAIL' ? 'College email (code confirmed)' : 'ID card photo'}</dd>
+                    <dd className="font-medium">{r.method === 'COLLEGE_EMAIL' ? 'College email (verified by code)' : 'ID card photo'}</dd>
                   </div>
                   {r.collegeEmail && (
                     <div className="sm:col-span-2"><dt className="text-xs text-muted">College email</dt><dd className="font-medium break-all">{r.collegeEmail}</dd></div>
@@ -145,10 +146,18 @@ export default async function AdminStudentsPage({ searchParams }) {
                 )}
 
                 {tab.status === 'APPROVED' && !expired && (
-                  <form action={rejectStudent} className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-4">
+                  <form action={rejectStudent} className="mt-5 space-y-3 border-t border-line pt-4">
                     <input type="hidden" name="id" value={r.id} />
-                    <input name="adminNote" maxLength={500} placeholder="Reason (optional)" className={`${input} max-w-xs`} />
-                    <PendingButton className={neutral} pendingLabel="Revoking…">Revoke verification</PendingButton>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <input name="adminNote" maxLength={500} placeholder="Reason shown to the student (optional)" className={`${input} max-w-sm`} />
+                      <PendingButton className={neutral} pendingLabel="Revoking…">Revoke verification</PendingButton>
+                    </div>
+                    <label className="flex items-start gap-2.5 text-xs text-muted">
+                      <input type="checkbox" name="endPro" className="mt-0.5 h-4 w-4 accent-accent" />
+                      <span>
+                        <span className="font-semibold text-ink">Also end their Pro plan now</span> (use for fake or temporary emails and IDs). No refund is given.
+                      </span>
+                    </label>
                   </form>
                 )}
               </li>

@@ -2,7 +2,7 @@ import { revalidatePath } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 import { getOrCreateUser } from '@/lib/user';
 import { sendEmail } from '@/lib/email';
-import { OTP_MAX_ATTEMPTS, grantStudent, hashOtp, isAcademicDomain, sameHash, submissionBlock } from '@/lib/student';
+import { FRAUD_WARNING, OTP_MAX_ATTEMPTS, VERIFY_DAYS, emailBlockReason, grantStudent, hashOtp, sameHash, submissionBlock } from '@/lib/student';
 
 export const dynamic = 'force-dynamic';
 
@@ -41,6 +41,12 @@ export async function POST(req) {
     }
 
     // The code is right. Re-check the rules, since time has passed since it was sent.
+    const blocked = emailBlockReason(row.email);
+    if (blocked) {
+      await prisma.studentEmailCode.delete({ where: { userId: user.id } }).catch(() => {});
+      return fail(blocked);
+    }
+
     const existing = await prisma.studentVerification.findUnique({
       where: { userId: user.id },
       select: { status: true, verifiedUntil: true },
@@ -55,39 +61,18 @@ export async function POST(req) {
     if (taken) return fail('That college email is already used by another account.', 409);
 
     await prisma.studentEmailCode.delete({ where: { userId: user.id } }).catch(() => {});
-    const domain = row.email.split('@')[1];
 
-    // Academic domain: verified instantly for 30 days, and the code is sent automatically.
-    if (isAcademicDomain(domain)) {
-      const { code, verifiedUntil } = await grantStudent({ userId: user.id, collegeName: row.collegeName, collegeEmail: row.email });
-      if (code) {
-        await sendEmail({
-          to: [row.email],
-          subject: 'You are verified: your Buncho student discount code',
-          message: `Your student status is verified for the next 30 days. Use this code on the pricing page to get Buncho Pro at the student price:\n\n${code}\n\nLog in with the account you verified, go to Pricing and enter the code (or tap "Apply my student code"). You will need to verify again after 30 days to keep the discount.`,
-        }).catch(() => {});
-      }
-      refresh();
-      return Response.json({ ok: true, auto: true, code, verifiedUntil: verifiedUntil.toISOString() });
+    // Verified instantly for 30 days, and the student code is sent automatically. No admin review.
+    const { code, verifiedUntil } = await grantStudent({ userId: user.id, collegeName: row.collegeName, collegeEmail: row.email });
+    if (code) {
+      await sendEmail({
+        to: [row.email],
+        subject: 'You are verified: your Buncho student discount code',
+        message: `Your student status is verified for the next ${VERIFY_DAYS} days. Use this code on the pricing page to get Buncho Pro at the student price:\n\n${code}\n\nLog in with the account you verified, go to Pricing and enter the code (or tap "Apply my student code"). You will need to verify again after ${VERIFY_DAYS} days to keep the discount.\n\nImportant: ${FRAUD_WARNING}`,
+      }).catch(() => {});
     }
-
-    // Any other domain: the email is proven to be theirs, but the admin decides whether it is a college.
-    const data = {
-      method: 'COLLEGE_EMAIL',
-      collegeName: row.collegeName,
-      collegeEmail: row.email,
-      idImage: null,
-      idImageType: null,
-      status: 'PENDING',
-      adminNote: null,
-      grantedCode: null,
-      reviewedAt: null,
-      verifiedAt: null,
-      verifiedUntil: null,
-    };
-    await prisma.studentVerification.upsert({ where: { userId: user.id }, create: { userId: user.id, ...data }, update: data });
     refresh();
-    return Response.json({ ok: true, auto: false });
+    return Response.json({ ok: true, auto: true, code, verifiedUntil: verifiedUntil.toISOString() });
   } catch (err) {
     console.error('[student email confirm]', err);
     return fail('Could not verify right now. Please try again.', 500);
