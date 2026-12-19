@@ -937,3 +937,52 @@ html[data-focus] .q-read .doc { font-size: 1.1875rem; line-height: 1.9; }
   .bl-tile { opacity: 1; animation: none; border-radius: 29%; }
   .bl-b { opacity: 1; visibility: visible; animation: none; }
 }
+
+
+/* ---------- Home page (hp-*) ---------- */
+@keyframes hp-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes hp-float { 50% { transform: translateY(-10px); } }
+@keyframes hp-fly {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+  12% { opacity: 1; transform: translate(calc(-50% + var(--dx) * 0.12), calc(-50% + var(--dy) * 0.12)) scale(1) rotate(calc(var(--rot) * 0.2)); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.85) rotate(var(--rot)); filter: blur(2px); }
+}
+@keyframes hp-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes hp-tap {
+  0%, 30% { background: #fff; border-color: #e3ece6; }
+  45%, 100% { background: #e8f9ef; border-color: #158f47; }
+}
+@keyframes hp-ripple { 0% { transform: scale(0.2); opacity: 0.6; } 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes hp-type { from { width: 0; } to { width: 100%; } }
+@keyframes hp-wave { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+@keyframes hp-pulse { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes hp-blink { 50% { opacity: 0.2; } }
+@keyframes hp-toast { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+@keyframes hp-fill { from { width: 0; } to { width: var(--w); } }
+@keyframes hp-pop { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes hp-dots { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes hp-eye { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+
+.hp-up { animation: hp-up 0.5s ease-out both; animation-delay: var(--d, 0s); }
+.hp-float { animation: hp-float 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.hp-sticker { position: absolute; pointer-events: none; animation: hp-fly 1.5s cubic-bezier(0.15, 0.7, 0.25, 1) forwards; will-change: transform, opacity; }
+.hp-progress { transform-origin: left; animation: hp-progress linear forwards; }
+.hp-tap { animation: hp-tap 2.4s ease both; }
+.hp-ripple { animation: hp-ripple 1s ease-out 1s both; }
+.hp-type { display: block; width: 0; overflow: hidden; white-space: nowrap; animation: hp-type var(--t, 1.2s) steps(var(--s, 30), end) forwards; animation-delay: var(--d, 0s); }
+.hp-bar { transform-origin: center; animation: hp-wave 1s ease-in-out infinite; animation-delay: calc(var(--i) * -90ms); }
+.hp-pulse { animation: hp-pulse 1.6s ease-out infinite; }
+.hp-blink { animation: hp-blink 1s ease-in-out infinite; }
+.hp-toast { animation: hp-toast 0.5s ease-out 0.6s both; }
+.hp-fill { width: 0; animation: hp-fill 1.2s ease-out forwards; animation-delay: var(--d, 0s); }
+.hp-pop { animation: hp-pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4) 0.9s both; }
+.hp-dots { animation: hp-dots 1.2s ease-in-out infinite; }
+.hp-eye { transform-box: fill-box; transform-origin: center; animation: hp-eye 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-up, .hp-float, .hp-progress, .hp-tap, .hp-ripple, .hp-bar, .hp-pulse, .hp-blink, .hp-toast, .hp-pop, .hp-dots, .hp-eye { animation: none; }
+  .hp-sticker { display: none; }
+  .hp-type { width: auto; max-width: 100%; animation: none; }
+  .hp-fill { width: var(--w); animation: none; }
+  .hp-bar { transform: scaleY(0.6); }
+}

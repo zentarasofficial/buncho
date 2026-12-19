@@ -1,10 +1,11 @@
-import { Fragment } from 'react';
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
-import HeroBackdrop from '@/components/home/HeroBackdrop';
-import AuthRailLink from '@/components/home/AuthRailLink';
+import HeroTile from '@/components/home/HeroTile';
+import HeroCta from '@/components/home/HeroCta';
+import StepsShowcase from '@/components/home/StepsShowcase';
+import RoundCards from '@/components/home/RoundCards';
 import Roadmaps from '@/components/home/Roadmaps';
-import { Book, Chat, ChevronRight, Grid, Tag, Users } from '@/components/icons';
+import { ChevronRight } from '@/components/icons';
 import { getTotalProblemCount } from '@/lib/problems';
 import {
   SITE_NAME,
@@ -18,8 +19,8 @@ import {
   websiteJsonLd,
 } from '@/lib/seo';
 
-// The home page is cached and the same for everybody: it does not ask who is signed in (the two account links of the
-// icon rail decide that in the browser) and the question count is cached for an hour.
+// The home page is cached and the same for everybody: it does not ask who is signed in (the main button decides that
+// in the browser) and the question count is cached for an hour.
 export const revalidate = 3600;
 
 export const metadata = buildMetadata({
@@ -51,156 +52,69 @@ const FAQ = [
   },
 ];
 
-// Floating topic chips around the launcher (wide screens only, purely decorative)
-const CHIPS = [
-  ['RAG', 'bg-accent', 'left-[7%] top-[16%] -rotate-6'],
-  ['LLM evaluation', 'bg-[#6b78ff]', 'left-[8%] top-[44%] rotate-3'],
-  ['Agents', 'bg-medium', 'left-[9%] top-[72%] -rotate-3'],
-  ['System design', 'bg-hard', 'right-[8%] top-[15%] rotate-6'],
-  ['Embeddings', 'bg-easy', 'right-[3%] top-[46%] -rotate-3'],
-  ['SQL', 'bg-accent', 'right-[10%] top-[74%] rotate-3'],
-  ['Python', 'bg-[#6b78ff]', 'left-[24%] top-[88%] rotate-2'],
-  ['MLOps', 'bg-medium', 'right-[26%] top-[89%] -rotate-2'],
+// Green on top of the page, fading into the page colour at the bottom (works in light and dark mode)
+const HERO_BG =
+  'radial-gradient(60% 46% at 50% 30%, rgba(150,255,190,.5), transparent 70%), linear-gradient(180deg, #0a7a3c 0%, #12a553 32%, #1fbf63 66%, #34d67b 80%, var(--bg) 100%)';
+const CTA_BG =
+  'radial-gradient(46% 38% at 50% 64%, rgba(190,255,215,.5), transparent 70%), linear-gradient(180deg, var(--bg) 0%, #12a553 20%, #0a7a3c 100%)';
+const TEXT_SHADOW = '0 3px 30px rgba(4,60,28,.45)';
+
+const TOPICS = [
+  ['🧠', 'Machine learning'],
+  ['🤖', 'LLMs'],
+  ['🔎', 'RAG'],
+  ['🧩', 'Agents'],
+  ['📊', 'Evals'],
+  ['🗄️', 'Vector DBs'],
+  ['🐍', 'Python'],
+  ['🛠️', 'MLOps'],
+  ['🧮', 'SQL'],
+  ['🏗️', 'System design'],
+  ['🎯', 'Prompting'],
+  ['✨', 'Fine-tuning'],
 ];
 
-function Chips() {
+function TopicStrip() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-      {CHIPS.map(([label, dot, pos], i) => (
-        <span
-          key={label}
-          style={{ '--d': `${(i * 0.9) % 5}s` }}
-          className={`chip-float absolute hidden items-center gap-2 rounded-full border border-line bg-surface/80 px-3.5 py-1.5 text-xs font-semibold text-muted shadow-sm backdrop-blur xl:inline-flex ${pos}`}
-        >
-          <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
-          {label}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-// Floating icon rail (wide screens). Sits inside the page instead of being glued to the edge.
-function RailLink({ href, label, children }) {
-  return (
-    <Link
-      href={href}
-      aria-label={label}
-      className="group/r relative grid h-11 w-11 place-items-center rounded-xl text-muted transition hover:bg-surface-2 hover:text-ink"
-    >
-      {children}
-      <span className="pointer-events-none absolute left-full z-10 ml-3 whitespace-nowrap rounded-md bg-ink px-2 py-1 text-xs font-medium text-bg opacity-0 transition-opacity group-hover/r:opacity-100">
-        {label}
-      </span>
-    </Link>
-  );
-}
-
-// What each card contains, drawn as a tiny preview so the page is not just text and buttons.
-const PREVIEW_Q = [
-  ['Explain chunking trade-offs in RAG', 'bg-easy'],
-  ['Debug a retriever with low recall', 'bg-medium'],
-  ['Design an LLM evaluation pipeline', 'bg-hard'],
-];
-const PREVIEW_R = [['R1', 'bg-easy', 'var(--easy)'], ['R2', 'bg-medium', 'var(--medium)'], ['R3', 'bg-hard', 'var(--hard)'], ['R4', 'bg-easy', 'var(--easy)']];
-
-function QuestionPreview() {
-  return (
-    <ul aria-hidden="true" className="flex h-[108px] w-full flex-col justify-center gap-2.5 rounded-xl bg-surface-2/70 px-4 text-left text-xs font-medium">
-      {PREVIEW_Q.map(([t, dot]) => (
-        <li key={t} className="flex items-center gap-2.5">
-          <span className={`h-2 w-2 shrink-0 rounded-full ${dot}`} />
-          <span className="truncate">{t}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function RoundsPreview() {
-  return (
-    <div aria-hidden="true" className="flex h-[108px] w-full items-center rounded-xl bg-surface-2/70 px-5">
-      {PREVIEW_R.map(([r, c, ring], i) => (
-        <Fragment key={r}>
-          <span
-            style={{ '--ring': ring, '--d': `${i * 0.7}s` }}
-            className={`node-ping grid h-9 w-9 shrink-0 place-items-center rounded-full text-[11px] font-bold text-white ${c}`}
-          >
-            {r}
-          </span>
-          {i < PREVIEW_R.length - 1 && <span className="mx-1 h-px flex-1 bg-line" />}
-        </Fragment>
-      ))}
-    </div>
-  );
-}
-
-// Big launcher card. The Start button stretches over the whole card (after:inset-0), so the entire card is clickable.
-// Keep the Link un-positioned, otherwise the stretched area would only cover the button.
-function LaunchCard({ href, icon, title, subtitle, tone, preview, index }) {
-  const t = {
-    blue: {
-      tile: 'bg-[#4a56e8]/15 text-[#7a86ff]',
-      btn: 'bg-[#4a56e8] text-white hover:bg-[#5a66f0]',
-      glow: 'hover:shadow-[0_20px_50px_-15px_rgba(74,86,232,0.55)] hover:border-[#4a56e8]/50',
-    },
-    green: {
-      tile: 'bg-accent/15 text-accent',
-      btn: 'bg-accent text-accent-ink hover:opacity-90',
-      glow: 'hover:shadow-[0_20px_50px_-15px_rgba(52,214,123,0.5)] hover:border-accent/50',
-    },
-  }[tone];
-  return (
-    <div
-      style={{ '--i': index }}
-      className={`rise group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-surface p-6 transition duration-300 hover:-translate-y-1 ${t.glow}`}
-    >
-      <div className="relative flex flex-col items-center text-center">
-        <span className={`grid h-16 w-16 place-items-center rounded-2xl ${t.tile}`}>{icon}</span>
-        <h2 className="font-display mt-4 text-xl font-bold">{title}</h2>
-        <p className="mt-1 text-sm text-muted">{subtitle}</p>
+    <div className="marquee-mask overflow-hidden py-3">
+      <div className="marquee-track">
+        {[0, 1].map((copy) => (
+          <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-4 pr-4">
+            {TOPICS.map(([emoji, label]) => (
+              <li key={label} className="flex w-20 flex-col items-center gap-1.5">
+                <span className="grid h-14 w-14 place-items-center rounded-full bg-accent-soft text-2xl ring-4 ring-accent/10">{emoji}</span>
+                <span className="text-center text-[11px] font-semibold leading-tight text-muted">{label}</span>
+              </li>
+            ))}
+          </ul>
+        ))}
       </div>
-      <div className="relative mt-5 [@media(max-height:780px)]:hidden">{preview}</div>
-      <Link
-        href={href}
-        className={`mt-5 flex w-full items-center justify-between rounded-xl px-5 py-3.5 text-lg font-bold transition after:absolute after:inset-0 after:z-10 ${t.btn}`}
-      >
-        Start <ChevronRight width={20} height={20} className="transition-transform group-hover:translate-x-1" />
-      </Link>
     </div>
   );
 }
 
-// Shown at the bottom of the launcher. Change the name here.
+// Shown at the bottom of the page. Change the name here.
 const CREATOR = { name: 'Ritesh' };
 
 function CreatorCard() {
   const inner = (
     <>
-      {/* avatar with a slowly orbiting ring */}
       <span className="relative grid h-11 w-11 shrink-0 place-items-center">
         <span
           aria-hidden="true"
           className="ring-spin absolute inset-0 rounded-full"
-          style={{ background: 'conic-gradient(from 0deg, transparent 0 40%, var(--accent) 100%)' }}
+          style={{ background: 'conic-gradient(from 0deg, transparent 0 40%, #fff 100%)' }}
         />
-        <span className="relative grid h-[38px] w-[38px] place-items-center rounded-full bg-surface font-display text-base font-bold">
+        <span className="relative grid h-[38px] w-[38px] place-items-center rounded-full bg-[#06361b] font-display text-base font-bold text-white">
           {CREATOR.name.charAt(0)}
         </span>
       </span>
-
       <span className="min-w-0 text-left leading-tight">
-        <span className="block text-sm font-semibold">Built by {CREATOR.name}</span>
-        <span className="block truncate text-xs text-muted">
-          {X_HANDLE ? `Follow ${X_HANDLE} on X` : 'Creator of Buncho'}
-        </span>
+        <span className="block text-sm font-semibold text-white">Built by {CREATOR.name}</span>
+        <span className="block truncate text-xs text-white/75">{X_HANDLE ? `Follow ${X_HANDLE} on X` : 'Creator of Buncho'}</span>
       </span>
-
       {X_URL && (
-        <span
-          aria-hidden="true"
-          className="ml-2 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-surface-2 text-muted transition-colors duration-300 group-hover:bg-ink group-hover:text-bg"
-        >
+        <span aria-hidden="true" className="ml-2 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/20 text-white transition-colors group-hover:bg-white group-hover:text-[#0a7a3c]">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
           </svg>
@@ -208,16 +122,14 @@ function CreatorCard() {
       )}
     </>
   );
-
   const cls =
-    'rise group mt-5 inline-flex items-center gap-3 rounded-full border border-line bg-surface/80 p-1.5 pr-2 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-lg hover:shadow-black/10';
-
+    'group mt-8 inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/15 p-1.5 pr-2 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-white/25';
   return X_URL ? (
-    <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label={`${CREATOR.name} on X`} style={{ '--i': 6 }} className={cls}>
+    <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label={`${CREATOR.name} on X`} className={cls}>
       {inner}
     </a>
   ) : (
-    <div style={{ '--i': 6 }} className={`${cls} pr-5`}>{inner}</div>
+    <div className={`${cls} pr-5`}>{inner}</div>
   );
 }
 
@@ -238,84 +150,128 @@ export default async function LandingPage() {
     <>
       <JsonLd data={graph(organizationJsonLd(), websiteJsonLd(), faqJsonLd)} />
 
-      <section className="relative isolate flex min-h-[calc(100dvh-4rem)] items-center justify-center overflow-hidden lg:h-[calc(100dvh-4rem)] lg:min-h-[30rem]">
-        <HeroBackdrop />
-        <Chips />
+      {/* ---------- Hero ---------- */}
+      <section className="relative isolate overflow-hidden" style={{ background: HERO_BG }}>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.16]"
+          style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,.95) 1px, transparent 1.4px)', backgroundSize: '18px 18px' }}
+        />
+        <div className="mx-auto flex min-h-[calc(100dvh-4rem)] max-w-4xl flex-col items-center justify-center px-4 pb-32 pt-12 text-center">
+          <div className="rise" style={{ '--i': 0 }}>
+            <HeroTile />
+          </div>
 
-        {/* Floating icon rail (wide screens) */}
-        <nav
-          aria-label="Quick links"
-          className="absolute left-5 top-1/2 z-20 hidden -translate-y-1/2 flex-col gap-1 rounded-2xl border border-line bg-surface/80 p-1.5 shadow-sm backdrop-blur xl:flex"
-        >
-          <AuthRailLink signedIn={{ href: '/dashboard', label: 'Dashboard' }} signedOut={{ href: '/register', label: 'Create free account' }}><Grid width={20} height={20} /></AuthRailLink>
-          <RailLink href="/interview-experiences" label="Interview experiences"><Chat width={20} height={20} /></RailLink>
-          <RailLink href="/pricing" label="Pricing"><Tag width={20} height={20} /></RailLink>
-          <span aria-hidden="true" className="mx-2 my-1 h-px bg-line" />
-          <AuthRailLink signedIn={{ href: '/settings/profile', label: 'Profile' }} signedOut={{ href: '/login', label: 'Log in' }}><Users width={20} height={20} /></AuthRailLink>
-        </nav>
-
-        {/* Launcher */}
-        <div className="flex w-full flex-col items-center px-4 py-10">
-          <p className="rise font-display text-center text-lg font-semibold text-muted sm:text-xl" style={{ '--i': 1 }}>
-            A place where AI/ML engineers <span className="text-ink">get interview-ready</span>
+          <h1
+            className="rise font-display mt-8 text-balance text-5xl font-extrabold leading-[0.95] tracking-tighter text-white sm:text-6xl lg:text-7xl"
+            style={{ '--i': 2, textShadow: TEXT_SHADOW }}
+          >
+            Practice AI interviews.
+            <br />
+            Out loud.
+          </h1>
+          <p className="rise mt-4 text-base font-semibold text-white/90 sm:text-lg" style={{ '--i': 3, textShadow: TEXT_SHADOW }}>
+            Real questions. Real rounds. No fluff.
           </p>
 
-          <div className="mt-10 grid w-full max-w-[46rem] gap-4 sm:grid-cols-2 [@media(max-height:780px)]:mt-6">
-            <LaunchCard
-              index={2}
-              tone="blue"
-              href="/problems"
-              title="Practice Problems"
-              subtitle="Answer real AI and ML questions"
-              icon={<Book width={30} height={30} strokeWidth={1.8} />}
-              preview={<QuestionPreview />}
-            />
-            <LaunchCard
-              index={3}
-              tone="green"
+          <div className="rise mt-8 flex flex-wrap items-center justify-center gap-3" style={{ '--i': 4 }}>
+            <HeroCta />
+            <Link
               href="/interview-experiences"
-              title="Interview Experiences"
-              subtitle="See what each round really asks"
-              icon={<Chat width={30} height={30} strokeWidth={1.8} />}
-              preview={<RoundsPreview />}
-            />
-          </div>
-
-          <div className="rise mt-8 flex flex-wrap items-center justify-center gap-2" style={{ '--i': 5 }}>
-            {total > 0 && (
-              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-4 py-1.5 text-sm font-medium text-muted backdrop-blur">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-accent" aria-hidden="true" />
-                {total.toLocaleString('en-IN')} questions to practise
-              </p>
-            )}
-            <a
-              href="#roadmap"
-              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/80 px-4 py-1.5 text-sm font-medium text-muted backdrop-blur transition-colors hover:border-accent/50 hover:text-ink"
+              className="inline-flex h-14 items-center gap-1.5 rounded-full border border-white/35 bg-white/15 px-6 text-base font-bold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/25"
             >
-              See roadmaps <span aria-hidden="true">↓</span>
-            </a>
+              See interview experiences <ChevronRight width={18} height={18} />
+            </Link>
           </div>
 
-          <CreatorCard />
+          {total > 0 && (
+            <p
+              className="rise mt-8 inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-1.5 text-sm font-semibold text-[#0b4a28] shadow-lg shadow-black/10"
+              style={{ '--i': 5 }}
+            >
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#158f47]" aria-hidden="true" />
+              {total.toLocaleString('en-IN')} questions to practice
+            </p>
+          )}
         </div>
       </section>
 
-      {/* Roadmaps: AI Engineer and ML Engineer */}
+      {/* ---------- How it works ---------- */}
+      <section aria-label="How Buncho works" className="mx-auto w-full max-w-6xl px-4 pb-10 pt-8 sm:px-6 lg:pb-16 lg:pt-12">
+        <StepsShowcase />
+      </section>
+
+      {/* ---------- Topics ---------- */}
+      <section aria-label="Topics" className="pb-4">
+        <p className="text-center text-[11px] font-bold tracking-wide text-accent">pick any topic, we have the questions</p>
+        <TopicStrip />
+      </section>
+
+      {/* ---------- Interview rounds ---------- */}
+      <section aria-label="Interview rounds" className="reveal">
+        <RoundCards />
+      </section>
+
+      {/* ---------- Roadmaps: AI Engineer and ML Engineer ---------- */}
       <Roadmaps />
 
-      {/* FAQ (kept for search engines and first-time visitors) */}
-      <section aria-labelledby="faq" className="mx-auto w-full max-w-2xl px-4 py-16">
-        <h2 id="faq" className="font-display text-2xl font-bold tracking-tight">Questions</h2>
-        <div className="mt-6 divide-y divide-line border-y border-line">
+      {/* ---------- FAQ ---------- */}
+      <section aria-labelledby="faq" className="mx-auto w-full max-w-2xl px-4 pb-28 pt-20">
+        <h2 id="faq" className="font-display text-center text-4xl font-extrabold lowercase tracking-tighter sm:text-5xl">
+          frequently asked questions
+        </h2>
+        <div className="mt-10 space-y-3">
           {FAQ.map((f) => (
-            <details key={f.q} className="group py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
+            <details key={f.q} className="group rounded-2xl border border-line bg-surface shadow-sm transition-colors open:border-accent/40 open:shadow-[0_18px_40px_-26px_rgba(21,143,71,.6)] hover:border-accent/30">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 text-sm font-bold sm:text-base [&::-webkit-details-marker]:hidden">
                 {f.q}
-                <span aria-hidden="true" className="text-muted transition-transform group-open:rotate-45">+</span>
+                <span aria-hidden="true" className="relative grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent-soft text-accent">
+                  <span className="absolute h-0.5 w-3 rounded bg-current" />
+                  <span className="absolute h-3 w-0.5 rounded bg-current transition-transform duration-300 group-open:scale-y-0" />
+                </span>
               </summary>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{f.a}</p>
+              <p className="hp-up px-4 pb-4 text-sm leading-relaxed text-muted">{f.a}</p>
             </details>
           ))}
+        </div>
+      </section>
+
+      {/* ---------- Final call to action ---------- */}
+      <section aria-labelledby="final-cta" className="relative isolate overflow-hidden" style={{ background: CTA_BG }}>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.14]"
+          style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,.95) 1px, transparent 1.4px)', backgroundSize: '18px 18px' }}
+        />
+        <div className="mx-auto max-w-6xl px-4 pb-20 pt-44 text-center sm:px-6">
+          <h2
+            id="final-cta"
+            className="font-display text-[clamp(2.6rem,9.5vw,7.5rem)] font-extrabold uppercase leading-[0.88] tracking-tighter text-white"
+            style={{ textShadow: TEXT_SHADOW }}
+          >
+            No fluff.
+            <br />
+            No guessing.
+            <br />
+            Just real practice.
+          </h2>
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <HeroCta />
+          </div>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5">
+            <Link href="/problems" className="inline-flex h-11 items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-5 text-sm font-bold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/25">
+              Practice problems
+            </Link>
+            <Link href="/interview-experiences" className="inline-flex h-11 items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-5 text-sm font-bold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/25">
+              Interview experiences
+            </Link>
+            <Link href="/pricing" className="inline-flex h-11 items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-5 text-sm font-bold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/25">
+              Pricing
+            </Link>
+          </div>
+
+          <CreatorCard />
         </div>
       </section>
     </>
