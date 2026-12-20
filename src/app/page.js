@@ -4,7 +4,7 @@ import HeroTile from '@/components/home/HeroTile';
 import HeroCta from '@/components/home/HeroCta';
 import StepsShowcase from '@/components/home/StepsShowcase';
 import RoundCards from '@/components/home/RoundCards';
-import Roadmaps from '@/components/home/Roadmaps';
+import RoadmapPopup from '@/components/home/RoadmapPopup';
 import { ChevronRight } from '@/components/icons';
 import { getTotalProblemCount } from '@/lib/problems';
 import {
@@ -150,8 +150,8 @@ export default async function LandingPage() {
     <>
       <JsonLd data={graph(organizationJsonLd(), websiteJsonLd(), faqJsonLd)} />
 
-      {/* ---------- Hero ---------- */}
-      <section className="relative isolate overflow-hidden" style={{ background: HERO_BG }}>
+            {/* ---------- Hero (pulled up 4.5rem so the green sits behind the floating navbar) ---------- */}
+      <section className="relative isolate -mt-[4.5rem] overflow-hidden pt-[4.5rem]" style={{ background: HERO_BG }}>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 opacity-[0.16]"
@@ -213,7 +213,7 @@ export default async function LandingPage() {
       </section>
 
       {/* ---------- Roadmaps: AI Engineer and ML Engineer ---------- */}
-      <Roadmaps />
+      <RoadmapPopup  />
 
       {/* ---------- FAQ ---------- */}
       <section aria-labelledby="faq" className="mx-auto w-full max-w-2xl px-4 pb-28 pt-20">
