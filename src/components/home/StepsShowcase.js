@@ -1,169 +1,257 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Lock } from '@/components/icons';
 
-const DURATION = 6500; // how long each step stays before the next one opens (ms)
+// A phone showing the real Buncho app: the problems list, a tap on a question, then the question popup
+// with its answer. It plays by itself when it is on screen and pauses while the mouse is over it.
+// Visitors can also tap the question themselves.
 
-const STEPS = [
-  {
-    title: 'Pick a real question',
-    heading: 'Pick a question.',
-    text: 'Browse real AI, ML and GenAI interview questions by topic and difficulty.',
-  },
-  {
-    title: 'Answer out loud or type',
-    heading: 'Say it out loud.',
-    text: 'Use the mic to explain it the way you would in the room, or type it if you prefer.',
-  },
-  {
-    title: 'Revisit and improve',
-    heading: 'Come back sharper.',
-    text: 'Your answers are saved. Practice again, build a streak and watch the gaps close.',
-  },
+const TIMES = { list: 2800, tap: 900, detail: 8000 }; // how long each phase lasts (ms)
+const NEXT = { list: 'tap', tap: 'detail', detail: 'list' };
+
+const ROWS = [
+  [6, 'What are the dimensions of a NumPy array?', 'Easy'],
+  [7, 'What is the difference between shape, size and ndim?', 'Easy'],
+  [8, 'What is vectorization in NumPy?', 'Med.'],
+  [9, 'What is broadcasting in NumPy?', 'Med.'],
+  [10, 'How do you perform mathematical operations on NumPy arrays?', 'Easy'],
+  [11, 'How do you find the maximum, minimum and average of an array?', 'Easy'],
+  [12, 'How do you reshape an array in NumPy?', 'Easy'],
+  [13, 'What is the difference between a copy and a view?', 'Med.'],
+  [14, 'How do you stack and split NumPy arrays?', 'Easy'],
+];
+const LEVEL_COLOR = { Easy: '#19b7a0', 'Med.': '#ffb224' };
+
+// Demo numbers for the popup (replace them with real ones if you like): times asked per month, July to December
+const MONTHS = [['J', 4], ['A', 5], ['S', 5], ['O', 7], ['N', 8], ['D', 9]];
+const TOTAL_ASKED = MONTHS.reduce((n, [, v]) => n + v, 0);
+const TALLEST = Math.max(...MONTHS.map(([, v]) => v));
+const COMPANIES = [
+  ['Google', '#4285f4'],
+  ['Amazon', '#ff9900'],
+  ['Microsoft', '#00a4ef'],
+  ['Flipkart', '#2874f0'],
+  ['Swiggy', '#fc8019'],
+  ['Infosys', '#007cc3'],
 ];
 
-/* ---------- the three phone screens (their own light UI, the same in light and dark mode) ---------- */
+const CSS = `
+@keyframes ph-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ph-ripple{0%{transform:scale(.2);opacity:.6}100%{transform:scale(2.6);opacity:0}}
+@keyframes ph-live{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+.ph-up{animation:ph-up .45s ease-out both;animation-delay:var(--d,0s)}
+.ph-ripple{animation:ph-ripple .8s ease-out both}
+.ph-live{animation:ph-live 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.ph-up,.ph-ripple,.ph-live{animation:none}}
+`;
 
-const QUESTIONS = [
-  ['Explain chunking trade-offs in RAG', '#00a391', 'Easy'],
-  ['Debug a retriever with low recall', '#c98a00', 'Medium'],
-  ['Design an LLM evaluation pipeline', '#ef3f5f', 'Hard'],
-  ['Fine-tune it or just prompt it?', '#c98a00', 'Medium'],
-  ['How do embeddings capture meaning?', '#00a391', 'Easy'],
-];
-
-function QuestionsScreen() {
+const Svg = ({ size = 18, children, ...p }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...p}>
+    {children}
+  </svg>
+);
+function BottomNav() {
   return (
-    <div className="pt-1">
-      <p className="text-base font-extrabold tracking-tight">Practice</p>
-      <div className="mt-2 flex h-8 items-center gap-1.5 rounded-xl bg-[#f1f5f2] px-2.5 text-[11px] text-[#7a8a80]">
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
-        Search questions
-      </div>
-      <div className="mt-2.5 flex gap-1.5 text-[10px] font-bold">
-        {['All', 'RAG', 'Agents', 'LLMs'].map((c, i) => (
-          <span key={c} className={`rounded-full px-2.5 py-1 ${i === 0 ? 'bg-[#158f47] text-white' : 'bg-[#e8f9ef] text-[#158f47]'}`}>{c}</span>
-        ))}
-      </div>
-      <ul className="mt-3 space-y-1.5">
-        {QUESTIONS.map(([text, color, level], i) => (
-          <li
-            key={text}
-            className={`relative overflow-hidden rounded-xl border border-[#e3ece6] bg-white px-2.5 py-2 ${i === 1 ? 'hp-tap' : ''}`}
-          >
-            <div className="flex items-start gap-2 text-[11px] font-semibold leading-snug">
-              <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: color }} />
-              {text}
-            </div>
-            <span className="ml-3.5 mt-0.5 inline-block text-[9px] font-bold" style={{ color }}>{level}</span>
-            {i === 1 && <span aria-hidden="true" className="hp-ripple absolute right-5 top-1/2 -mt-4 h-8 w-8 rounded-full bg-[#158f47]/30" />}
-          </li>
-        ))}
-      </ul>
+    <div aria-hidden="true" className="absolute inset-x-3 bottom-3 z-10 flex items-center justify-between rounded-full border border-[#333] bg-[#242424]/95 px-2 py-1.5 text-[#9b9b9b] shadow-lg backdrop-blur">
+      <span className="grid h-9 w-11 place-items-center rounded-full bg-[#383838] text-white">
+        <Svg><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" /></Svg>
+      </span>
+      <span className="grid h-9 w-9 place-items-center">
+        <Svg><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7" /></Svg>
+      </span>
+      <span className="relative grid h-9 w-9 place-items-center">
+        <Svg><rect x="3" y="6" width="13" height="12" rx="2" /><path d="M16 10l5-3v10l-5-3" /></Svg>
+        <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-[#ff3b4e]" />
+      </span>
+      <span className="grid h-9 w-9 place-items-center">
+        <Svg><rect x="4" y="4" width="6" height="6" rx="1.5" /><rect x="14" y="4" width="6" height="6" rx="1.5" /><rect x="4" y="14" width="6" height="6" rx="1.5" /><rect x="14" y="14" width="6" height="6" rx="1.5" /></Svg>
+      </span>
+      <span className="grid h-9 w-9 place-items-center">
+        <Svg><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></Svg>
+      </span>
     </div>
   );
 }
 
-function AnswerScreen() {
+function Phone({ phase, reveal, count, onOpen, onClose }) {
+  const detail = phase === 'detail';
+  const tapping = phase === 'tap';
+  const lit = tapping || detail;
+
   return (
-    <div className="pt-1">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-[#158f47]">Question</p>
-      <p className="mt-1 text-[13px] font-extrabold leading-snug">Explain chunking trade-offs in RAG</p>
-      <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#fff1f2] px-2.5 py-1 text-[10px] font-bold text-[#e11d48]">
-        <span className="hp-blink h-1.5 w-1.5 rounded-full bg-[#e11d48]" />
-        REC 00:42
-      </div>
-      <div className="mt-2.5 space-y-0.5 rounded-2xl bg-[#f4f8f5] p-3 text-[11px] leading-relaxed text-[#2a3d32]">
-        <span className="hp-type" style={{ '--d': '.4s', '--t': '1.3s', '--s': 30 }}>Smaller chunks keep answers precise,</span>
-        <span className="hp-type" style={{ '--d': '1.9s', '--t': '1.3s', '--s': 30 }}>but you lose context across sections.</span>
-        <span className="hp-type" style={{ '--d': '3.4s', '--t': '1.2s', '--s': 28 }}>So I overlap them by about 10%.</span>
-      </div>
-      <div aria-hidden="true" className="mt-4 flex h-14 items-center justify-center gap-[3px]">
-        {Array.from({ length: 26 }, (_, i) => (
-          <span key={i} className="hp-bar w-[3px] rounded-full bg-[#1fbf63]" style={{ '--i': i, height: `${30 + ((i * 37) % 60)}%` }} />
-        ))}
-      </div>
-      <div className="relative mt-3 grid place-items-center">
-        <span aria-hidden="true" className="hp-pulse absolute h-14 w-14 rounded-full bg-[#1fbf63]/40" />
-        <span className="relative grid h-14 w-14 place-items-center rounded-full bg-[#158f47] text-white shadow-lg shadow-[#158f47]/40">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
-          </svg>
-        </span>
-      </div>
-      <p className="mt-4 text-center text-[10px] text-[#6b7d72]">Tap to stop, or type your answer</p>
-    </div>
-  );
-}
-
-const TOPIC_PROGRESS = [['RAG', 62], ['LLM evaluation', 41], ['System design', 78]];
-const SAVED = [['Explain chunking trade-offs in RAG', 'Today'], ['Debug a retriever with low recall', 'Yesterday']];
-
-function ProgressScreen() {
-  return (
-    <div className="pt-1">
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-base font-extrabold tracking-tight">Your progress</p>
-        <span className="hp-toast flex items-center gap-1.5 rounded-full bg-[#0d1410] px-2.5 py-1 text-[10px] font-bold text-white shadow-lg">
-          <span className="grid h-3.5 w-3.5 place-items-center rounded-full bg-[#34d67b] text-[8px] text-[#04140a]">✓</span>
-          Answer saved
-        </span>
-      </div>
-      <div className="mt-2 rounded-2xl bg-gradient-to-br from-[#158f47] to-[#34d67b] p-3 text-white">
-        <p className="text-[10px] font-bold uppercase tracking-widest opacity-80">Streak</p>
-        <p className="mt-0.5 text-xl font-extrabold">🔥 7 days</p>
-        <div className="mt-2 flex gap-1.5">
-          {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
-            <span
-              key={i}
-              className={`grid h-5 w-5 place-items-center rounded-full text-[9px] font-bold ${i < 6 ? 'bg-white/90 text-[#158f47]' : 'hp-pop bg-white text-[#158f47] ring-2 ring-white/60'}`}
-            >
-              {d}
-            </span>
-          ))}
-        </div>
-      </div>
-      <ul className="mt-3 space-y-1.5">
-        {SAVED.map(([t, when]) => (
-          <li key={t} className="flex items-center gap-2 rounded-xl border border-[#e3ece6] px-2.5 py-1.5 text-[10.5px] font-semibold">
-            <span className="grid h-4 w-4 shrink-0 place-items-center rounded-full bg-[#e8f9ef] text-[9px] text-[#158f47]">✓</span>
-            <span className="min-w-0 flex-1 truncate">{t}</span>
-            <span className="shrink-0 text-[9px] font-medium text-[#7a8a80]">{when}</span>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-3 space-y-2">
-        {TOPIC_PROGRESS.map(([name, pct], i) => (
-          <div key={name}>
-            <div className="flex justify-between text-[10px] font-bold"><span>{name}</span><span className="text-[#158f47]">{pct}%</span></div>
-            <div className="mt-1 h-1.5 rounded-full bg-[#e3ece6]">
-              <div className="hp-fill h-full rounded-full bg-[#1fbf63]" style={{ '--w': `${pct}%`, '--d': `${0.5 + i * 0.2}s` }} />
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-const SCREENS = [QuestionsScreen, AnswerScreen, ProgressScreen];
-
-function Phone({ children }) {
-  return (
-    <div className="relative mx-auto w-[16.5rem] sm:w-[18.5rem]">
-      <div aria-hidden="true" className="absolute -inset-10 -z-10 rounded-full bg-accent/20 blur-3xl" />
-      <div className="rounded-[2.8rem] bg-[#0d1410] p-[0.55rem] shadow-[0_44px_80px_-30px_rgba(8,90,42,.6)] ring-1 ring-black/40">
-        <div className="relative aspect-[9/19] overflow-hidden rounded-[2.3rem] bg-white text-[#10261a]">
-          <div aria-hidden="true" className="absolute left-1/2 top-2 z-20 h-5 w-20 -translate-x-1/2 rounded-full bg-[#0d1410]" />
-          <div aria-hidden="true" className="flex items-center justify-between px-6 pt-2.5 text-[10px] font-bold">
+    <div className="relative mx-auto w-[19.5rem] sm:w-[21.5rem]">
+      <div aria-hidden="true" className="absolute -inset-12 -z-10 rounded-full bg-accent/25 blur-3xl" />
+      <div className="rounded-[3rem] bg-[#0d1410] p-[0.6rem] shadow-[0_50px_90px_-30px_rgba(8,90,42,.65)] ring-1 ring-black/40">
+        <div className="relative aspect-[9/19] overflow-hidden rounded-[2.5rem] bg-[#1a1a1a] text-[#f2f2f2]">
+          {/* island + status bar */}
+          <div aria-hidden="true" className="absolute left-1/2 top-2 z-30 h-5 w-20 -translate-x-1/2 rounded-full bg-black" />
+          <div aria-hidden="true" className="flex items-center justify-between px-7 pt-2.5 text-[10px] font-bold">
             <span>9:41</span>
             <span className="flex items-center gap-1">
               <svg viewBox="0 0 18 12" width="14" height="10" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5" width="3" height="7" rx="1" /><rect x="10" y="2" width="3" height="10" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
               <svg viewBox="0 0 26 12" width="20" height="10" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".5" /><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor" /></svg>
             </span>
           </div>
-          {children}
+
+          {/* app header */}
+          <div className="px-3 pt-2.5">
+            <div className="flex items-center justify-between rounded-full border border-[#333] bg-[#242424] px-2.5 py-1.5">
+              <span className="flex items-center gap-1.5">
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#34d67b] text-sm font-extrabold text-[#0a2a17]">b</span>
+                <span className="text-[15px] font-extrabold tracking-tight">buncho<span className="text-[#34d67b]">.</span></span>
+              </span>
+              <span className="flex gap-1.5 text-[#cfcfcf]">
+                <span className="grid h-7 w-7 place-items-center rounded-full bg-[#2f2f2f]">
+                  <Svg size={14}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></Svg>
+                </span>
+                <span className="grid h-7 w-7 place-items-center rounded-full bg-[#2f2f2f]">
+                  <Svg size={14}><path d="M4 7h16M4 12h16M4 17h16" /></Svg>
+                </span>
+              </span>
+            </div>
+          </div>
+
+          {/* problems list */}
+          <ul className="mx-3 mt-3 divide-y divide-[#333] overflow-hidden rounded-xl border border-[#333] bg-[#202020]">
+            {ROWS.map(([n, title, level]) => {
+              const row = (
+                <>
+                  <span className="w-5 shrink-0 text-right text-[11px] text-[#8a8a8a]">{n}</span>
+                  <span className="min-w-0 flex-1 text-left">
+                    <span className="block text-[11.5px] font-semibold leading-snug">{title}</span>
+                    <span className="mt-0.5 block text-[10.5px] font-bold" style={{ color: LEVEL_COLOR[level] }}>{level}</span>
+                  </span>
+                  <span className="h-6 w-6 shrink-0 rounded-full border border-[#474747]" />
+                </>
+              );
+              if (n !== 8) {
+                return (
+                  <li key={n} className="flex items-center gap-2.5 px-3 py-2.5">
+                    {row}
+                  </li>
+                );
+              }
+              return (
+                <li key={n} className={`relative transition-colors duration-300 ${lit ? 'bg-[#34d67b]/12' : ''}`}>
+                  <button type="button" onClick={onOpen} aria-label="Open the question: What is vectorization in NumPy?" className="flex w-full items-center gap-2.5 px-3 py-2.5">
+                    {row}
+                  </button>
+                  {tapping && <span aria-hidden="true" className="ph-ripple pointer-events-none absolute right-6 top-1/2 -mt-5 h-10 w-10 rounded-full bg-[#34d67b]/40" />}
+                </li>
+              );
+            })}
+          </ul>
+
+          <BottomNav />
+
+          {/* dim the list while the question is open */}
+          <div
+            aria-hidden="true"
+            onClick={onClose}
+            className={`absolute inset-0 z-20 bg-black/60 backdrop-blur-[2px] transition-opacity duration-500 motion-reduce:transition-none ${detail ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+          />
+
+          {/* question popup */}
+          <div className="pointer-events-none absolute inset-0 z-30 flex items-center px-2.5">
+          <div
+            role="dialog"
+            aria-label="Interview question"
+            aria-hidden={!detail}
+            className={`w-full overflow-hidden rounded-3xl border border-[#3a3a3a] bg-[#262626] p-4 shadow-2xl transition-all duration-500 ease-out motion-reduce:transition-none ${
+              detail ? 'pointer-events-auto translate-y-0 opacity-100' : 'translate-y-[170%] opacity-0'
+            }`}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <p className={`text-[9.5px] font-bold uppercase tracking-widest text-[#9b9b9b] ${detail ? 'ph-up' : ''}`}>Interview question</p>
+              <button type="button" onClick={onClose} tabIndex={detail ? 0 : -1} aria-label="Close" className="-mr-1 -mt-1 grid h-6 w-6 place-items-center rounded-full text-[#bdbdbd] hover:bg-[#333]">
+                <Svg size={14}><path d="M6 6l12 12M18 6L6 18" /></Svg>
+              </button>
+            </div>
+            <h3 className={`mt-1.5 text-[17px] font-extrabold leading-tight tracking-tight ${detail ? 'ph-up' : ''}`} style={{ '--d': '.1s' }}>
+              What is vectorization in NumPy?
+            </h3>
+
+            <div className={`mt-3 grid grid-cols-2 gap-2 ${detail ? 'ph-up' : ''}`} style={{ '--d': '.2s' }}>
+              <div className="rounded-2xl bg-[#313131] p-3">
+                <p className="text-[9px] font-bold uppercase tracking-widest text-[#9b9b9b]">Level</p>
+                <span className="mt-2 inline-block rounded-full bg-[#ffb224]/18 px-2.5 py-0.5 text-[10.5px] font-bold text-[#ffb224]">Medium</span>
+              </div>
+              <div className="rounded-2xl bg-[#313131] p-3">
+                <p className="text-[9px] font-bold uppercase tracking-widest text-[#9b9b9b]">Asked</p>
+                <p className="mt-1 flex items-baseline gap-1">
+                  <span className="text-[22px] font-extrabold leading-none tabular-nums text-[#34d67b]">{count}</span>
+                  <span className="text-[10.5px] font-semibold text-[#bdbdbd]">times</span>
+                </p>
+              </div>
+            </div>
+
+            {/* how often it was asked: six bars that grow, month by month */}
+            <div className={`mt-2 rounded-2xl bg-[#313131] p-3 ${detail ? 'ph-up' : ''}`} style={{ '--d': '.28s' }}>
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[9px] font-bold uppercase tracking-widest text-[#9b9b9b]">How often it is asked</p>
+                <span className={`inline-flex items-center gap-1 rounded-full bg-[#34d67b]/15 px-2 py-0.5 text-[9px] font-bold text-[#34d67b] transition-all duration-500 motion-reduce:transition-none ${reveal ? 'scale-100 opacity-100' : 'scale-75 opacity-0'}`} style={{ transitionDelay: '.9s' }}>
+                  <span className="ph-live h-1.5 w-1.5 rounded-full bg-[#34d67b]" />
+                  Very frequent
+                </span>
+              </div>
+              <div className="mt-2.5 flex h-14 items-end gap-2">
+                {MONTHS.map(([m, v], i) => (
+                  <div key={m} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
+                    <span className={`text-[9px] font-bold tabular-nums text-[#d8d8d8] transition-opacity duration-500 motion-reduce:transition-none ${reveal ? 'opacity-100' : 'opacity-0'}`} style={{ transitionDelay: `${0.5 + i * 0.09}s` }}>{v}</span>
+                    <span
+                      className="w-full rounded-t-md bg-gradient-to-t from-[#1fa95f] to-[#34d67b] transition-[height] duration-700 ease-out motion-reduce:transition-none"
+                      style={{ height: reveal ? `${Math.round((v / TALLEST) * 70)}%` : '0%', transitionDelay: `${i * 0.09}s` }}
+                    />
+                  </div>
+                ))}
+              </div>
+              <div className="mt-1 flex gap-2">
+                {MONTHS.map(([m]) => (
+                  <span key={m} className="flex-1 text-center text-[8.5px] font-semibold text-[#8a8a8a]">{m}</span>
+                ))}
+              </div>
+            </div>
+
+            {/* the companies: chips that pop in one by one */}
+            <div className={`mt-2 rounded-2xl bg-[#313131] p-3 ${detail ? 'ph-up' : ''}`} style={{ '--d': '.36s' }}>
+              <p className="text-[9px] font-bold uppercase tracking-widest text-[#9b9b9b]">Companies that asked it</p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {COMPANIES.map(([name, color], i) => (
+                  <span
+                    key={name}
+                    className={`inline-flex items-center gap-1.5 rounded-full bg-[#3d3d3d] py-1 pl-1 pr-2.5 text-[10px] font-semibold transition-all duration-300 ease-out motion-reduce:transition-none ${reveal ? 'scale-100 opacity-100' : 'scale-50 opacity-0'}`}
+                    style={{ transitionDelay: `${0.45 + i * 0.1}s` }}
+                  >
+                    <span className="grid h-4 w-4 place-items-center rounded-full text-[8px] font-extrabold text-white" style={{ background: color }}>{name[0]}</span>
+                    {name}
+                  </span>
+                ))}
+                <span
+                  className={`inline-flex items-center rounded-full border border-dashed border-[#555] px-2.5 py-1 text-[10px] font-semibold text-[#bdbdbd] transition-all duration-300 ease-out motion-reduce:transition-none ${reveal ? 'scale-100 opacity-100' : 'scale-50 opacity-0'}`}
+                  style={{ transitionDelay: `${0.45 + COMPANIES.length * 0.1}s` }}
+                >
+                  +12 more
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-3.5 border-t border-[#3a3a3a] pt-3">
+              <p className={`text-[9px] font-bold uppercase tracking-widest text-[#9b9b9b] ${detail ? 'ph-up' : ''}`} style={{ '--d': '.55s' }}>Interview answer</p>
+              <p className={`mt-1.5 text-[12px] font-bold leading-snug ${detail ? 'ph-up' : ''}`} style={{ '--d': '.63s' }}>
+                Performing operations on whole arrays without writing explicit Python loops.
+              </p>
+              <p className={`mt-3 text-[9px] font-bold uppercase tracking-widest text-[#9b9b9b] ${detail ? 'ph-up' : ''}`} style={{ '--d': '.95s' }}>Why it matters</p>
+              <ul className="mt-1.5 space-y-1.5 text-[11.5px] font-medium leading-snug">
+                {['Faster, because the loop runs in optimized C code', 'Cleaner, shorter code'].map((t, i) => (
+                  <li key={t} className={`flex items-start gap-2 ${detail ? 'ph-up' : ''}`} style={{ '--d': `${1.1 + i * 0.25}s` }}>
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#34d67b]" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          </div>
         </div>
       </div>
     </div>
@@ -172,10 +260,12 @@ function Phone({ children }) {
 
 export default function StepsShowcase() {
   const rootRef = useRef(null);
-  const [active, setActive] = useState(0);
+  const [phase, setPhase] = useState('list'); // 'list' | 'tap' | 'detail'
   const [inView, setInView] = useState(false);
   const [hover, setHover] = useState(false);
-  const [auto, setAuto] = useState(true); // steps advance on their own, unless the visitor prefers less motion
+  const [auto, setAuto] = useState(true); // plays on its own, unless the visitor prefers less motion
+  const [reveal, setReveal] = useState(false); // bars grow and company chips pop in a moment after the popup opens
+  const [count, setCount] = useState(0); // the "times asked" number counts up
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setAuto(false);
@@ -186,71 +276,67 @@ export default function StepsShowcase() {
     return () => io.disconnect();
   }, []);
 
+  const detailOpen = phase === 'detail';
+  useEffect(() => {
+    if (!detailOpen) {
+      setReveal(false);
+      setCount(0);
+      return undefined;
+    }
+    if (!auto) {
+      setReveal(true);
+      setCount(TOTAL_ASKED);
+      return undefined;
+    }
+    let raf;
+    const start = setTimeout(() => {
+      setReveal(true);
+      const t0 = performance.now();
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / 1300);
+        setCount(Math.round(TOTAL_ASKED * (1 - (1 - k) ** 3))); // eases out
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    }, 500);
+    return () => {
+      clearTimeout(start);
+      cancelAnimationFrame(raf);
+    };
+  }, [detailOpen, auto]);
+
   const running = auto && inView && !hover;
-  const Screen = SCREENS[active];
+  useEffect(() => {
+    if (!running) return undefined;
+    const id = setTimeout(() => setPhase((p) => NEXT[p]), TIMES[phase]);
+    return () => clearTimeout(id);
+  }, [phase, running]);
 
   return (
-    <div
-      ref={rootRef}
-      onPointerEnter={() => setHover(true)}
-      onPointerLeave={() => setHover(false)}
-      className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-8"
-    >
-      <div className="lg:pl-6">
-        <h2 key={active} className="hp-up font-display min-h-[2lh] text-5xl font-extrabold leading-[0.95] tracking-tighter sm:text-6xl lg:min-h-[2lh] lg:text-7xl">
-          {STEPS[active].heading}
-        </h2>
+    <div ref={rootRef} onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className="flex flex-col items-center">
+      <style>{CSS}</style>
+      <h2 className="sr-only">See Buncho in action</h2>
+      <Phone phase={phase} reveal={reveal} count={count} onOpen={() => setPhase('detail')} onClose={() => setPhase('list')} />
 
-        <ol className="mt-8 max-w-md space-y-3">
-          {STEPS.map((s, i) => {
-            const on = i === active;
-            return (
-              <li key={s.title}>
-                <button
-                  type="button"
-                  onClick={() => setActive(i)}
-                  aria-current={on ? 'step' : undefined}
-                  className={`relative w-full overflow-hidden rounded-2xl border p-3.5 text-left transition-all duration-300 ${
-                    on ? 'border-accent/60 bg-surface shadow-lg shadow-accent/10' : 'border-line bg-surface/60 hover:border-accent/30'
-                  }`}
-                >
-                  <span className="flex items-center gap-3">
-                    <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-bold transition-colors ${on ? 'bg-accent text-accent-ink' : 'bg-surface-2 text-muted'}`}>
-                      {i + 1}
-                    </span>
-                    <span className="font-bold">{s.title}</span>
-                  </span>
-                  <span className={`grid transition-all duration-300 ${on ? 'mt-2 grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
-                    <span className="overflow-hidden">
-                      <span className="block pb-1 pl-11 text-sm leading-relaxed text-muted">{s.text}</span>
-                    </span>
-                  </span>
-                  {on && auto && (
-                    <span
-                      key={active}
-                      aria-hidden="true"
-                      className="hp-progress absolute inset-x-3.5 bottom-0 h-[3px] rounded-full bg-accent"
-                      style={{ animationDuration: `${DURATION}ms`, animationPlayState: running ? 'running' : 'paused' }}
-                      onAnimationEnd={() => setActive((a) => (a + 1) % STEPS.length)}
-                    />
-                  )}
-                </button>
-              </li>
-            );
-          })}
-        </ol>
-
-        <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3.5 py-1.5 text-xs font-bold text-accent">
-          <Lock width={13} height={13} />
-          your answers stay private
-        </p>
+      {/* two dots to flip between the screens by hand */}
+      <div role="group" aria-label="Phone screens" className="mt-8 flex items-center gap-2.5">
+        {[
+          ['list', 'Problems list'],
+          ['detail', 'Question and answer'],
+        ].map(([id, label]) => {
+          const on = id === 'detail' ? phase === 'detail' : phase !== 'detail';
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setPhase(id)}
+              aria-label={label}
+              aria-pressed={on}
+              className={`h-2 rounded-full transition-all duration-300 ${on ? 'w-7 bg-accent' : 'w-2 bg-line hover:bg-muted'}`}
+            />
+          );
+        })}
       </div>
-
-      <Phone>
-        <div key={active} className="hp-up h-[calc(100%-1.9rem)] overflow-hidden px-3.5 pb-3 pt-2">
-          <Screen />
-        </div>
-      </Phone>
     </div>
   );
 }

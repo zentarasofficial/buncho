@@ -8,24 +8,11 @@ const CARDS = [
   { round: 'Round 4', topic: 'Final', q: 'Tell me about a model you shipped', a: 'we started with the metric that…', from: '#118a4c', to: '#46e08c', place: 'rotate-6 sm:translate-y-12', d: '2.4s' },
 ];
 
-function Pill({ children, className = '', d = '0s' }) {
-  return (
-    <span
-      aria-hidden="true"
-      style={{ '--d': d }}
-      className={`hp-float absolute z-10 rounded-2xl bg-gradient-to-b from-[#f1fff6] to-[#c6f2d8] px-4 py-2 text-sm font-extrabold text-[#0b4a28] shadow-[0_12px_28px_-10px_rgba(21,143,71,.6)] ring-1 ring-white/80 ${className}`}
-    >
-      {children}
-    </span>
-  );
-}
 
 export default function RoundCards() {
   return (
     <div className="relative mx-auto max-w-5xl px-4 pb-24 pt-20 sm:px-6">
-      <Pill className="-top-1 left-[4%] -rotate-6 sm:left-[7%]" d="0s">explain RAG</Pill>
-      <Pill className="right-[3%] top-[62%] rotate-6 sm:right-[6%] sm:top-[72%]" d="1.4s">round 2?</Pill>
-      <Pill className="bottom-6 left-[34%] -rotate-3 sm:left-[38%]" d="2.2s">i&rsquo;m ready</Pill>
+      
 
       <ul className="relative grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-5">
         {CARDS.map((c) => (
@@ -56,21 +43,7 @@ export default function RoundCards() {
         ))}
       </ul>
 
-      {/* the "keeps going" note */}
-      <div className="relative mx-auto mt-24 flex max-w-xl items-center gap-4 rounded-3xl border border-accent/25 bg-accent-soft p-4 shadow-[0_20px_50px_-24px_rgba(21,143,71,.5)] sm:p-5">
-        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-surface text-accent shadow-sm">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M10 13a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1l-1.2 1.2" />
-            <path d="M14 11a5 5 0 0 0-7.1 0l-2.4 2.4a5 5 0 0 0 7.1 7.1l1.2-1.2" />
-          </svg>
-        </span>
-        <div>
-          <p className="font-display text-lg font-extrabold tracking-tight">your progress keeps going</p>
-          <p className="mt-0.5 text-sm leading-relaxed text-muted">
-            Closed the tab? Your answers are saved. Come back whenever you want and pick up right where you stopped.
-          </p>
-        </div>
-      </div>
+      
     </div>
   );
 }

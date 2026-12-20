@@ -166,19 +166,16 @@ export default async function LandingPage() {
             className="rise font-display mt-8 text-balance text-5xl font-extrabold leading-[0.95] tracking-tighter text-white sm:text-6xl lg:text-7xl"
             style={{ '--i': 2, textShadow: TEXT_SHADOW }}
           >
-            Practice AI interviews.
-            <br />
-            Out loud.
+            Practice AI/ML interviews.
+           
           </h1>
-          <p className="rise mt-4 text-base font-semibold text-white/90 sm:text-lg" style={{ '--i': 3, textShadow: TEXT_SHADOW }}>
-            Real questions. Real rounds. No fluff.
-          </p>
+         
 
           <div className="rise mt-8 flex flex-wrap items-center justify-center gap-3" style={{ '--i': 4 }}>
             <HeroCta />
             <Link
               href="/interview-experiences"
-              className="inline-flex h-14 items-center gap-1.5 rounded-full border border-white/35 bg-white/15 px-6 text-base font-bold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/25"
+              className="inline-flex h-14 items-center gap-1.5 rounded-full border border-white/35 bg-white/15 px-6 text-base font-bold text-black backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/25"
             >
               See interview experiences <ChevronRight width={18} height={18} />
             </Link>
