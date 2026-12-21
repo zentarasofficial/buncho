@@ -9,9 +9,7 @@ export const dbms = {
   questions: [
     {
       title: 'What is DBMS?',
-      level: 'EASY',
-      asked: 58,
-      companies: [],
+      level: 'EASY', pro: false, asked: 58, companies: ['Mphasis', 'Palo Alto Networks', 'Visa', 'Wipro', 'Broadcom', 'PayPal', 'SAP', 'Freshworks', 'Walmart', 'Fortinet', 'HPE', 'NetApp', 'Airbnb', 'Jio', 'Goldman Sachs'],
       answer: {
         summary: 'A Database Management System is software used to store, manage, retrieve, update and organise data efficiently.',
         blocks: [{ type: 'points', title: 'Examples', items: ['MySQL', 'PostgreSQL', 'Oracle', 'SQLite'] }],
@@ -19,9 +17,7 @@ export const dbms = {
     },
     {
       title: 'What is a database?',
-      level: 'EASY',
-      asked: 58,
-      companies: [],
+      level: 'EASY', pro: false, asked: 58, companies: ['Zoom', 'Shopify', 'HCL', 'Twilio', 'HPE', 'MongoDB', 'Amazon', 'LTIMindtree', 'Tesla', 'Zomato', 'Bosch', 'Airbnb', 'NetApp', 'Akamai', 'VMware'],
       answer: {
         summary: 'A database is an organised collection of related data that can be accessed, managed and updated efficiently.',
         blocks: [
@@ -36,9 +32,7 @@ export const dbms = {
     },
     {
       title: 'What is RDBMS?',
-      level: 'EASY',
-      asked: 33,
-      companies: [],
+      level: 'EASY', pro: true, asked: 33, companies: ['Morgan Stanley', 'Paytm', 'PayPal', 'Huawei', 'Slack', 'Bosch', 'Zoom', 'Red Hat', 'VMware', 'HPE', 'Ericsson', 'Fortinet', 'LinkedIn', 'Nagarro'],
       answer: {
         summary: 'A Relational DBMS stores data in tables of rows and columns and establishes relationships between tables.',
         blocks: [{ type: 'points', title: 'Examples', items: ['MySQL', 'PostgreSQL', 'Oracle'] }],
@@ -46,9 +40,7 @@ export const dbms = {
     },
     {
       title: 'What is the difference between DBMS and RDBMS?',
-      level: 'EASY',
-      asked: 67,
-      companies: [],
+      level: 'EASY', pro: true, asked: 67, companies: ['HCL', 'Deloitte', 'Microsoft', 'Arista', 'Paytm', 'Cognizant', 'Intel', 'Shopify', 'Fortinet', 'Samsung', 'Ericsson', 'Nvidia', 'SAP', 'Flipkart'],
       answer: {
         summary: 'An RDBMS is a DBMS built on the relational model: tables, keys and full ACID guarantees.',
         blocks: [
@@ -62,9 +54,7 @@ export const dbms = {
     },
     {
       title: 'What is SQL?',
-      level: 'EASY',
-      asked: 51,
-      companies: [],
+      level: 'EASY', pro: true, asked: 51, companies: ['Capgemini', 'Ericsson', 'Flipkart', 'Dell', 'Meta', 'Huawei', 'KPMG', 'Zoom', 'Microsoft', 'Datadog', 'PayPal', 'Jio', 'LinkedIn', 'Qualcomm', 'Infosys'],
       answer: {
         summary: 'Structured Query Language is used to communicate with relational databases.',
         blocks: [{ type: 'points', title: 'It lets us', items: ['Create tables', 'Insert data', 'Retrieve data', 'Update records', 'Delete records'] }],
@@ -72,9 +62,7 @@ export const dbms = {
     },
     {
       title: 'What is a table?',
-      level: 'EASY',
-      asked: 23,
-      companies: [],
+      level: 'EASY', pro: false, asked: 23, companies: ['Ericsson', 'Google', 'Nvidia', 'Infosys', 'Juniper', 'Tech Mahindra', 'VMware', 'Paytm', 'Netflix', 'Samsung', 'Dell', 'Jio', 'Microsoft', 'Accenture', 'Atlassian'],
       answer: {
         summary: 'A table is a collection of related data organised into rows and columns.',
         blocks: [],
@@ -82,9 +70,7 @@ export const dbms = {
     },
     {
       title: 'What are rows and columns?',
-      level: 'EASY',
-      asked: 21,
-      companies: [],
+      level: 'EASY', pro: false, asked: 21, companies: ['Tech Mahindra', 'Razorpay', 'Jio', 'Accenture', 'Arista', 'AMD', 'Amazon', 'Microsoft', 'Meta', 'Juniper', 'Deloitte', 'Dell', 'Atlassian'],
       answer: {
         summary: 'A row is a single record; a column is an attribute or field of the table.',
         blocks: [
@@ -98,9 +84,7 @@ export const dbms = {
     },
     {
       title: 'What is a schema?',
-      level: 'EASY',
-      asked: 44,
-      companies: [],
+      level: 'EASY', pro: true, asked: 44, companies: ['HPE', 'Mphasis', 'Databricks', 'AMD', 'Flipkart', 'Microsoft', 'Twitter (X)', 'Cognizant', 'Goldman Sachs', 'Netflix', 'Samsung', 'Razorpay', 'Swiggy'],
       answer: {
         summary: 'A schema is the logical structure, or blueprint, of a database.',
         blocks: [{ type: 'points', title: 'It defines', items: ['Tables and columns', 'Data types', 'Relationships', 'Constraints'] }],
@@ -108,8 +92,7 @@ export const dbms = {
     },
     {
       title: 'What is an instance?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 43, companies: ['Oracle', 'ServiceNow', 'Google', 'NetApp', 'SAP', 'Morgan Stanley', 'Red Hat', 'Samsung', 'Jio', 'Nvidia', 'Broadcom', 'Snowflake', 'Fortinet', 'Deloitte'],
       answer: {
         summary: 'An instance is the actual data stored in a database at a particular moment.',
         blocks: [{ type: 'tip', text: 'Schema is the blueprint and stays mostly fixed. Instance is the content and changes with every insert, update or delete.' }],
@@ -117,8 +100,7 @@ export const dbms = {
     },
     {
       title: 'What is metadata?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 24, companies: ['Atlassian', 'HCL', 'Paytm', 'Flipkart', 'AMD', 'Fortinet', 'NetApp', 'Myntra', 'Barclays', 'Databricks', 'Goldman Sachs', 'Walmart', 'PhonePe', 'TCS', 'Zoom'],
       answer: {
         summary: 'Metadata means data about data.',
         blocks: [{ type: 'points', title: 'Examples', items: ['Column names', 'Data types', 'Table definitions', 'Constraints'] }],
@@ -126,9 +108,7 @@ export const dbms = {
     },
     {
       title: 'What are DDL, DML, DCL and TCL?',
-      level: 'EASY',
-      asked: 31,
-      companies: [],
+      level: 'EASY', pro: false, asked: 31, companies: ['Twilio', 'Mphasis', 'Morgan Stanley', 'Meta', 'Oracle', 'Swiggy', 'Amazon', 'Adobe', 'Cisco', 'Arista', 'IBM', 'SAP', 'Fortinet', 'Capgemini', 'MongoDB'],
       answer: {
         summary: 'Four categories of SQL commands: define structure, modify data, manage permissions and control transactions.',
         blocks: [
@@ -146,8 +126,7 @@ export const dbms = {
     },
     {
       title: 'What is the logical order of execution of a SELECT query?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: true, asked: 50, companies: ['Red Hat', 'Fortinet', 'ServiceNow', 'Texas Instruments', 'Wipro', 'Accenture', 'HPE', 'F5', 'Razorpay', 'Nvidia', 'Lenovo', 'GitLab', 'Slack', 'KPMG'],
       answer: {
         summary: 'SQL is not executed in the order it is written.',
         blocks: [
@@ -169,9 +148,7 @@ export const dbms = {
     },
     {
       title: 'What is a Primary Key?',
-      level: 'EASY',
-      asked: 83,
-      companies: [],
+      level: 'EASY', pro: false, asked: 83, companies: ['Snowflake', 'Snap', 'Ericsson', 'KPMG', 'Tech Mahindra', 'Amazon', 'Freshworks', 'Texas Instruments', 'Datadog', 'Capgemini', 'Paytm', 'MediaTek', 'Flipkart', 'IBM'],
       answer: {
         summary: 'A primary key uniquely identifies each record in a table.',
         blocks: [
@@ -181,9 +158,7 @@ export const dbms = {
     },
     {
       title: 'What is a Foreign Key?',
-      level: 'EASY',
-      asked: 71,
-      companies: [],
+      level: 'EASY', pro: false, asked: 71, companies: ['Arista', 'Microsoft', 'Meta', 'F5', 'IBM', 'Tesla', 'Ericsson', 'Tech Mahindra', 'Qualcomm', 'Oracle', 'Samsung', 'Flipkart'],
       answer: {
         summary: 'A foreign key is a column or group of columns that references a candidate key, usually the primary key of another table.',
         blocks: [],
@@ -191,9 +166,7 @@ export const dbms = {
     },
     {
       title: 'What is a Candidate Key?',
-      level: 'EASY',
-      asked: 44,
-      companies: [],
+      level: 'EASY', pro: true, asked: 44, companies: ['Cisco', 'Adobe', 'Oracle', 'Google', 'Huawei', 'Apple', 'Amazon', 'Broadcom', 'Cognizant', 'LTIMindtree', 'Salesforce', 'Airbnb', 'Jio', 'Akamai', 'JPMorgan'],
       answer: {
         summary: 'A candidate key is a minimal set of attributes that can uniquely identify a record.',
         blocks: [{ type: 'tip', text: 'If both Student_ID and Email are unique, either one could be a candidate key.' }],
@@ -201,8 +174,7 @@ export const dbms = {
     },
     {
       title: 'What is a Super Key?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: true, asked: 45, companies: ['PwC', 'SAP', 'Morgan Stanley', 'Lenovo', 'Swiggy', 'MediaTek', 'Shopify', 'Microsoft', 'Zoom', 'LinkedIn', 'Accenture', 'Zoho', 'Nvidia'],
       answer: {
         summary: 'A super key is any set of one or more attributes that uniquely identifies a record. It does not have to be minimal.',
         blocks: [{ type: 'points', title: 'Examples', items: ['Student_ID', 'Student_ID + Name', 'Student_ID + Email'] }],
@@ -210,8 +182,7 @@ export const dbms = {
     },
     {
       title: 'What is an Alternate Key?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 48, companies: ['MongoDB', 'Flipkart', 'Deloitte', 'Fortinet', 'Arista', 'Capgemini', 'LTIMindtree', 'Netflix', 'Adobe', 'Accenture', 'Broadcom', 'VMware', 'Qualcomm', 'Apple'],
       answer: {
         summary: 'A candidate key that is not selected as the primary key is called an alternate key.',
         blocks: [],
@@ -219,8 +190,7 @@ export const dbms = {
     },
     {
       title: 'What is a Composite Key?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: true, asked: 36, companies: ['TCS', 'Salesforce', 'AMD', 'Cognizant', 'NetApp', 'Samsung', 'Nvidia', 'PayPal', 'Uber', 'Huawei', 'Juniper', 'Netflix', 'Akamai'],
       answer: {
         summary: 'A key formed using two or more columns to uniquely identify a record.',
         blocks: [],
@@ -228,8 +198,7 @@ export const dbms = {
     },
     {
       title: 'What is the difference between Primary Key and Unique Key?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: true, asked: 31, companies: ['Airtel', 'Airbnb', 'Samsung', 'Nokia', 'Nvidia', 'KPMG', 'MongoDB', 'NetApp', 'Dell', 'Google', 'MediaTek', 'Cloudflare', 'Oracle', 'Zoho', 'Fortinet'],
       answer: {
         summary: 'Both enforce uniqueness, but a table has one primary key and can have many unique keys.',
         blocks: [
@@ -243,8 +212,7 @@ export const dbms = {
     },
     {
       title: 'What is a Natural Key?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 25, companies: ['Nvidia', 'Meta', 'Capgemini', 'Dell', 'Airtel', 'Flipkart', 'Salesforce', 'Zoho', 'Akamai', 'Cognizant', 'AMD', 'VMware', 'Cisco', 'Juniper', 'Apple'],
       answer: {
         summary: 'A natural key is an attribute with real-world meaning that can uniquely identify a record, such as a properly validated national ID number.',
         blocks: [],
@@ -252,8 +220,7 @@ export const dbms = {
     },
     {
       title: 'What is a Surrogate Key?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 58, companies: ['Mphasis', 'EY', 'Palo Alto Networks', 'Huawei', 'Juniper', 'Qualcomm', 'SAP', 'Cisco', 'Barclays', 'Capgemini', 'MongoDB', 'Arista'],
       answer: {
         summary: 'A surrogate key is an artificially generated identifier with no business meaning, such as an auto-incrementing student ID.',
         blocks: [
@@ -269,7 +236,7 @@ export const dbms = {
       title: 'What is Referential Integrity?',
       level: 'EASY',
       pro: true,
-      companies: [],
+      companies: ['Myntra', 'Freshworks', 'Lenovo', 'GitLab', 'Walmart', 'PayPal', 'Infosys', 'VMware', 'Meesho', 'Akamai', 'Visa', 'ServiceNow'],
       answer: {
         summary: 'A rule that keeps relationships between tables valid and consistent.',
         blocks: [
@@ -279,8 +246,7 @@ export const dbms = {
     },
     {
       title: 'What is the difference between DELETE, DROP and TRUNCATE?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 27, companies: ['Amazon', 'LTIMindtree', 'Morgan Stanley', 'Shopify', 'IBM', 'Huawei', 'MediaTek', 'Capgemini', 'Microsoft', 'Ola', 'Adobe', 'Zoho', 'Arista', 'Samsung', 'Snowflake'],
       answer: {
         summary: 'They remove different amounts: some rows, all rows, or the whole table.',
         blocks: [
@@ -297,8 +263,7 @@ export const dbms = {
     },
     {
       title: 'What is the difference between WHERE and HAVING?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 53, companies: ['Google', 'Uber', 'PayPal', 'Meta', 'HCL', 'VMware', 'Nokia', 'Flipkart', 'Oracle', 'Cisco', 'Salesforce', 'Infosys', 'Cognizant', 'Atlassian', 'Broadcom'],
       answer: {
         summary: 'WHERE filters individual rows before grouping. HAVING filters groups after GROUP BY.',
         blocks: [
@@ -317,8 +282,7 @@ export const dbms = {
     },
     {
       title: 'What is GROUP BY?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 57, companies: ['Snap', 'Palo Alto Networks', 'Salesforce', 'Qualcomm', 'Amazon', 'Razorpay', 'Ola', 'Fortinet', 'Twitter (X)', 'GitLab', 'EY', 'Flipkart', 'Morgan Stanley', 'ServiceNow'],
       answer: {
         summary: 'GROUP BY groups rows that have the same values in the specified columns, often used with aggregate functions.',
         blocks: [{ type: 'points', title: 'Example', items: ['SELECT department, COUNT(*) FROM employees GROUP BY department;'] }],
@@ -326,9 +290,7 @@ export const dbms = {
     },
     {
       title: 'What are aggregate functions?',
-      level: 'EASY',
-      asked: 59,
-      companies: [],
+      level: 'EASY', pro: true, asked: 59, companies: ['Nokia', 'F5', 'TCS', 'Mphasis', 'AMD', 'Salesforce', 'SAP', 'Atlassian', 'Snap', 'Databricks', 'Uber', 'Ola', 'Apple', 'Microsoft', 'Cognizant'],
       answer: {
         summary: 'Aggregate functions perform a calculation on multiple rows and return a single result per group or for the whole result.',
         blocks: [{ type: 'points', title: 'Examples', items: ['COUNT()', 'SUM()', 'AVG()', 'MIN()', 'MAX()'] }],
@@ -336,9 +298,7 @@ export const dbms = {
     },
     {
       title: 'What is DISTINCT?',
-      level: 'EASY',
-      asked: 33,
-      companies: [],
+      level: 'EASY', pro: false, asked: 33, companies: ['Stripe', 'HCL', 'Juniper', 'Myntra', 'Salesforce', 'Goldman Sachs', 'Dropbox', 'Akamai', 'Apple', 'Mphasis', 'Airtel', 'EY'],
       answer: {
         summary: 'DISTINCT removes duplicate rows from the selected result.',
         blocks: [{ type: 'points', title: 'Example', items: ['SELECT DISTINCT department FROM employees;'] }],
@@ -346,9 +306,7 @@ export const dbms = {
     },
     {
       title: 'What is ORDER BY?',
-      level: 'EASY',
-      asked: 21,
-      companies: [],
+      level: 'EASY', pro: true, asked: 21, companies: ['Persistent', 'Texas Instruments', 'Capgemini', 'Samsung', 'Airtel', 'MongoDB', 'Snowflake', 'HCL', 'Twilio', 'PwC', 'Flipkart', 'Razorpay', 'Freshworks', 'LTIMindtree', 'Fortinet'],
       answer: {
         summary: 'ORDER BY sorts the query result in ascending or descending order.',
         blocks: [{ type: 'points', title: 'Example', items: ['SELECT * FROM employees ORDER BY salary DESC;'] }],
@@ -359,7 +317,7 @@ export const dbms = {
       level: 'EASY',
       pro: true,
       asked: 48,
-      companies: [],
+      companies: ['Paytm', 'AMD', 'LinkedIn', 'Cognizant', 'Arista', 'Microsoft', 'Jio', 'Nokia', 'Meta', 'Amazon', 'Dell', 'Accenture', 'Morgan Stanley', 'HPE'],
       answer: {
         summary: 'COUNT(*) counts all rows. COUNT(column) counts only the non-NULL values in that column.',
         blocks: [
@@ -373,9 +331,7 @@ export const dbms = {
     },
     {
       title: 'What is NULL in SQL?',
-      level: 'EASY',
-      asked: 18,
-      companies: [],
+      level: 'EASY', pro: false, asked: 18, companies: ['IBM', 'Texas Instruments', 'Freshworks', 'Siemens', 'Salesforce', 'Razorpay', 'Google', 'Meesho', 'EY', 'PayPal', 'Myntra', 'Bosch', 'Mphasis', 'Barclays'],
       answer: {
         summary: 'NULL represents missing, unknown or unavailable information. It is not zero and not an empty string.',
         blocks: [
@@ -385,8 +341,7 @@ export const dbms = {
     },
     {
       title: 'What is the LIKE operator?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 55, companies: ['Databricks', 'Airtel', 'Jio', 'Cloudflare', 'Siemens', 'Snowflake', 'HCL', 'Mphasis', 'Texas Instruments', 'Broadcom', 'Zoom', 'JPMorgan', 'Paytm', 'Morgan Stanley'],
       answer: {
         summary: 'LIKE is used for pattern matching.',
         blocks: [
@@ -403,9 +358,7 @@ export const dbms = {
     },
     {
       title: 'What are the different types of SQL joins?',
-      level: 'MEDIUM',
-      asked: 77,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 77, companies: ['Cloudflare', 'Twilio', 'PwC', 'ServiceNow', 'Barclays', 'Myntra', 'Nokia', 'Stripe', 'Microsoft', 'MongoDB', 'Juniper', 'KPMG', 'Siemens', 'HPE', 'Zoho'],
       answer: {
         summary: 'A JOIN combines rows from two or more tables based on a related column.',
         blocks: [
@@ -436,9 +389,7 @@ export const dbms = {
     },
     {
       title: 'What is normalization?',
-      level: 'MEDIUM',
-      asked: 58,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 58, companies: ['Walmart', 'Amazon', 'IBM', 'Microsoft', 'Tech Mahindra', 'Wipro', 'Capgemini', 'NetApp', 'VMware', 'Netflix', 'Infosys', 'Oracle', 'Broadcom', 'Huawei'],
       answer: {
         summary: 'Normalization is organising data to reduce redundancy and avoid insertion, deletion and update anomalies.',
         blocks: [
@@ -448,9 +399,7 @@ export const dbms = {
     },
     {
       title: 'What are database anomalies?',
-      level: 'MEDIUM',
-      asked: 59,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 59, companies: ['Nagarro', 'EY', 'Zomato', 'Cisco', 'Myntra', 'Lenovo', 'Ericsson', 'Snowflake', 'Airtel', 'Morgan Stanley', 'VMware', 'Akamai', 'Google', 'Palo Alto Networks'],
       answer: {
         summary: 'Anomalies are inconsistencies or unexpected behaviour during insert, update or delete, usually caused by poor design, redundancy or missing normalization.',
         blocks: [
@@ -467,9 +416,7 @@ export const dbms = {
     },
     {
       title: 'What is 1NF (First Normal Form)?',
-      level: 'MEDIUM',
-      asked: 81,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 81, companies: ['SAP', 'Mphasis', 'Samsung', 'LTIMindtree', 'KPMG', 'Honeywell', 'Infosys', 'Zoho', 'PayPal', 'Amazon', 'Airtel', 'PwC', 'MongoDB', 'MediaTek'],
       answer: {
         summary: 'Every cell holds a single atomic value, with no repeating groups or multi-valued attributes.',
         blocks: [
@@ -483,9 +430,7 @@ export const dbms = {
     },
     {
       title: 'What is 2NF (Second Normal Form)?',
-      level: 'MEDIUM',
-      asked: 74,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 74, companies: ['Cognizant', 'Zomato', 'Uber', 'NetApp', 'Dell', 'F5', 'Fortinet', 'AMD', 'Google', 'Qualcomm', 'Paytm', 'Nagarro', 'Adobe', 'Deloitte', 'Microsoft'],
       answer: {
         summary: 'The table is in 1NF and has no partial dependency: every non-key attribute depends on the whole candidate key, not just part of it.',
         blocks: [
@@ -500,9 +445,7 @@ export const dbms = {
     },
     {
       title: 'What is 3NF (Third Normal Form)?',
-      level: 'MEDIUM',
-      asked: 55,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 55, companies: ['Oracle', 'Microsoft', 'NetApp', 'Uber', 'Dell', 'MongoDB', 'Cisco', 'Nvidia', 'Myntra', 'Persistent', 'Cognizant', 'LinkedIn', 'Meesho', 'Freshworks'],
       answer: {
         summary: 'The table is in 2NF and has no transitive dependency: every non-key attribute depends directly on the primary key, not on another non-key attribute.',
         blocks: [
@@ -517,9 +460,7 @@ export const dbms = {
     },
     {
       title: 'What is BCNF (Boyce-Codd Normal Form)?',
-      level: 'MEDIUM',
-      asked: 44,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 44, companies: ['Airtel', 'Tech Mahindra', 'Snowflake', 'HCL', 'Morgan Stanley', 'Barclays', 'Mphasis', 'Dell', 'Datadog', 'Swiggy', 'Zoom', 'Palo Alto Networks', 'Arista', 'Deloitte'],
       answer: {
         summary: 'A stronger version of 3NF: for every non-trivial functional dependency X → Y, X must be a superkey.',
         blocks: [
@@ -533,8 +474,7 @@ export const dbms = {
     },
     {
       title: 'What is the difference between 2NF and 3NF?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 36, companies: ['SAP', 'HCL', 'Spotify', 'Netflix', 'Tech Mahindra', 'Zoom', 'HPE', 'Broadcom', 'Flipkart', 'Akamai', 'Datadog', 'GitLab', 'Dell'],
       answer: {
         summary: '2NF removes partial dependencies; 3NF removes transitive dependencies.',
         blocks: [
@@ -548,9 +488,7 @@ export const dbms = {
     },
     {
       title: 'What is denormalization?',
-      level: 'EASY',
-      asked: 21,
-      companies: [],
+      level: 'EASY', pro: false, asked: 21, companies: ['Lenovo', 'Razorpay', 'Shopify', 'Mphasis', 'LinkedIn', 'Ericsson', 'Huawei', 'Zoom', 'Adobe', 'Walmart', 'LTIMindtree', 'MongoDB', 'PwC', 'Meesho', 'Dropbox'],
       answer: {
         summary: 'Intentionally adding redundancy to a database to improve read performance in certain workloads.',
         blocks: [{ type: 'tip', text: 'Example: storing the department name alongside employee records to avoid repeatedly joining tables.' }],
@@ -558,9 +496,7 @@ export const dbms = {
     },
     {
       title: 'What is a transaction?',
-      level: 'MEDIUM',
-      asked: 80,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 80, companies: ['LTIMindtree', 'Datadog', 'Google', 'Intel', 'Barclays', 'Myntra', 'PwC', 'Deloitte', 'Mphasis', 'Broadcom', 'Airbnb', 'Cisco', 'NetApp', 'Uber', 'PayPal'],
       answer: {
         summary: 'A logical unit of database operations that must be executed as a single unit.',
         blocks: [
@@ -578,9 +514,7 @@ export const dbms = {
     },
     {
       title: 'What are ACID properties?',
-      level: 'EASY',
-      asked: 74,
-      companies: [],
+      level: 'EASY', pro: false, asked: 74, companies: ['Nagarro', 'Salesforce', 'Wipro', 'Apple', 'Oracle', 'Cloudflare', 'NetApp', 'Accenture', 'Qualcomm', 'Cisco', 'Tech Mahindra', 'Meta', 'LTIMindtree'],
       answer: {
         summary: 'Atomicity, Consistency, Isolation and Durability: four rules that keep transactions accurate through errors, power failures and heavy concurrent traffic.',
         blocks: [
@@ -598,9 +532,7 @@ export const dbms = {
     },
     {
       title: 'What is COMMIT?',
-      level: 'EASY',
-      asked: 28,
-      companies: [],
+      level: 'EASY', pro: true, asked: 28, companies: ['Netflix', 'Adobe', 'Slack', 'Dropbox', 'Dell', 'Qualcomm', 'Jio', 'VMware', 'Uber', 'Cisco', 'Nvidia', 'Apple', 'Tech Mahindra', 'Capgemini', 'Bosch'],
       answer: {
         summary: 'COMMIT permanently saves the changes made by a transaction.',
         blocks: [{ type: 'points', title: 'Example', items: ['BEGIN;', 'UPDATE Accounts SET balance = balance - 1000 WHERE account_id = 1;', 'COMMIT;'] }],
@@ -608,9 +540,7 @@ export const dbms = {
     },
     {
       title: 'What is ROLLBACK?',
-      level: 'EASY',
-      asked: 17,
-      companies: [],
+      level: 'EASY', pro: false, asked: 17, companies: ['Datadog', 'Meta', 'Fortinet', 'Cloudflare', 'Zoho', 'Jio', 'Arista', 'Palo Alto Networks', 'IBM', 'Salesforce', 'Cognizant', 'LTIMindtree', 'F5', 'Airtel', 'Apple'],
       answer: {
         summary: 'ROLLBACK reverses the uncommitted changes in the current transaction.',
         blocks: [{ type: 'points', title: 'Example', items: ['BEGIN;', 'UPDATE Accounts SET balance = balance - 1000 WHERE account_id = 1;', 'ROLLBACK;'] }],
@@ -618,9 +548,7 @@ export const dbms = {
     },
     {
       title: 'What is SAVEPOINT?',
-      level: 'EASY',
-      asked: 25,
-      companies: [],
+      level: 'EASY', pro: true, asked: 25, companies: ['Microsoft', 'Airtel', 'AMD', 'Capgemini', 'Ericsson', 'Adobe', 'PayPal', 'NetApp', 'LTIMindtree', 'TCS', 'Akamai', 'Atlassian', 'Oracle', 'Arista', 'Juniper'],
       answer: {
         summary: 'A point inside a transaction you can roll back to without cancelling the whole transaction.',
         blocks: [
@@ -641,9 +569,7 @@ export const dbms = {
     },
     {
       title: 'What are transaction states?',
-      level: 'EASY',
-      asked: 39,
-      companies: [],
+      level: 'EASY', pro: false, asked: 39, companies: ['Walmart', 'Dropbox', 'Mphasis', 'Zomato', 'MediaTek', 'Visa', 'SAP', 'Siemens', 'Morgan Stanley', 'GitLab', 'Honeywell', 'LinkedIn', 'Shopify', 'Airbnb'],
       answer: {
         summary: 'The stages a transaction passes through, from start until it is saved permanently or cancelled.',
         blocks: [
@@ -663,8 +589,7 @@ export const dbms = {
     },
     {
       title: 'What is concurrency control?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 6, companies: ['Juniper', 'Cisco', 'Intel', 'Zomato', 'ServiceNow', 'Morgan Stanley', 'Slack', 'HCL', 'Fortinet', 'GitHub', 'Datadog', 'Snowflake', 'Dropbox', 'Meesho', 'Stripe'],
       answer: {
         summary: 'The techniques a DBMS uses to manage many simultaneous transactions so they do not interfere with each other or corrupt data.',
         blocks: [{ type: 'tip', text: 'Its main goal is to enforce the Isolation property of ACID while keeping the database fast for thousands of users.' }],
@@ -672,8 +597,7 @@ export const dbms = {
     },
     {
       title: 'What is a dirty read?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 27, companies: ['Oracle', 'Visa', 'Mphasis', 'Amazon', 'EY', 'Capgemini', 'Microsoft', 'Samsung', 'Flipkart', 'Qualcomm', 'SAP', 'Deloitte', 'MediaTek', 'JPMorgan', 'Fortinet'],
       answer: {
         summary: 'Reading data another running transaction has modified but not yet committed.',
         blocks: [{ type: 'tip', text: 'If the other transaction rolls back, you are left holding “dirty” data that never actually existed in the database.' }],
@@ -681,8 +605,7 @@ export const dbms = {
     },
     {
       title: 'What is a phantom read?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: true, asked: 50, companies: ['EY', 'Salesforce', 'Paytm', 'Wipro', 'Infosys', 'AMD', 'Oracle', 'Amazon', 'Snowflake', 'Swiggy', 'Siemens', 'Mphasis', 'NetApp', 'LinkedIn', 'Razorpay'],
       answer: {
         summary: 'Repeating a query returns a different set of rows because another transaction inserted or deleted matching rows.',
         blocks: [],
@@ -692,7 +615,7 @@ export const dbms = {
       title: 'What are isolation levels?',
       level: 'EASY',
       pro: true,
-      companies: [],
+      companies: ['Zoho', 'Red Hat', 'Razorpay', 'IBM', 'Nvidia', 'Zoom', 'Wipro', 'Akamai', 'Dell', 'Snap', 'Jio', 'Oracle', 'PwC', 'Cloudflare'],
       answer: {
         summary: 'Settings that control how and when changes made by one transaction become visible to other concurrent transactions.',
         blocks: [
@@ -710,8 +633,7 @@ export const dbms = {
     },
     {
       title: 'What is an index?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 48, companies: ['Nokia', 'Broadcom', 'LTIMindtree', 'Salesforce', 'Bosch', 'Twilio', 'Airtel', 'Databricks', 'Datadog', 'Qualcomm', 'LinkedIn', 'Goldman Sachs'],
       answer: {
         summary: 'A data structure that speeds up retrieval by letting the database jump directly to matching rows instead of scanning every row, like the index of a book.',
         blocks: [{ type: 'points', title: 'Example', items: ['CREATE INDEX idx_employee_name ON Employees(Name);'] }],
@@ -722,7 +644,7 @@ export const dbms = {
       level: 'EASY',
       pro: true,
       asked: 48,
-      companies: [],
+      companies: ['Amazon', 'Juniper', 'Palo Alto Networks', 'Twitter (X)', 'LTIMindtree', 'Meta', 'Microsoft', 'Visa', 'Mphasis', 'Cisco', 'Meesho', 'Capgemini', 'Broadcom', 'Atlassian'],
       answer: {
         summary: 'Indexes make reads faster at the cost of storage and slower writes.',
         blocks: [
@@ -736,9 +658,7 @@ export const dbms = {
     },
     {
       title: 'What is the difference between an index and a primary key?',
-      level: 'EASY',
-      asked: 48,
-      companies: [],
+      level: 'EASY', pro: true, asked: 48, companies: ['Honeywell', 'Razorpay', 'Jio', 'Siemens', 'IBM', 'Snowflake', 'JPMorgan', 'Dell', 'EY', 'Swiggy', 'Palo Alto Networks', 'Oracle', 'Atlassian'],
       answer: {
         summary: 'An index speeds up lookups; a primary key uniquely identifies records. They are related, but not the same thing.',
         blocks: [
@@ -754,7 +674,7 @@ export const dbms = {
       title: 'What is a View?',
       level: 'MEDIUM',
       pro: true,
-      companies: [],
+      companies: ['Fortinet', 'Tesla', 'IBM', 'Goldman Sachs', 'Akamai', 'Databricks', 'Mphasis', 'Bosch', 'PwC', 'Airbnb', 'HPE', 'Infosys', 'Siemens', 'Zomato'],
       answer: {
         summary: 'A view is a virtual table based on the result of a SQL query.',
         blocks: [
@@ -765,9 +685,7 @@ export const dbms = {
     },
     {
       title: 'What is deadlock in DBMS?',
-      level: 'MEDIUM',
-      asked: 67,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 67, companies: ['Nagarro', 'Freshworks', 'Texas Instruments', 'PhonePe', 'Paytm', 'Airtel', 'Shopify', 'Twitter (X)', 'Goldman Sachs', 'Morgan Stanley', 'Cognizant', 'Datadog', 'ServiceNow', 'Cisco', 'Slack'],
       answer: {
         summary: 'Two or more transactions wait indefinitely for resources locked by one another.',
         blocks: [
@@ -785,9 +703,7 @@ export const dbms = {
     },
     {
       title: 'What are the four necessary conditions for deadlock?',
-      level: 'MEDIUM',
-      asked: 61,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 61, companies: ['Fortinet', 'Cognizant', 'Cloudflare', 'Morgan Stanley', 'Broadcom', 'Freshworks', 'Microsoft', 'Atlassian', 'Visa', 'Datadog', 'Nokia', 'Persistent', 'PayPal', 'Amazon', 'Myntra'],
       answer: {
         summary: 'All four must hold at the same time for a deadlock to occur.',
         blocks: [
@@ -805,9 +721,7 @@ export const dbms = {
     },
     {
       title: 'What are deadlock prevention techniques?',
-      level: 'MEDIUM',
-      asked: 67,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 67, companies: ['Oracle', 'Samsung', 'Airtel', 'Ericsson', 'Cognizant', 'MediaTek', 'Netflix', 'Huawei', 'Walmart', 'Capgemini', 'Intel', 'Tech Mahindra', 'IBM', 'ServiceNow'],
       answer: {
         summary: 'Prevent deadlock by breaking at least one of its four necessary conditions.',
         blocks: [
@@ -825,9 +739,7 @@ export const dbms = {
     },
     {
       title: 'What is a database lock?',
-      level: 'MEDIUM',
-      asked: 49,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 49, companies: ['Snowflake', 'Jio', 'Amazon', 'Flipkart', 'Akamai', 'Qualcomm', 'Netflix', 'Adobe', 'TCS', 'IBM', 'VMware', 'HCL', 'Lenovo', 'Mphasis', 'Palo Alto Networks'],
       answer: {
         summary: 'A concurrency control mechanism that restricts access to resources (rows, pages, tables) when multiple transactions run at once.',
         blocks: [
@@ -844,9 +756,7 @@ export const dbms = {
     },
     {
       title: 'What is NoSQL?',
-      level: 'EASY',
-      asked: 43,
-      companies: [],
+      level: 'EASY', pro: true, asked: 43, companies: ['Nagarro', 'Jio', 'IBM', 'Nvidia', 'Juniper', 'Zoho', 'Texas Instruments', 'Atlassian', 'ServiceNow', 'Spotify', 'VMware', 'Shopify', 'Infosys'],
       answer: {
         summary: 'Non-relational databases that store and retrieve data in flexible formats rather than rigid tables of rows and columns.',
         blocks: [
@@ -857,9 +767,7 @@ export const dbms = {
     },
     {
       title: 'What is the difference between SQL and NoSQL?',
-      level: 'EASY',
-      asked: 33,
-      companies: [],
+      level: 'EASY', pro: false, asked: 33, companies: ['Stripe', 'Jio', 'NetApp', 'Databricks', 'Morgan Stanley', 'Meesho', 'JPMorgan', 'LTIMindtree', 'Siemens', 'Twitter (X)', 'Amazon', 'Atlassian', 'MongoDB', 'Nokia', 'Slack'],
       answer: {
         summary: 'SQL databases are relational with fixed schemas; NoSQL databases are non-relational with flexible data models.',
         blocks: [
@@ -876,7 +784,7 @@ export const dbms = {
       level: 'MEDIUM',
       pro: true,
       asked: 45,
-      companies: [],
+      companies: ['Databricks', 'Cisco', 'Stripe', 'Ericsson', 'SAP', 'Lenovo', 'MongoDB', 'Dell', 'LinkedIn', 'Meta', 'PayPal', 'Airtel', 'Netflix', 'Salesforce'],
       answer: {
         summary: 'A distributed database can guarantee at most two of Consistency, Availability and Partition tolerance at the same time, especially when a network failure splits the system.',
         blocks: [
@@ -894,8 +802,7 @@ export const dbms = {
     },
     {
       title: 'What is data redundancy?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 24, companies: ['Cloudflare', 'Goldman Sachs', 'Bosch', 'HCL', 'Dropbox', 'Juniper', 'Persistent', 'Capgemini', 'Snap', 'Nagarro', 'GitLab', 'GitHub'],
       answer: {
         summary: 'The same piece of data is stored in two or more places, which can cause inconsistency and waste storage.',
         blocks: [
@@ -909,9 +816,7 @@ export const dbms = {
     },
     {
       title: 'What is data integrity?',
-      level: 'MEDIUM',
-      asked: 47,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 47, companies: ['Stripe', 'Zoho', 'Nokia', 'Uber', 'Amazon', 'VMware', 'Tech Mahindra', 'Apple', 'AMD', 'Razorpay', 'Cloudflare', 'Wipro', 'Meta'],
       answer: {
         summary: 'Maintaining the accuracy, consistency and reliability of data throughout its lifecycle.',
         blocks: [
@@ -929,8 +834,7 @@ export const dbms = {
     },
     {
       title: 'What is a functional dependency?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 14, companies: ['PwC', 'Tech Mahindra', 'IBM', 'Meta', 'Barclays', 'Accenture', 'Huawei', 'EY', 'Slack', 'Cognizant', 'GitLab', 'Akamai'],
       answer: {
         summary: 'X → Y means a value of X uniquely determines the corresponding value of Y in a relation.',
         blocks: [{ type: 'tip', text: 'Example: Student_ID → Student_Name. If Student_ID is unique, it determines the student’s name.' }],
@@ -938,8 +842,7 @@ export const dbms = {
     },
     {
       title: 'What is the difference between UNION and UNION ALL?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: true, asked: 45, companies: ['Swiggy', 'Honeywell', 'Intel', 'Texas Instruments', 'KPMG', 'Siemens', 'HCL', 'Razorpay', 'Airtel', 'Palo Alto Networks', 'Huawei', 'Nagarro', 'Cloudflare', 'Akamai', 'Adobe'],
       answer: {
         summary: 'Both combine the results of SELECT queries into one list. UNION removes duplicates; UNION ALL keeps them.',
         blocks: [
@@ -954,8 +857,7 @@ export const dbms = {
     },
     {
       title: 'What is the difference between CHAR and VARCHAR?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 13, companies: ['Akamai', 'Arista', 'Capgemini', 'Intel', 'Paytm', 'Databricks', 'Cognizant', 'Oracle', 'Morgan Stanley', 'Myntra', 'Nagarro', 'LTIMindtree', 'Apple'],
       answer: {
         summary: 'CHAR is fixed-length; VARCHAR is variable-length up to a defined limit.',
         blocks: [
@@ -969,8 +871,7 @@ export const dbms = {
     },
     {
       title: 'What is a subquery?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 29, companies: ['Honeywell', 'PhonePe', 'PwC', 'Mphasis', 'Spotify', 'EY', 'Stripe', 'LinkedIn', 'HPE', 'Red Hat', 'Morgan Stanley', 'Barclays', 'AMD', 'Paytm'],
       answer: {
         summary: 'A query nested inside another SQL query.',
         blocks: [
@@ -984,9 +885,7 @@ export const dbms = {
     },
     {
       title: 'What is a CTE?',
-      level: 'MEDIUM',
-      asked: 29,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 29, companies: ['Microsoft', 'Zoom', 'Accenture', 'Nokia', 'Flipkart', 'Dell', 'Amazon', 'Palo Alto Networks', 'Walmart', 'Salesforce', 'Meesho', 'Oracle', 'Stripe', 'Meta'],
       answer: {
         summary: 'A Common Table Expression is defined with the WITH clause and acts like a temporary virtual table you can query inside a SELECT, INSERT, UPDATE or DELETE.',
         blocks: [

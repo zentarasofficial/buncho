@@ -7,9 +7,7 @@ export const javaCore = {
   questions: [
     {
       title: 'What is Java?',
-      level: 'EASY',
-      asked: 70,
-      companies: [],
+      level: 'EASY', pro: false, asked: 70, companies: ['Cisco', 'Siemens', 'Walmart', 'Akamai', 'PwC', 'Google', 'Netflix', 'Infosys', 'Tesla', 'Accenture', 'EY', 'Intel', 'Honeywell'],
       answer: {
         summary: 'Java is a high-level, object-oriented, platform-independent language that runs on the JVM.',
         blocks: [
@@ -19,9 +17,7 @@ export const javaCore = {
     },
     {
       title: 'Why is Java platform-independent?',
-      level: 'EASY',
-      asked: 68,
-      companies: [],
+      level: 'EASY', pro: false, asked: 68, companies: ['GitHub', 'TCS', 'Salesforce', 'Wipro', 'Netflix', 'Slack', 'Adobe', 'Persistent', 'Visa', 'Capgemini', 'Snowflake', 'IBM', 'LinkedIn', 'Walmart'],
       answer: {
         summary: 'Java compiles to bytecode, and any OS with a JVM can run that same bytecode.',
         blocks: [
@@ -38,9 +34,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between JDK, JRE and JVM?',
-      level: 'EASY',
-      asked: 66,
-      companies: [],
+      level: 'EASY', pro: false, asked: 66, companies: ['Shopify', 'Wipro', 'Siemens', 'Nvidia', 'F5', 'Honeywell', 'VMware', 'Accenture', 'Myntra', 'Nokia', 'Airbnb', 'ServiceNow', 'Jio'],
       answer: {
         summary: 'JDK builds Java apps, JRE runs them, JVM executes the bytecode.',
         blocks: [
@@ -57,9 +51,7 @@ export const javaCore = {
     },
     {
       title: 'Why is Java not purely object-oriented?',
-      level: 'EASY',
-      asked: 55,
-      companies: [],
+      level: 'EASY', pro: true, asked: 55, companies: ['Airbnb', 'Morgan Stanley', 'Freshworks', 'Persistent', 'Juniper', 'Dell', 'F5', 'MediaTek', 'Fortinet', 'VMware', 'Oracle', 'Cisco', 'Amazon', 'Bosch'],
       answer: {
         summary: 'Java supports primitive types and allows operations without creating objects.',
         blocks: [
@@ -69,9 +61,7 @@ export const javaCore = {
     },
     {
       title: 'What is bytecode?',
-      level: 'EASY',
-      asked: 50,
-      companies: [],
+      level: 'EASY', pro: false, asked: 50, companies: ['Paytm', 'Amazon', 'Arista', 'Freshworks', 'Uber', 'Cisco', 'JPMorgan', 'Texas Instruments', 'Razorpay', 'Myntra', 'Mphasis', 'GitHub'],
       answer: {
         summary: 'Bytecode is the intermediate code the Java compiler generates and the JVM executes.',
         blocks: [
@@ -81,9 +71,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between a compiler and an interpreter?',
-      level: 'EASY',
-      asked: 45,
-      companies: [],
+      level: 'EASY', pro: true, asked: 45, companies: ['ServiceNow', 'Huawei', 'Paytm', 'Cisco', 'Freshworks', 'Qualcomm', 'Walmart', 'AMD', 'Databricks', 'Uber', 'Shopify', 'PhonePe', 'Nvidia', 'TCS', 'Airbnb'],
       answer: {
         summary: 'A compiler translates the whole program before it runs; an interpreter translates and runs it line by line.',
         blocks: [
@@ -97,9 +85,7 @@ export const javaCore = {
     },
     {
       title: 'What are the primitive data types in Java?',
-      level: 'EASY',
-      asked: 60,
-      companies: [],
+      level: 'EASY', pro: true, asked: 60, companies: ['Wipro', 'Ericsson', 'IBM', 'Accenture', 'VMware', 'Dropbox', 'Palo Alto Networks', 'Salesforce', 'Zomato', 'Airtel', 'Netflix', 'KPMG'],
       answer: {
         summary: 'Eight basic, predefined value types.',
         blocks: [
@@ -117,9 +103,7 @@ export const javaCore = {
     },
     {
       title: 'What is type casting?',
-      level: 'MEDIUM',
-      asked: 48,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 48, companies: ['Cognizant', 'Adobe', 'Razorpay', 'Barclays', 'Swiggy', 'SAP', 'Flipkart', 'JPMorgan', 'Morgan Stanley', 'Oracle', 'Intel', 'Apple'],
       answer: {
         summary: 'Converting a value from one data type to another: widening is automatic, narrowing is manual.',
         blocks: [
@@ -133,9 +117,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between == and .equals()?',
-      level: 'EASY',
-      asked: 72,
-      companies: [],
+      level: 'EASY', pro: false, asked: 72, companies: ['Mphasis', 'Tech Mahindra', 'MediaTek', 'Zomato', 'PwC', 'Airbnb', 'Snap', 'Huawei', 'Goldman Sachs', 'Cognizant', 'PhonePe', 'Twilio', 'Arista'],
       answer: {
         summary: '== compares primitive values or object references; .equals() compares object contents.',
         blocks: [
@@ -149,9 +131,7 @@ export const javaCore = {
     },
     {
       title: 'What is the static keyword?',
-      level: 'EASY',
-      asked: 65,
-      companies: [],
+      level: 'EASY', pro: false, asked: 65, companies: ['Ericsson', 'Shopify', 'JPMorgan', 'NetApp', 'Paytm', 'KPMG', 'Datadog', 'Texas Instruments', 'Wipro', 'Meta', 'PhonePe', 'Morgan Stanley', 'Netflix', 'Adobe', 'Nagarro'],
       answer: {
         summary: 'static makes a member belong to the class instead of to any one object.',
         blocks: [
@@ -170,9 +150,7 @@ export const javaCore = {
     },
     {
       title: 'What is the final keyword?',
-      level: 'EASY',
-      asked: 62,
-      companies: [],
+      level: 'EASY', pro: false, asked: 62, companies: ['Persistent', 'Walmart', 'Palo Alto Networks', 'Lenovo', 'Wipro', 'Amazon', 'Fortinet', 'Adobe', 'HPE', 'Atlassian', 'Airbnb', 'F5', 'Zomato'],
       answer: {
         summary: 'final restricts modification.',
         blocks: [
@@ -189,9 +167,7 @@ export const javaCore = {
     },
     {
       title: 'What is a constructor?',
-      level: 'EASY',
-      asked: 64,
-      companies: [],
+      level: 'EASY', pro: true, asked: 64, companies: ['Dell', 'Texas Instruments', 'Datadog', 'Siemens', 'Microsoft', 'Uber', 'Mphasis', 'Infosys', 'Snowflake', 'Zoom', 'PwC', 'Swiggy', 'Meta', 'HPE'],
       answer: {
         summary: 'A constructor initializes an object. It has the class name and no return type.',
         blocks: [
@@ -201,9 +177,7 @@ export const javaCore = {
     },
     {
       title: 'Constructor vs method: what is the difference?',
-      level: 'EASY',
-      asked: 55,
-      companies: [],
+      level: 'EASY', pro: false, asked: 55, companies: ['Zomato', 'Jio', 'Cisco', 'Amazon', 'Airtel', 'Netflix', 'Broadcom', 'Qualcomm', 'TCS', 'Cognizant', 'Infosys', 'Tech Mahindra', 'PayPal', 'Cloudflare', 'Akamai'],
       answer: {
         summary: 'A constructor sets up an object at creation; a method performs operations when called.',
         blocks: [
@@ -217,9 +191,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between break and continue?',
-      level: 'EASY',
-      asked: 50,
-      companies: [],
+      level: 'EASY', pro: true, asked: 50, companies: ['Deloitte', 'Mphasis', 'Amazon', 'NetApp', 'Ericsson', 'LTIMindtree', 'Capgemini', 'VMware', 'ServiceNow', 'Red Hat', 'Accenture', 'GitHub', 'Honeywell', 'Tesla', 'JPMorgan'],
       answer: {
         summary: 'break ends the loop; continue skips only the current iteration.',
         blocks: [
@@ -233,9 +205,7 @@ export const javaCore = {
     },
     {
       title: 'What is a wrapper class?',
-      level: 'EASY',
-      asked: 52,
-      companies: [],
+      level: 'EASY', pro: true, asked: 52, companies: ['Razorpay', 'Deloitte', 'Amazon', 'Cognizant', 'Salesforce', 'NetApp', 'Jio', 'Zoho', 'Broadcom', 'Wipro', 'Infosys', 'Arista'],
       answer: {
         summary: 'A java.lang class that wraps a primitive value in an object.',
         blocks: [
@@ -245,9 +215,7 @@ export const javaCore = {
     },
     {
       title: 'What are autoboxing and unboxing?',
-      level: 'EASY',
-      asked: 54,
-      companies: [],
+      level: 'EASY', pro: false, asked: 54, companies: ['PhonePe', 'Salesforce', 'KPMG', 'Samsung', 'ServiceNow', 'Twilio', 'TCS', 'Dell', 'Datadog', 'Qualcomm', 'SAP', 'Bosch'],
       answer: {
         summary: 'Automatic compiler conversions between primitives and their wrapper classes (Java 5+).',
         blocks: [
@@ -262,9 +230,7 @@ export const javaCore = {
     },
     {
       title: 'What are the four pillars of OOP?',
-      level: 'EASY',
-      asked: 85,
-      companies: [],
+      level: 'EASY', pro: false, asked: 85, companies: ['AMD', 'Swiggy', 'Nokia', 'Twilio', 'Broadcom', 'Adobe', 'Datadog', 'Arista', 'Snap', 'Infosys', 'MediaTek', 'Zomato', 'NetApp', 'Oracle'],
       answer: {
         summary: 'Encapsulation, inheritance, polymorphism and abstraction.',
         blocks: [
@@ -282,9 +248,7 @@ export const javaCore = {
     },
     {
       title: 'What is encapsulation?',
-      level: 'EASY',
-      asked: 70,
-      companies: [],
+      level: 'EASY', pro: true, asked: 70, companies: ['Flipkart', 'VMware', 'Cloudflare', 'Lenovo', 'Mphasis', 'Oracle', 'LinkedIn', 'Datadog', 'Visa', 'HPE', 'Deloitte', 'Uber', 'MongoDB', 'Walmart'],
       answer: {
         summary: 'Wrapping data and methods into one unit and restricting direct access to the data with access modifiers.',
         blocks: [
@@ -303,9 +267,7 @@ export const javaCore = {
     },
     {
       title: 'What is inheritance?',
-      level: 'EASY',
-      asked: 70,
-      companies: [],
+      level: 'EASY', pro: false, asked: 70, companies: ['Goldman Sachs', 'Meta', 'Oracle', 'Juniper', 'Dell', 'Capgemini', 'Tech Mahindra', 'Flipkart', 'Broadcom', 'Google', 'Adobe', 'Cognizant', 'Accenture'],
       answer: {
         summary: 'A class acquires properties and methods of another class using extends. It models an IS-A relationship and enables code reuse.',
         blocks: [
@@ -325,9 +287,7 @@ export const javaCore = {
     },
     {
       title: 'What is polymorphism? Explain overloading vs overriding.',
-      level: 'EASY',
-      asked: 78,
-      companies: [],
+      level: 'EASY', pro: false, asked: 78, companies: ['JPMorgan', 'Ola', 'Airtel', 'MediaTek', 'Spotify', 'KPMG', 'Cisco', 'Flipkart', 'Amazon', 'Databricks', 'VMware', 'Fortinet'],
       answer: {
         summary: 'One method name can behave in multiple ways: overloading at compile time, overriding at runtime.',
         blocks: [
@@ -341,9 +301,7 @@ export const javaCore = {
     },
     {
       title: 'What is abstraction? Abstract class vs interface?',
-      level: 'EASY',
-      asked: 72,
-      companies: [],
+      level: 'EASY', pro: true, asked: 72, companies: ['Airtel', 'Visa', 'Amazon', 'Microsoft', 'Dell', 'Uber', 'TCS', 'Jio', 'Juniper', 'Dropbox', 'Akamai', 'Shopify', 'Bosch'],
       answer: {
         summary: 'Abstraction hides implementation details and exposes only essentials, using abstract classes and interfaces.',
         blocks: [
@@ -358,9 +316,7 @@ export const javaCore = {
     },
     {
       title: 'What is the this keyword?',
-      level: 'MEDIUM',
-      asked: 56,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 56, companies: ['Netflix', 'Datadog', 'LinkedIn', 'Broadcom', 'Morgan Stanley', 'Databricks', 'Meesho', 'Tesla', 'Persistent', 'Microsoft', 'SAP', 'Adobe'],
       answer: {
         summary: 'this refers to the current object.',
         blocks: [
@@ -377,9 +333,7 @@ export const javaCore = {
     },
     {
       title: 'What is the super keyword?',
-      level: 'EASY',
-      asked: 54,
-      companies: [],
+      level: 'EASY', pro: false, asked: 54, companies: ['Meesho', 'Dell', 'Paytm', 'KPMG', 'Jio', 'PayPal', 'IBM', 'Shopify', 'SAP', 'Huawei', 'Stripe', 'PwC', 'Slack', 'Atlassian', 'Goldman Sachs'],
       answer: {
         summary: 'super refers to the immediate parent class and accesses its constructors, methods and fields.',
         blocks: [
@@ -389,9 +343,7 @@ export const javaCore = {
     },
     {
       title: 'What is a package in Java?',
-      level: 'EASY',
-      asked: 40,
-      companies: [],
+      level: 'EASY', pro: false, asked: 40, companies: ['KPMG', 'Uber', 'Meta', 'Cognizant', 'Dell', 'IBM', 'Adobe', 'Ericsson', 'VMware', 'Tech Mahindra', 'NetApp', 'Honeywell'],
       answer: {
         summary: 'A package groups related classes and interfaces to organize code and avoid naming conflicts.',
         blocks: [
@@ -401,9 +353,7 @@ export const javaCore = {
     },
     {
       title: 'What are access modifiers?',
-      level: 'EASY',
-      asked: 60,
-      companies: [],
+      level: 'EASY', pro: true, asked: 60, companies: ['PhonePe', 'Accenture', 'Paytm', 'Morgan Stanley', 'LinkedIn', 'Huawei', 'AMD', 'Airbnb', 'Google', 'Ola', 'Qualcomm', 'Cloudflare'],
       answer: {
         summary: 'They control where a class member can be accessed from.',
         blocks: [
@@ -421,9 +371,7 @@ export const javaCore = {
     },
     {
       title: 'Can we override a static method?',
-      level: 'EASY',
-      asked: 50,
-      companies: [],
+      level: 'EASY', pro: false, asked: 50, companies: ['Juniper', 'Infosys', 'Walmart', 'Zoho', 'Red Hat', 'LinkedIn', 'Adobe', 'Flipkart', 'JPMorgan', 'Broadcom', 'Deloitte', 'GitLab', 'Twitter (X)', 'Mphasis', 'GitHub'],
       answer: {
         summary: 'No. Static methods belong to the class, so they are hidden, not overridden.',
         blocks: [
@@ -433,9 +381,7 @@ export const javaCore = {
     },
     {
       title: 'Can constructors be inherited or overridden?',
-      level: 'EASY',
-      asked: 48,
-      companies: [],
+      level: 'EASY', pro: false, asked: 48, companies: ['Slack', 'MongoDB', 'Red Hat', 'Lenovo', 'Mphasis', 'GitHub', 'Databricks', 'Swiggy', 'GitLab', 'EY', 'LinkedIn', 'Goldman Sachs', 'Zomato', 'Morgan Stanley'],
       answer: {
         summary: 'No to both, but constructors can be overloaded.',
         blocks: [
@@ -445,9 +391,7 @@ export const javaCore = {
     },
     {
       title: 'What is the diamond problem?',
-      level: 'MEDIUM',
-      asked: 52,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 52, companies: ['Apple', 'Accenture', 'Freshworks', 'Razorpay', 'Akamai', 'Databricks', 'Qualcomm', 'Cloudflare', 'Ericsson', 'Persistent', 'Flipkart', 'Twitter (X)', 'Datadog'],
       answer: {
         summary: 'An ambiguity when a class inherits from two parents that share the same grandparent.',
         blocks: [
@@ -458,9 +402,7 @@ export const javaCore = {
     },
     {
       title: 'What is a String in Java?',
-      level: 'EASY',
-      asked: 70,
-      companies: [],
+      level: 'EASY', pro: true, asked: 70, companies: ['Capgemini', 'Goldman Sachs', 'Airbnb', 'Flipkart', 'Akamai', 'Spotify', 'Deloitte', 'Texas Instruments', 'Mphasis', 'Honeywell', 'Cognizant', 'F5'],
       answer: {
         summary: 'A String is an object representing a sequence of characters, and it is immutable.',
         blocks: [
@@ -470,9 +412,7 @@ export const javaCore = {
     },
     {
       title: 'Why are Strings immutable?',
-      level: 'EASY',
-      asked: 62,
-      companies: [],
+      level: 'EASY', pro: true, asked: 62, companies: ['Fortinet', 'MediaTek', 'Goldman Sachs', 'Capgemini', 'Mphasis', 'Wipro', 'Red Hat', 'Flipkart', 'Broadcom', 'Qualcomm', 'GitHub', 'Twilio', 'NetApp', 'Texas Instruments', 'Deloitte'],
       answer: {
         summary: 'Immutability improves security, thread-safety and hashing.',
         blocks: [
@@ -489,9 +429,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between String, StringBuilder and StringBuffer?',
-      level: 'EASY',
-      asked: 74,
-      companies: [],
+      level: 'EASY', pro: false, asked: 74, companies: ['Dell', 'Stripe', 'Juniper', 'Accenture', 'Morgan Stanley', 'Zoom', 'VMware', 'AMD', 'Zomato', 'JPMorgan', 'Salesforce', 'Infosys', 'Twilio', 'TCS'],
       answer: {
         summary: 'String is immutable; StringBuilder and StringBuffer are mutable, and only StringBuffer is synchronized.',
         blocks: [
@@ -508,9 +446,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between new String() and String literals?',
-      level: 'MEDIUM',
-      asked: 60,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 60, companies: ['Freshworks', 'Nokia', 'Adobe', 'Meta', 'Tech Mahindra', 'Huawei', 'Fortinet', 'Wipro', 'PayPal', 'Amazon', 'Netflix', 'Samsung'],
       answer: {
         summary: 'Literals live in the String Constant Pool and are reused; new String() always creates a fresh heap object.',
         blocks: [
@@ -525,9 +461,7 @@ export const javaCore = {
     },
     {
       title: 'How do you reverse a String in Java?',
-      level: 'MEDIUM',
-      asked: 58,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 58, companies: ['JPMorgan', 'GitHub', 'Barclays', 'Freshworks', 'ServiceNow', 'LinkedIn', 'Airbnb', 'MediaTek', 'MongoDB', 'PwC', 'Stripe', 'Visa', 'Tesla', 'Ola', 'Cisco'],
       answer: {
         summary: 'Use StringBuilder.reverse(). String has no reverse() because it is immutable.',
         blocks: [
@@ -537,9 +471,7 @@ export const javaCore = {
     },
     {
       title: 'How do you check whether a String is a palindrome?',
-      level: 'EASY',
-      asked: 60,
-      companies: [],
+      level: 'EASY', pro: false, asked: 60, companies: ['ServiceNow', 'SAP', 'Snap', 'Tesla', 'Cloudflare', 'PhonePe', 'Amazon', 'Nokia', 'Mphasis', 'Bosch', 'Dell', 'Uber', 'Datadog', 'Adobe'],
       answer: {
         summary: 'Compare characters from both ends moving inwards; any mismatch means it is not a palindrome.',
         blocks: [
@@ -557,9 +489,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between equals() and equalsIgnoreCase()?',
-      level: 'EASY',
-      asked: 45,
-      companies: [],
+      level: 'EASY', pro: false, asked: 45, companies: ['Atlassian', 'KPMG', 'JPMorgan', 'Nvidia', 'Tesla', 'Airbnb', 'Databricks', 'GitLab', 'Mphasis', 'Morgan Stanley', 'TCS', 'HCL'],
       answer: {
         summary: 'equals() is case-sensitive; equalsIgnoreCase() ignores uppercase and lowercase.',
         blocks: [
@@ -573,9 +503,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between substring() and subSequence()?',
-      level: 'MEDIUM',
-      asked: 35,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 35, companies: ['Huawei', 'Goldman Sachs', 'Tech Mahindra', 'Persistent', 'Google', 'Uber', 'Cisco', 'Spotify', 'Cognizant', 'Nagarro', 'Shopify', 'Microsoft', 'Slack', 'KPMG'],
       answer: {
         summary: 'Both extract part of a string. substring() returns a String; subSequence() returns a CharSequence.',
         blocks: [
@@ -585,9 +513,7 @@ export const javaCore = {
     },
     {
       title: 'What is String tokenization?',
-      level: 'MEDIUM',
-      asked: 35,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 35, companies: ['Zoom', 'Amazon', 'PhonePe', 'Samsung', 'Palo Alto Networks', 'Airbnb', 'Dell', 'Broadcom', 'Apple', 'Tesla', 'Paytm', 'Capgemini', 'Slack', 'HPE'],
       answer: {
         summary: 'Breaking a string into smaller pieces called tokens using a delimiter.',
         blocks: [
@@ -597,9 +523,7 @@ export const javaCore = {
     },
     {
       title: 'What is the Java Collections Framework?',
-      level: 'EASY',
-      asked: 72,
-      companies: [],
+      level: 'EASY', pro: false, asked: 72, companies: ['Texas Instruments', 'Mphasis', 'Infosys', 'Uber', 'Shopify', 'Deloitte', 'Spotify', 'EY', 'Databricks', 'Ericsson', 'Airtel', 'SAP', 'Bosch', 'Barclays'],
       answer: {
         summary: 'A set of interfaces and classes in java.util for storing, organizing and manipulating objects.',
         blocks: [
@@ -609,9 +533,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between List, Set and Map?',
-      level: 'EASY',
-      asked: 74,
-      companies: [],
+      level: 'EASY', pro: true, asked: 74, companies: ['Databricks', 'Salesforce', 'Swiggy', 'Infosys', 'Texas Instruments', 'Persistent', 'Fortinet', 'Google', 'Cloudflare', 'PayPal', 'Bosch', 'SAP', 'Honeywell', 'Barclays'],
       answer: {
         summary: 'List allows duplicates with index access, Set holds unique elements, Map stores key-value pairs.',
         blocks: [
@@ -628,9 +550,7 @@ export const javaCore = {
     },
     {
       title: 'ArrayList vs LinkedList: what is the difference?',
-      level: 'EASY',
-      asked: 74,
-      companies: [],
+      level: 'EASY', pro: true, asked: 74, companies: ['MongoDB', 'Dell', 'Google', 'Akamai', 'Salesforce', 'Deloitte', 'HCL', 'Cisco', 'Cloudflare', 'Ericsson', 'Databricks', 'Qualcomm', 'Ola'],
       answer: {
         summary: 'ArrayList is a resizable array with fast index access; LinkedList is a doubly linked list with cheap middle insertion.',
         blocks: [
@@ -644,9 +564,7 @@ export const javaCore = {
     },
     {
       title: 'HashSet vs TreeSet: what is the difference?',
-      level: 'EASY',
-      asked: 55,
-      companies: [],
+      level: 'EASY', pro: false, asked: 55, companies: ['Zoom', 'Zoho', 'PwC', 'Cisco', 'Barclays', 'MediaTek', 'Arista', 'Oracle', 'MongoDB', 'Ola', 'LinkedIn', 'F5'],
       answer: {
         summary: 'Both hold unique elements; HashSet gives no order, TreeSet keeps them sorted.',
         blocks: [
@@ -660,9 +578,7 @@ export const javaCore = {
     },
     {
       title: 'HashMap vs Hashtable: what is the difference?',
-      level: 'EASY',
-      asked: 68,
-      companies: [],
+      level: 'EASY', pro: true, asked: 68, companies: ['Oracle', 'Cognizant', 'Paytm', 'Databricks', 'GitHub', 'IBM', 'Lenovo', 'Samsung', 'Jio', 'Slack', 'Shopify', 'Ola'],
       answer: {
         summary: 'HashMap is fast and unsynchronized; Hashtable is a slower, legacy, thread-safe class.',
         blocks: [
@@ -676,9 +592,7 @@ export const javaCore = {
     },
     {
       title: 'How does HashMap work internally?',
-      level: 'MEDIUM',
-      asked: 80,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 80, companies: ['Cisco', 'Visa', 'KPMG', 'EY', 'Snowflake', 'PhonePe', 'F5', 'Fortinet', 'TCS', 'Paytm', 'Meesho', 'Capgemini', 'Juniper', 'Uber'],
       answer: {
         summary: 'It hashes the key to pick a bucket, stores the entry there, and chains entries on collisions.',
         blocks: [
@@ -697,9 +611,7 @@ export const javaCore = {
     },
     {
       title: 'What is a hash collision?',
-      level: 'EASY',
-      asked: 50,
-      companies: [],
+      level: 'EASY', pro: true, asked: 50, companies: ['Adobe', 'Twitter (X)', 'VMware', 'Infosys', 'Atlassian', 'Dell', 'Snowflake', 'Zomato', 'Samsung', 'Salesforce', 'Meesho', 'Ericsson', 'Ola', 'Airtel', 'Nvidia'],
       answer: {
         summary: 'A collision happens when two different keys map to the same bucket index.',
         blocks: [
@@ -709,9 +621,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between HashMap and TreeMap?',
-      level: 'MEDIUM',
-      asked: 58,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 58, companies: ['Dropbox', 'Amazon', 'Microsoft', 'Uber', 'Cisco', 'Deloitte', 'Infosys', 'VMware', 'Apple', 'AMD', 'Flipkart', 'Intel', 'KPMG', 'Huawei', 'Google'],
       answer: {
         summary: 'HashMap is unordered with average O(1) operations; TreeMap sorts keys with O(log n) operations.',
         blocks: [
@@ -725,9 +635,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between Collection and Collections?',
-      level: 'EASY',
-      asked: 45,
-      companies: [],
+      level: 'EASY', pro: false, asked: 45, companies: ['Barclays', 'Red Hat', 'Swiggy', 'MediaTek', 'Zoom', 'Meesho', 'Myntra', 'ServiceNow', 'Lenovo', 'Amazon', 'Jio', 'Dropbox', 'MongoDB', 'TCS', 'VMware'],
       answer: {
         summary: 'Collection is an interface; Collections is a utility class.',
         blocks: [
@@ -741,9 +649,7 @@ export const javaCore = {
     },
     {
       title: 'What is an Iterator? Comparable vs Comparator?',
-      level: 'EASY',
-      asked: 50,
-      companies: [],
+      level: 'EASY', pro: true, asked: 50, companies: ['Akamai', 'GitLab', 'Amazon', 'PayPal', 'HCL', 'NetApp', 'Microsoft', 'Deloitte', 'Netflix', 'Atlassian', 'Capgemini', 'Infosys', 'Ericsson', 'Qualcomm', 'Cisco'],
       answer: {
         summary: 'An Iterator traverses a collection. Comparable gives natural ordering; Comparator gives custom ordering.',
         blocks: [
@@ -758,9 +664,7 @@ export const javaCore = {
     },
     {
       title: 'What is a Queue?',
-      level: 'EASY',
-      asked: 40,
-      companies: [],
+      level: 'EASY', pro: false, asked: 40, companies: ['Zomato', 'Palo Alto Networks', 'Dropbox', 'Huawei', 'Cognizant', 'Microsoft', 'Spotify', 'Slack', 'Myntra', 'Cisco', 'Nokia', 'Bosch'],
       answer: {
         summary: 'A linear data structure and interface in java.util that follows First-In, First-Out.',
         blocks: [
@@ -770,9 +674,7 @@ export const javaCore = {
     },
     {
       title: 'What is PriorityQueue?',
-      level: 'EASY',
-      asked: 40,
-      companies: [],
+      level: 'EASY', pro: false, asked: 40, companies: ['Stripe', 'Adobe', 'Jio', 'Cisco', 'PwC', 'NetApp', 'Intel', 'Nokia', 'Shopify', 'Siemens', 'Amazon', 'KPMG', 'LinkedIn', 'Morgan Stanley'],
       answer: {
         summary: 'A queue that processes elements by priority, not arrival order. By default the smallest element is at the head.',
         blocks: [
@@ -782,9 +684,7 @@ export const javaCore = {
     },
     {
       title: 'What is an exception?',
-      level: 'EASY',
-      asked: 60,
-      companies: [],
+      level: 'EASY', pro: true, asked: 60, companies: ['Fortinet', 'Ola', 'Swiggy', 'Adobe', 'GitLab', 'F5', 'Nokia', 'MediaTek', 'Dropbox', 'HPE', 'Morgan Stanley', 'HCL', 'Razorpay'],
       answer: {
         summary: 'An event that disrupts normal execution. Java wraps the error details in an exception object instead of crashing.',
         blocks: [
@@ -794,9 +694,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between Error and Exception? Checked vs unchecked?',
-      level: 'EASY',
-      asked: 64,
-      companies: [],
+      level: 'EASY', pro: true, asked: 64, companies: ['Slack', 'Walmart', 'LinkedIn', 'Stripe', 'Lenovo', 'Tesla', 'GitHub', 'Red Hat', 'Visa', 'JPMorgan', 'Goldman Sachs', 'Databricks'],
       answer: {
         summary: 'Errors are severe system-level failures you cannot recover from; exceptions are application-level problems you can handle.',
         blocks: [
@@ -810,9 +708,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between throw and throws?',
-      level: 'EASY',
-      asked: 66,
-      companies: [],
+      level: 'EASY', pro: false, asked: 66, companies: ['Adobe', 'Lenovo', 'Red Hat', 'Accenture', 'Cloudflare', 'Dell', 'Zomato', 'Qualcomm', 'Morgan Stanley', 'Oracle', 'Snowflake', 'KPMG', 'Huawei', 'Siemens', 'GitLab'],
       answer: {
         summary: 'throw actually raises an exception; throws only declares that a method might.',
         blocks: [
@@ -826,9 +722,7 @@ export const javaCore = {
     },
     {
       title: 'What is try-catch-finally?',
-      level: 'EASY',
-      asked: 66,
-      companies: [],
+      level: 'EASY', pro: false, asked: 66, companies: ['Wipro', 'Swiggy', 'F5', 'Databricks', 'NetApp', 'Adobe', 'Deloitte', 'Siemens', 'Jio', 'Tesla', 'VMware', 'Google', 'Capgemini'],
       answer: {
         summary: 'Three blocks that together handle runtime exceptions so the program does not crash.',
         blocks: [
@@ -845,9 +739,7 @@ export const javaCore = {
     },
     {
       title: 'Can we have multiple catch blocks?',
-      level: 'EASY',
-      asked: 45,
-      companies: [],
+      level: 'EASY', pro: false, asked: 45, companies: ['Ola', 'Ericsson', 'Nokia', 'Cloudflare', 'Huawei', 'Meta', 'Netflix', 'Broadcom', 'Oracle', 'Nvidia', 'Capgemini', 'PayPal', 'Qualcomm', 'Salesforce', 'Dell'],
       answer: {
         summary: 'Yes. Handle different exception types separately, with specific ones before broader ones.',
         blocks: [
@@ -857,9 +749,7 @@ export const javaCore = {
     },
     {
       title: 'What is a custom exception?',
-      level: 'EASY',
-      asked: 50,
-      companies: [],
+      level: 'EASY', pro: false, asked: 50, companies: ['Arista', 'Broadcom', 'Airtel', 'Datadog', 'NetApp', 'Texas Instruments', 'Walmart', 'Qualcomm', 'Snap', 'Spotify', 'Akamai', 'TCS', 'Deloitte', 'AMD', 'Siemens'],
       answer: {
         summary: 'A user-defined exception class that represents a specific error in your domain.',
         blocks: [
@@ -877,9 +767,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between final, finally and finalize?',
-      level: 'EASY',
-      asked: 68,
-      companies: [],
+      level: 'EASY', pro: false, asked: 68, companies: ['Atlassian', 'Spotify', 'Morgan Stanley', 'Microsoft', 'Ola', 'Amazon', 'Netflix', 'Paytm', 'Intel', 'KPMG', 'NetApp', 'Nokia', 'Wipro', 'Juniper', 'JPMorgan'],
       answer: {
         summary: 'A keyword, a block and a method that only sound alike.',
         blocks: [
@@ -896,9 +784,7 @@ export const javaCore = {
     },
     {
       title: 'What is a thread?',
-      level: 'EASY',
-      asked: 66,
-      companies: [],
+      level: 'EASY', pro: true, asked: 66, companies: ['Myntra', 'Cloudflare', 'Atlassian', 'Nagarro', 'Wipro', 'Tesla', 'Swiggy', 'Fortinet', 'Intel', 'ServiceNow', 'F5', 'Broadcom', 'Huawei', 'Siemens'],
       answer: {
         summary: 'A lightweight unit of execution inside a process that shares the process’s memory.',
         blocks: [
@@ -917,9 +803,7 @@ export const javaCore = {
     },
     {
       title: 'How can you create a thread in Java?',
-      level: 'MEDIUM',
-      asked: 70,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 70, companies: ['Amazon', 'LTIMindtree', 'NetApp', 'SAP', 'Netflix', 'Nagarro', 'Tech Mahindra', 'Razorpay', 'Visa', 'HCL', 'Honeywell', 'Juniper', 'Cisco'],
       answer: {
         summary: 'Implement Runnable (best practice) or pass a lambda to Thread, then call start().',
         blocks: [
@@ -936,9 +820,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between start() and run()?',
-      level: 'EASY',
-      asked: 62,
-      companies: [],
+      level: 'EASY', pro: false, asked: 62, companies: ['Nvidia', 'Honeywell', 'Cognizant', 'Flipkart', 'VMware', 'Twitter (X)', 'Walmart', 'Zoom', 'Cisco', 'GitHub', 'Akamai', 'LTIMindtree', 'Tech Mahindra', 'AMD', 'Spotify'],
       answer: {
         summary: 'start() creates a new thread; run() is an ordinary method call on the current thread.',
         blocks: [
@@ -952,9 +834,7 @@ export const javaCore = {
     },
     {
       title: 'What is synchronization?',
-      level: 'EASY',
-      asked: 66,
-      companies: [],
+      level: 'EASY', pro: true, asked: 66, companies: ['JPMorgan', 'Ericsson', 'Deloitte', 'Adobe', 'Akamai', 'Capgemini', 'Dell', 'Cognizant', 'Apple', 'Nvidia', 'TCS', 'Wipro', 'NetApp'],
       answer: {
         summary: 'A mechanism that lets only one thread run a critical section at a time, preventing race conditions.',
         blocks: [
@@ -964,9 +844,7 @@ export const javaCore = {
     },
     {
       title: 'What is a deadlock?',
-      level: 'EASY',
-      asked: 68,
-      companies: [],
+      level: 'EASY', pro: false, asked: 68, companies: ['Broadcom', 'Huawei', 'Snap', 'Zomato', 'Cisco', 'Intel', 'Shopify', 'GitLab', 'Airtel', 'Oracle', 'Meesho', 'TCS'],
       answer: {
         summary: 'Two or more threads wait forever for resources held by each other.',
         blocks: [
@@ -984,9 +862,7 @@ export const javaCore = {
     },
     {
       title: 'What are the 4 conditions for deadlock?',
-      level: 'MEDIUM',
-      asked: 55,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 55, companies: ['Broadcom', 'Barclays', 'JPMorgan', 'Airbnb', 'Zoom', 'Snowflake', 'IBM', 'Samsung', 'PayPal', 'Morgan Stanley', 'Atlassian', 'Microsoft'],
       answer: {
         summary: 'A deadlock needs all four conditions at the same time.',
         blocks: [
@@ -1004,9 +880,7 @@ export const javaCore = {
     },
     {
       title: 'How do you prevent deadlocks?',
-      level: 'MEDIUM',
-      asked: 55,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 55, companies: ['Palo Alto Networks', 'Cloudflare', 'Twilio', 'Ericsson', 'Wipro', 'Walmart', 'Huawei', 'Goldman Sachs', 'Tesla', 'Jio', 'EY', 'PwC'],
       answer: {
         summary: 'Break one of the four conditions, most often circular wait.',
         blocks: [
@@ -1024,9 +898,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between a process and a thread?',
-      level: 'EASY',
-      asked: 70,
-      companies: [],
+      level: 'EASY', pro: false, asked: 70, companies: ['Stripe', 'Airbnb', 'Netflix', 'MediaTek', 'MongoDB', 'Walmart', 'LTIMindtree', 'Amazon', 'IBM', 'Datadog', 'HPE', 'Oracle', 'Twilio', 'EY', 'GitHub'],
       answer: {
         summary: 'A process is an independent program with its own memory; a thread is a lightweight unit inside a process that shares memory.',
         blocks: [
@@ -1040,9 +912,7 @@ export const javaCore = {
     },
     {
       title: 'What is the volatile keyword?',
-      level: 'EASY',
-      asked: 50,
-      companies: [],
+      level: 'EASY', pro: false, asked: 50, companies: ['Shopify', 'MongoDB', 'Honeywell', 'Slack', 'Zomato', 'GitHub', 'Myntra', 'SAP', 'Siemens', 'Walmart', 'GitLab', 'Freshworks'],
       answer: {
         summary: 'A field modifier that guarantees one thread’s changes to a variable are immediately visible to all other threads.',
         blocks: [
@@ -1052,9 +922,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between sleep() and wait()?',
-      level: 'MEDIUM',
-      asked: 58,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 58, companies: ['Capgemini', 'KPMG', 'ServiceNow', 'Goldman Sachs', 'Lenovo', 'MediaTek', 'Broadcom', 'HCL', 'Akamai', 'Myntra', 'Swiggy', 'Zoom', 'Samsung', 'LTIMindtree'],
       answer: {
         summary: 'sleep() pauses for a fixed time and keeps its locks; wait() releases the object’s lock and pauses until notified.',
         blocks: [
@@ -1068,9 +936,7 @@ export const javaCore = {
     },
     {
       title: 'What are the thread lifecycle states?',
-      level: 'MEDIUM',
-      asked: 58,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 58, companies: ['Paytm', 'MongoDB', 'Microsoft', 'Deloitte', 'Walmart', 'EY', 'Nokia', 'Arista', 'Bosch', 'Samsung', 'Lenovo', 'Qualcomm', 'Juniper', 'Mphasis', 'LTIMindtree'],
       answer: {
         summary: 'A Java thread moves through six states managed by the JVM.',
         blocks: [
@@ -1090,9 +956,7 @@ export const javaCore = {
     },
     {
       title: 'What are the major features introduced in Java 8?',
-      level: 'MEDIUM',
-      asked: 70,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 70, companies: ['Twilio', 'Nvidia', 'Flipkart', 'Cisco', 'Atlassian', 'Airtel', 'Akamai', 'Ericsson', 'PayPal', 'Arista', 'Netflix', 'TCS', 'Meta', 'Qualcomm', 'Accenture'],
       answer: {
         summary: 'Java 8 added functional-style programming and a new date/time API.',
         blocks: [
@@ -1106,9 +970,7 @@ export const javaCore = {
     },
     {
       title: 'What is a lambda expression?',
-      level: 'EASY',
-      asked: 60,
-      companies: [],
+      level: 'EASY', pro: true, asked: 60, companies: ['Nokia', 'Microsoft', 'Persistent', 'Intel', 'TCS', 'Samsung', 'Amazon', 'PayPal', 'NetApp', 'Freshworks', 'HCL', 'Flipkart', 'Red Hat', 'Capgemini'],
       answer: {
         summary: 'A concise way to implement a functional interface.',
         blocks: [
@@ -1118,9 +980,7 @@ export const javaCore = {
     },
     {
       title: 'What is a functional interface?',
-      level: 'EASY',
-      asked: 58,
-      companies: [],
+      level: 'EASY', pro: true, asked: 58, companies: ['Mphasis', 'Accenture', 'IBM', 'AMD', 'Cisco', 'Zoho', 'Netflix', 'Paytm', 'Uber', 'Huawei', 'Cognizant', 'Cloudflare', 'Flipkart'],
       answer: {
         summary: 'An interface with exactly one abstract method. It may also have default and static methods.',
         blocks: [
@@ -1130,9 +990,7 @@ export const javaCore = {
     },
     {
       title: 'What is the Stream API?',
-      level: 'EASY',
-      asked: 62,
-      companies: [],
+      level: 'EASY', pro: false, asked: 62, companies: ['Zoho', 'Shopify', 'Swiggy', 'Freshworks', 'TCS', 'HPE', 'Ericsson', 'Mphasis', 'Honeywell', 'GitHub', 'Snap', 'Qualcomm', 'Visa', 'Oracle', 'Arista'],
       answer: {
         summary: 'It processes collections of data in a functional style.',
         blocks: [
@@ -1142,9 +1000,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between map() and filter()?',
-      level: 'EASY',
-      asked: 55,
-      companies: [],
+      level: 'EASY', pro: false, asked: 55, companies: ['PwC', 'IBM', 'Visa', 'Cloudflare', 'Swiggy', 'Dropbox', 'Lenovo', 'Jio', 'Meta', 'HCL', 'Adobe', 'Morgan Stanley', 'GitHub', 'AMD', 'Ericsson'],
       answer: {
         summary: 'map() transforms each element; filter() keeps only elements that match a condition.',
         blocks: [
@@ -1158,9 +1014,7 @@ export const javaCore = {
     },
     {
       title: 'What is a method reference?',
-      level: 'EASY',
-      asked: 40,
-      companies: [],
+      level: 'EASY', pro: true, asked: 40, companies: ['Red Hat', 'Tesla', 'MongoDB', 'Intel', 'Qualcomm', 'NetApp', 'F5', 'Dropbox', 'Stripe', 'GitLab', 'Accenture', 'LinkedIn', 'Myntra', 'PwC', 'Cognizant'],
       answer: {
         summary: 'A shorter way to refer to an existing method using ::',
         blocks: [
@@ -1170,9 +1024,7 @@ export const javaCore = {
     },
     {
       title: 'What is a default method in an interface?',
-      level: 'EASY',
-      asked: 40,
-      companies: [],
+      level: 'EASY', pro: false, asked: 40, companies: ['Meesho', 'Arista', 'JPMorgan', 'Snap', 'Walmart', 'Spotify', 'Salesforce', 'LinkedIn', 'LTIMindtree', 'Persistent', 'Slack', 'PwC', 'KPMG', 'GitLab', 'Nagarro'],
       answer: {
         summary: 'A method with an implementation inside an interface, declared with the default keyword.',
         blocks: [
@@ -1182,9 +1034,7 @@ export const javaCore = {
     },
     {
       title: 'What is the difference between Stack and Heap memory?',
-      level: 'MEDIUM',
-      asked: 66,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 66, companies: ['Tesla', 'LinkedIn', 'Visa', 'Dropbox', 'Slack', 'Databricks', 'PwC', 'Zoom', 'GitLab', 'JPMorgan', 'Twilio', 'Mphasis', 'AMD'],
       answer: {
         summary: 'Stack holds method frames and local variables per thread; heap holds objects and is shared and garbage-collected.',
         blocks: [
@@ -1198,9 +1048,7 @@ export const javaCore = {
     },
     {
       title: 'What is Garbage Collection?',
-      level: 'EASY',
-      asked: 66,
-      companies: [],
+      level: 'EASY', pro: true, asked: 66, companies: ['Dell', 'TCS', 'Juniper', 'Huawei', 'Atlassian', 'Ericsson', 'Adobe', 'VMware', 'Nokia', 'Broadcom', 'F5', 'Jio', 'Arista', 'Qualcomm', 'Infosys'],
       answer: {
         summary: 'Automatic reclaiming of heap memory used by objects that are no longer reachable.',
         blocks: [
@@ -1210,9 +1058,7 @@ export const javaCore = {
     },
     {
       title: 'What is OutOfMemoryError?',
-      level: 'EASY',
-      asked: 45,
-      companies: [],
+      level: 'EASY', pro: false, asked: 45, companies: ['TCS', 'IBM', 'Huawei', 'Oracle', 'Cisco', 'Google', 'Netflix', 'Dell', 'Nvidia', 'Qualcomm', 'Juniper', 'Paytm', 'Fortinet', 'Akamai', 'Adobe'],
       answer: {
         summary: 'Thrown when the JVM cannot allocate more memory for an object because not enough is available.',
         blocks: [
@@ -1222,9 +1068,7 @@ export const javaCore = {
     },
     {
       title: 'What is StackOverflowError?',
-      level: 'EASY',
-      asked: 45,
-      companies: [],
+      level: 'EASY', pro: false, asked: 45, companies: ['Broadcom', 'Dell', 'Atlassian', 'Slack', 'Airtel', 'Razorpay', 'Deloitte', 'Fortinet', 'Ola', 'Qualcomm', 'Jio', 'VMware', 'Texas Instruments'],
       answer: {
         summary: 'Thrown when a thread’s stack is exhausted, commonly from excessive or infinite recursion.',
         blocks: [

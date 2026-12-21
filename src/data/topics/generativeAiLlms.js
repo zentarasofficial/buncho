@@ -5,7 +5,7 @@ export const generativeAiLlms = {
   questions: [
     {
       title: 'What is a large language model, and how does it generate text?',
-      level: 'EASY', asked: 85, companies: [],
+      level: 'EASY', asked: 85, companies: ['ServiceNow', 'Cisco', 'Accenture', 'AMD', 'Google', 'Intel', 'IBM', 'Tech Mahindra', 'Cognizant', 'Arista', 'Snap', 'Zoho', 'Myntra'],
       answer: {
         summary: 'A transformer trained on huge text to predict the next token; generation repeats that prediction autoregressively.',
         blocks: [
@@ -20,7 +20,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What is tokenization, and how does byte-pair encoding (BPE) work?',
-      level: 'MEDIUM', asked: 70, companies: [],
+      level: 'MEDIUM', asked: 70, companies: ['Snowflake', 'IBM', 'Meta', 'Flipkart', 'Google', 'Atlassian', 'Microsoft', 'Deloitte', 'NetApp', 'Nokia', 'Myntra', 'MediaTek', 'Swiggy', 'Zomato'],
       answer: {
         summary: 'Text is split into subword tokens mapped to integer IDs; BPE builds the vocabulary by merging frequent pairs.',
         blocks: [
@@ -35,7 +35,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'Why do LLMs struggle with counting letters or exact arithmetic?',
-      level: 'MEDIUM', asked: 66, companies: [],
+      level: 'MEDIUM', asked: 66, companies: ['Intel', 'Airbnb', 'Infosys', 'TCS', 'Visa', 'Wipro', 'HCL', 'Google', 'Cognizant', 'Razorpay', 'Flipkart', 'Mphasis', 'Adobe', 'Shopify', 'Spotify'],
       answer: {
         summary: 'Models see tokens, not characters, and learn arithmetic statistically rather than computing it.',
         blocks: [
@@ -47,7 +47,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What are temperature, top-k and top-p sampling, and how do you choose them?',
-      level: 'MEDIUM', asked: 78, companies: [],
+      level: 'MEDIUM', asked: 78, companies: ['Databricks', 'PwC', 'PhonePe', 'SAP', 'Twitter (X)', 'Twilio', 'Tesla', 'MongoDB', 'Nagarro', 'GitLab', 'Honeywell', 'Spotify', 'Airbnb', 'GitHub'],
       answer: {
         summary: 'Three controls over randomness; tune one at a time.',
         blocks: [
@@ -62,7 +62,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What are greedy decoding, beam search and sampling?',
-      level: 'EASY', asked: 52, companies: [],
+      level: 'EASY', asked: 52, companies: ['Lenovo', 'Goldman Sachs', 'Siemens', 'Dell', 'Fortinet', 'Juniper', 'PayPal', 'JPMorgan', 'Intel', 'Persistent', 'Uber', 'Databricks'],
       answer: {
         summary: 'Three ways to turn probabilities into text, trading determinism against diversity.',
         blocks: [
@@ -76,7 +76,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What is a context window, and what happens when you exceed it?',
-      level: 'MEDIUM', asked: 74, companies: [],
+      level: 'MEDIUM', asked: 74, companies: ['Stripe', 'Juniper', 'PwC', 'Spotify', 'Persistent', 'Amazon', 'Lenovo', 'Dropbox', 'EY', 'Nokia', 'Texas Instruments', 'Morgan Stanley', 'NetApp'],
       answer: {
         summary: 'The maximum tokens (prompt plus output) the model can process at once. Exceeding it errors or silently truncates.',
         blocks: [
@@ -90,7 +90,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What is the difference between pretraining, fine-tuning and in-context learning?',
-      level: 'EASY', asked: 72, companies: [],
+      level: 'EASY', asked: 72, companies: ['ServiceNow', 'Salesforce', 'Google', 'Accenture', 'KPMG', 'Ola', 'HCL', 'Atlassian', 'Amazon', 'Morgan Stanley', 'Honeywell', 'Twitter (X)', 'Airtel', 'MediaTek'],
       answer: {
         summary: 'Weights learned broadly, weights adapted narrowly, or no weight change at all.',
         blocks: [
@@ -105,7 +105,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What causes hallucinations in LLMs, and how do you reduce them?',
-      level: 'MEDIUM', asked: 88, companies: [],
+      level: 'MEDIUM', asked: 88, companies: ['Palo Alto Networks', 'ServiceNow', 'Deloitte', 'Ericsson', 'Fortinet', 'Salesforce', 'AMD', 'Infosys', 'Oracle', 'Airtel', 'Nvidia', 'Uber', 'Tech Mahindra'],
       answer: {
         summary: 'Models optimize for plausible continuations, not truth. Ground, constrain and verify.',
         blocks: [
@@ -120,7 +120,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What are embeddings, and how are they used in LLM applications?',
-      level: 'EASY', asked: 69, companies: [],
+      level: 'EASY', asked: 69, companies: ['Goldman Sachs', 'LTIMindtree', 'Airtel', 'Palo Alto Networks', 'Twilio', 'MongoDB', 'Texas Instruments', 'SAP', 'Google', 'Nvidia', 'PayPal', 'Cisco'],
       answer: {
         summary: 'Dense vectors where semantically similar texts land close together.',
         blocks: [
@@ -134,7 +134,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What are scaling laws, and what does it mean to overtrain a model?',
-      level: 'HARD', pro: true, asked: 55, companies: [],
+      level: 'HARD', pro: true, asked: 55, companies: ['Dell', 'Airbnb', 'Cisco', 'Datadog', 'Morgan Stanley', 'Snowflake', 'HPE', 'AMD', 'Bosch', 'Siemens', 'Mphasis', 'Snap'],
       answer: {
         summary: 'Loss falls predictably with size, data and compute. Modern models deliberately train past the compute-optimal point.',
         blocks: [
@@ -146,7 +146,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What is a mixture-of-experts (MoE) model?',
-      level: 'MEDIUM', asked: 61, companies: [],
+      level: 'MEDIUM', asked: 61, companies: ['Lenovo', 'Freshworks', 'JPMorgan', 'KPMG', 'SAP', 'Airbnb', 'Persistent', 'PhonePe', 'GitHub', 'Swiggy', 'GitLab', 'Meesho', 'Flipkart', 'Dropbox', 'Arista'],
       answer: {
         summary: 'Many expert feed-forward networks per layer, with a router sending each token to only a few.',
         blocks: [
@@ -158,7 +158,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What are the trade-offs between open-weight and closed (API) models?',
-      level: 'EASY', asked: 64, companies: [],
+      level: 'EASY', asked: 64, companies: ['ServiceNow', 'Myntra', 'Apple', 'Lenovo', 'Infosys', 'Databricks', 'SAP', 'Samsung', 'PwC', 'Bosch', 'Meta', 'Mphasis'],
       answer: {
         summary: 'Closed gives quality and ease; open gives control and predictable cost at scale.',
         blocks: [
@@ -171,7 +171,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'How do diffusion models and multimodal models work at a high level?',
-      level: 'MEDIUM', asked: 51, companies: [],
+      level: 'MEDIUM', asked: 51, companies: ['Fortinet', 'Freshworks', 'Google', 'Zoom', 'IBM', 'Meta', 'Honeywell', 'NetApp', 'KPMG', 'Atlassian', 'Datadog', 'Accenture', 'Walmart', 'VMware', 'Ola'],
       answer: {
         summary: 'Diffusion denoises step by step; multimodal LLMs feed encoded images or audio into the language model with text tokens.',
         blocks: [
@@ -185,7 +185,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What prompt engineering techniques work best in production?',
-      level: 'MEDIUM', asked: 82, companies: [],
+      level: 'MEDIUM', asked: 82, companies: ['Cloudflare', 'Uber', 'IBM', 'Twitter (X)', 'Lenovo', 'Honeywell', 'Atlassian', 'MongoDB', 'Amazon', 'Databricks', 'Morgan Stanley', 'Nokia', 'Netflix'],
       answer: {
         summary: 'Be explicit, show examples, separate instructions from data, and test prompts like code.',
         blocks: [
@@ -201,7 +201,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What is the difference between zero-shot, few-shot and chain-of-thought prompting?',
-      level: 'EASY', asked: 77, companies: [],
+      level: 'EASY', asked: 77, companies: ['Infosys', 'Cognizant', 'Snap', 'Jio', 'Zomato', 'Siemens', 'Freshworks', 'Wipro', 'PayPal', 'Ericsson', 'F5', 'Broadcom', 'Apple', 'LTIMindtree', 'GitHub'],
       answer: {
         summary: 'No examples, a few examples, or step-by-step reasoning.',
         blocks: [
@@ -216,7 +216,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'Your chain-of-thought prompting is not improving accuracy. What do you check?',
-      level: 'HARD', pro: true, asked: 49, companies: [],
+      level: 'HARD', pro: true, asked: 49, companies: ['MongoDB', 'Zoom', 'Siemens', 'IBM', 'Amazon', 'EY', 'Flipkart', 'Microsoft', 'MediaTek', 'Tesla', 'Goldman Sachs', 'Uber'],
       answer: {
         summary: 'Check whether the task needs reasoning, whether the model is capable, and whether the real problem is knowledge or retrieval.',
         blocks: [
@@ -231,7 +231,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'How do you get reliable structured output from an LLM?',
-      level: 'MEDIUM', asked: 75, companies: [],
+      level: 'MEDIUM', asked: 75, companies: ['Dell', 'HCL', 'Juniper', 'Qualcomm', 'Amazon', 'Huawei', 'Airtel', 'Jio', 'IBM', 'Cisco', 'Atlassian', 'VMware', 'Deloitte', 'Zoho'],
       answer: {
         summary: 'Constrain generation, validate every response and retry with the error.',
         blocks: [
@@ -246,7 +246,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'How do you optimize prompts for cost and latency?',
-      level: 'MEDIUM', asked: 58, companies: [],
+      level: 'MEDIUM', asked: 58, companies: ['Bosch', 'Tesla', 'Zoom', 'KPMG', 'Oracle', 'Arista', 'F5', 'Airtel', 'Zomato', 'Salesforce', 'Swiggy', 'Uber', 'Microsoft', 'Siemens', 'Nvidia'],
       answer: {
         summary: 'Send fewer tokens, cache repeated work and route to the smallest capable model.',
         blocks: [
@@ -261,7 +261,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'Explain the architecture of a RAG system and its key components.',
-      level: 'MEDIUM', asked: 90, companies: [],
+      level: 'MEDIUM', asked: 90, companies: ['Myntra', 'Barclays', 'Salesforce', 'Nvidia', 'Mphasis', 'Dropbox', 'Shopify', 'Ericsson', 'AMD', 'Nokia', 'SAP', 'MongoDB'],
       answer: {
         summary: 'Index documents, retrieve relevant chunks, and generate a grounded answer.',
         blocks: [
@@ -276,7 +276,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'When would you choose RAG, fine-tuning or long-context prompting?',
-      level: 'MEDIUM', asked: 83, companies: [],
+      level: 'MEDIUM', asked: 83, companies: ['Microsoft', 'Snowflake', 'Nagarro', 'Morgan Stanley', 'Nokia', 'Bosch', 'JPMorgan', 'Visa', 'Paytm', 'Cloudflare', 'Honeywell', 'Amazon', 'Airtel', 'Huawei'],
       answer: {
         summary: 'RAG for knowledge, fine-tuning for behaviour, long context for small one-off document sets.',
         blocks: [
@@ -291,7 +291,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'How do you choose an embedding model and a vector database?',
-      level: 'MEDIUM', asked: 67, companies: [],
+      level: 'MEDIUM', asked: 67, companies: ['Amazon', 'Lenovo', 'Snap', 'MediaTek', 'Huawei', 'Databricks', 'Intel', 'Ola', 'VMware', 'Oracle', 'Spotify', 'Adobe'],
       answer: {
         summary: 'Benchmark on your own queries and pick infrastructure for scale, filtering and operations.',
         blocks: [
@@ -306,7 +306,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What are hybrid search and reranking, and why do they help?',
-      level: 'MEDIUM', asked: 71, companies: [],
+      level: 'MEDIUM', asked: 71, companies: ['Dropbox', 'Capgemini', 'Adobe', 'Samsung', 'Arista', 'Salesforce', 'Qualcomm', 'ServiceNow', 'Akamai', 'VMware', 'Airbnb', 'EY'],
       answer: {
         summary: 'Hybrid merges keyword and vector search; a reranker rescoring top candidates boosts precision.',
         blocks: [
@@ -321,7 +321,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What advanced RAG techniques do you know?',
-      level: 'HARD', pro: true, asked: 63, companies: [],
+      level: 'HARD', pro: true, asked: 63, companies: ['Texas Instruments', 'Salesforce', 'Wipro', 'Deloitte', 'Ola', 'Cloudflare', 'F5', 'ServiceNow', 'JPMorgan', 'NetApp', 'VMware', 'MongoDB', 'Nagarro', 'Juniper', 'Flipkart'],
       answer: {
         summary: 'Smarter queries, smarter chunks, self-correcting retrieval and graph-based context.',
         blocks: [
@@ -336,7 +336,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'How do you evaluate a RAG system?',
-      level: 'HARD', pro: true, asked: 80, companies: [],
+      level: 'HARD', pro: true, asked: 80, companies: ['Snap', 'Ericsson', 'Intel', 'Deloitte', 'AMD', 'PayPal', 'Jio', 'F5', 'Myntra', 'LinkedIn', 'Huawei', 'Uber', 'Capgemini', 'Spotify', 'Goldman Sachs'],
       answer: {
         summary: 'Evaluate retrieval and generation separately so you know which stage fails.',
         blocks: [
@@ -349,7 +349,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'Your AI system works in English but fails in other languages. How do you fix it?',
-      level: 'MEDIUM', asked: 46, companies: [],
+      level: 'MEDIUM', asked: 46, companies: ['Amazon', 'Ericsson', 'Myntra', 'Goldman Sachs', 'Airbnb', 'Nvidia', 'Zoom', 'Jio', 'Lenovo', 'Tesla', 'Zomato', 'KPMG', 'NetApp', 'TCS', 'Texas Instruments'],
       answer: {
         summary: 'Use multilingual embeddings, check tokenization and evaluate per language.',
         blocks: [
@@ -364,7 +364,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'How do you handle messy documents such as PDFs with tables, scans and images in RAG?',
-      level: 'MEDIUM', asked: 59, companies: [],
+      level: 'MEDIUM', asked: 59, companies: ['Broadcom', 'F5', 'Mphasis', 'Akamai', 'Nvidia', 'Airtel', 'Meta', 'Paytm', 'KPMG', 'Atlassian', 'Visa', 'Adobe', 'Microsoft'],
       answer: {
         summary: 'Layout-aware parsing and OCR, intact tables, described figures, and quality checks, because bad parsing silently ruins retrieval.',
         blocks: [
@@ -378,7 +378,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'When should you fine-tune an LLM instead of prompting it, and what is the difference between full and parameter-efficient fine-tuning?',
-      level: 'MEDIUM', asked: 79, companies: [],
+      level: 'MEDIUM', asked: 79, companies: ['PwC', 'Deloitte', 'Ericsson', 'Wipro', 'Uber', 'AMD', 'Airtel', 'Jio', 'Microsoft', 'Meesho', 'ServiceNow', 'Twitter (X)', 'SAP', 'Shopify'],
       answer: {
         summary: 'Fine-tune when prompting and retrieval are not enough; prefer PEFT for cost and flexibility.',
         blocks: [
@@ -394,7 +394,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'How does LoRA work, and what is QLoRA?',
-      level: 'HARD', pro: true, asked: 86, companies: [],
+      level: 'HARD', pro: true, asked: 86, companies: ['Airtel', 'Paytm', 'HPE', 'Morgan Stanley', 'Nagarro', 'JPMorgan', 'Stripe', 'SAP', 'ServiceNow', 'MediaTek', 'Amazon', 'Zomato'],
       answer: {
         summary: 'LoRA learns a low-rank update on frozen weights; QLoRA does it on a 4-bit quantized base.',
         blocks: [
@@ -410,7 +410,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'How much data do you need for supervised fine-tuning, and what matters most?',
-      level: 'EASY', asked: 60, companies: [],
+      level: 'EASY', asked: 60, companies: ['Cisco', 'Zoho', 'HCL', 'Netflix', 'PayPal', 'Zomato', 'Juniper', 'Apple', 'IBM', 'MediaTek', 'Swiggy', 'Ericsson', 'GitLab', 'Shopify', 'Wipro'],
       answer: {
         summary: 'Quality and diversity matter more than quantity.',
         blocks: [
@@ -424,7 +424,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What is RLHF, and what are its stages?',
-      level: 'HARD', pro: true, asked: 84, companies: [],
+      level: 'HARD', pro: true, asked: 84, companies: ['Wipro', 'Razorpay', 'Zoom', 'PayPal', 'Myntra', 'Persistent', 'Morgan Stanley', 'Datadog', 'Fortinet', 'GitHub', 'Ola', 'Oracle', 'Amazon'],
       answer: {
         summary: 'SFT, then a reward model from human rankings, then PPO against that reward with a KL penalty.',
         blocks: [
@@ -439,7 +439,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What is DPO, and how does it differ from RLHF with PPO?',
-      level: 'HARD', pro: true, asked: 78, companies: [],
+      level: 'HARD', pro: true, asked: 78, companies: ['Amazon', 'Ericsson', 'Akamai', 'Juniper', 'AMD', 'Microsoft', 'Qualcomm', 'Flipkart', 'Infosys', 'Netflix', 'Tech Mahindra', 'Cisco', 'Zoho'],
       answer: {
         summary: 'DPO trains directly on preference pairs with a classification-style loss, no reward model and no RL loop.',
         blocks: [
@@ -452,7 +452,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'Your fine-tuned model got worse at other tasks. What happened, and how do you prevent it?',
-      level: 'MEDIUM', asked: 65, companies: [],
+      level: 'MEDIUM', asked: 65, companies: ['JPMorgan', 'Visa', 'Huawei', 'Nvidia', 'Razorpay', 'Capgemini', 'Deloitte', 'Texas Instruments', 'Meesho', 'Zomato', 'PhonePe', 'Arista', 'Flipkart'],
       answer: {
         summary: 'Catastrophic forgetting: updating toward new data erased some prior knowledge.',
         blocks: [
@@ -466,7 +466,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'How do you avoid overfitting during fine-tuning?',
-      level: 'EASY', asked: 57, companies: [],
+      level: 'EASY', asked: 57, companies: ['Tech Mahindra', 'SAP', 'LTIMindtree', 'GitLab', 'Amazon', 'Myntra', 'PwC', 'Ericsson', 'Twitter (X)', 'Wipro', 'Microsoft', 'Tesla', 'Siemens', 'HCL'],
       answer: {
         summary: 'Watch validation loss and keep training light.',
         blocks: [
@@ -480,7 +480,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What is model distillation?',
-      level: 'EASY', asked: 54, companies: [],
+      level: 'EASY', asked: 54, companies: ['Infosys', 'Juniper', 'Nokia', 'Huawei', 'AMD', 'Akamai', 'Oracle', 'Amazon', 'Salesforce', 'Meta', 'IBM', 'Stripe', 'Microsoft', 'Flipkart'],
       answer: {
         summary: 'A smaller student imitates a larger teacher, giving much of its quality at a fraction of latency and cost.',
         blocks: [
@@ -494,7 +494,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What is perplexity, and what are its limits?',
-      level: 'MEDIUM', asked: 48, companies: [],
+      level: 'MEDIUM', asked: 48, companies: ['GitLab', 'Freshworks', 'Mphasis', 'Airbnb', 'SAP', 'F5', 'Bosch', 'AMD', 'Goldman Sachs', 'Razorpay', 'Cloudflare', 'Cisco', 'Siemens', 'Tesla'],
       answer: {
         summary: 'Exponential of the average negative log-likelihood per token; lower is better.',
         blocks: [
@@ -506,7 +506,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'How do you evaluate an LLM on open-ended generation tasks?',
-      level: 'HARD', pro: true, asked: 73, companies: [],
+      level: 'HARD', pro: true, asked: 73, companies: ['SAP', 'Mphasis', 'Honeywell', 'ServiceNow', 'Siemens', 'EY', 'Databricks', 'Amazon', 'Huawei', 'NetApp', 'Broadcom', 'Accenture', 'Intel', 'Airtel'],
       answer: {
         summary: 'Combine programmatic checks, rubric-based LLM judges, human review and a custom eval set; treat public benchmarks as rough signals.',
         blocks: [
@@ -521,7 +521,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What are the biases of LLM-as-judge evaluation, and how do you mitigate them?',
-      level: 'HARD', pro: true, asked: 56, companies: [],
+      level: 'HARD', pro: true, asked: 56, companies: ['ServiceNow', 'Airtel', 'Adobe', 'Amazon', 'Nokia', 'Salesforce', 'PayPal', 'Akamai', 'Intel', 'Paytm', 'Atlassian', 'LTIMindtree', 'Huawei', 'TCS'],
       answer: {
         summary: 'Position, verbosity and self-preference bias, plus rubric sensitivity.',
         blocks: [
@@ -533,7 +533,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'How would you build an evaluation set for an LLM product from scratch?',
-      level: 'MEDIUM', asked: 68, companies: [],
+      level: 'MEDIUM', asked: 68, companies: ['Goldman Sachs', 'Spotify', 'Lenovo', 'Zoho', 'MongoDB', 'Nvidia', 'HCL', 'Dropbox', 'ServiceNow', 'LTIMindtree', 'Google', 'Apple'],
       answer: {
         summary: 'Collect realistic inputs, define success criteria per case, start small and grow with production failures.',
         blocks: [
@@ -548,7 +548,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What is an AI agent, and how is it different from a chatbot or a fixed workflow?',
-      level: 'EASY', asked: 87, companies: [],
+      level: 'EASY', asked: 87, companies: ['Mphasis', 'Accenture', 'Capgemini', 'Nvidia', 'Uber', 'Broadcom', 'Microsoft', 'Akamai', 'Jio', 'Amazon', 'Palo Alto Networks', 'Meta'],
       answer: {
         summary: 'An agent uses an LLM to decide its own next steps in a loop; a chatbot responds, a workflow follows coded steps.',
         blocks: [
@@ -562,7 +562,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'How does tool (function) calling work under the hood?',
-      level: 'MEDIUM', asked: 81, companies: [],
+      level: 'MEDIUM', asked: 81, companies: ['Cisco', 'Intel', 'Accenture', 'GitHub', 'Fortinet', 'VMware', 'Broadcom', 'AMD', 'Capgemini', 'Mphasis', 'Cognizant', 'Netflix'],
       answer: {
         summary: 'The model sees tool descriptions and returns a structured call; your application does the executing.',
         blocks: [
@@ -578,7 +578,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'A tool call fails. What should the agent see?',
-      level: 'MEDIUM', asked: 52, companies: [],
+      level: 'MEDIUM', asked: 52, companies: ['LinkedIn', 'Arista', 'Amazon', 'Airtel', 'Red Hat', 'Deloitte', 'Texas Instruments', 'JPMorgan', 'AMD', 'Microsoft', 'Adobe', 'Stripe', 'Persistent', 'Broadcom', 'PhonePe'],
       answer: {
         summary: 'A clear, actionable error as the tool result, not a crashed loop or raw stack trace.',
         blocks: [
@@ -591,7 +591,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What is the Model Context Protocol (MCP), and when would you use it instead of native function calling?',
-      level: 'MEDIUM', asked: 76, companies: [],
+      level: 'MEDIUM', asked: 76, companies: ['Adobe', 'LinkedIn', 'Morgan Stanley', 'Meesho', 'Google', 'Airtel', 'Salesforce', 'Meta', 'MediaTek', 'Accenture', 'Arista', 'Akamai', 'PayPal', 'Netflix', 'F5'],
       answer: {
         summary: 'MCP is a standard for exposing tools, resources and prompts from servers to any compatible client.',
         blocks: [
@@ -604,7 +604,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'When would you use multiple agents instead of one?',
-      level: 'MEDIUM', asked: 66, companies: [],
+      level: 'MEDIUM', asked: 66, companies: ['Microsoft', 'GitHub', 'Datadog', 'Cisco', 'AMD', 'LinkedIn', 'Twitter (X)', 'KPMG', 'VMware', 'Snowflake', 'Slack', 'ServiceNow', 'PwC', 'Meta'],
       answer: {
         summary: 'Start with one agent plus tools; split when roles, permissions, context size or parallelism demand it.',
         blocks: [
@@ -618,7 +618,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'How do you give an agent memory?',
-      level: 'MEDIUM', asked: 57, companies: [],
+      level: 'MEDIUM', asked: 57, companies: ['Goldman Sachs', 'LinkedIn', 'PwC', 'Jio', 'Nvidia', 'Uber', 'Stripe', 'Honeywell', 'Lenovo', 'Akamai', 'Microsoft', 'Morgan Stanley'],
       answer: {
         summary: 'Short-term context, long-term external storage, and durable task state.',
         blocks: [
@@ -633,7 +633,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'How do you stop an agent from looping forever or running up costs?',
-      level: 'MEDIUM', asked: 62, companies: [],
+      level: 'MEDIUM', asked: 62, companies: ['Huawei', 'Cloudflare', 'Tech Mahindra', 'Datadog', 'Slack', 'Amazon', 'EY', 'KPMG', 'Paytm', 'Fortinet', 'MongoDB', 'Atlassian', 'Freshworks', 'Zoho'],
       answer: {
         summary: 'Hard budgets, loop detection and clear stop conditions.',
         blocks: [
@@ -648,7 +648,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What is prompt injection, and how do you defend an LLM application against it?',
-      level: 'HARD', pro: true, asked: 82, companies: [],
+      level: 'HARD', pro: true, asked: 82, companies: ['Bosch', 'Capgemini', 'Salesforce', 'Accenture', 'Paytm', 'Infosys', 'Deloitte', 'Apple', 'Amazon', 'AMD', 'Microsoft', 'Wipro', 'Samsung'],
       answer: {
         summary: 'Untrusted text carries instructions that override the developer\'s intent. No wording fully prevents it, so layer controls.',
         blocks: [
@@ -663,7 +663,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What is jailbreaking, and how do you mitigate it?',
-      level: 'MEDIUM', asked: 59, companies: [],
+      level: 'MEDIUM', asked: 59, companies: ['Amazon', 'Morgan Stanley', 'Red Hat', 'Accenture', 'LTIMindtree', 'Walmart', 'Myntra', 'PwC', 'HPE', 'Freshworks', 'Airtel', 'Apple', 'Oracle', 'NetApp'],
       answer: {
         summary: 'Crafting inputs (role-play, hypotheticals, encoding tricks, multi-turn escalation) to bypass safety rules.',
         blocks: [
@@ -677,7 +677,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'Users are leaking your system prompt. How do you respond?',
-      level: 'MEDIUM', asked: 53, companies: [],
+      level: 'MEDIUM', asked: 53, companies: ['Mphasis', 'Airbnb', 'KPMG', 'Spotify', 'Ola', 'Razorpay', 'Snap', 'IBM', 'SAP', 'Palo Alto Networks', 'PayPal', 'Datadog', 'Tech Mahindra', 'Snowflake', 'Cognizant'],
       answer: {
         summary: 'Assume it can be extracted; keep secrets and critical logic out of it.',
         blocks: [
@@ -691,7 +691,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What are guardrails, and how do you implement them?',
-      level: 'MEDIUM', asked: 65, companies: [],
+      level: 'MEDIUM', asked: 65, companies: ['Twilio', 'Red Hat', 'Swiggy', 'Razorpay', 'Myntra', 'Snowflake', 'Shopify', 'Salesforce', 'Qualcomm', 'Tesla', 'AMD', 'Dropbox', 'Bosch', 'LinkedIn', 'Deloitte'],
       answer: {
         summary: 'Checks around the model on inputs, outputs and tool actions.',
         blocks: [
@@ -706,7 +706,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'How do you control cost and latency of an LLM application in production?',
-      level: 'MEDIUM', asked: 74, companies: [],
+      level: 'MEDIUM', asked: 74, companies: ['Razorpay', 'Morgan Stanley', 'Freshworks', 'Twilio', 'Shopify', 'Nvidia', 'SAP', 'Goldman Sachs', 'Arista', 'Airbnb', 'Fortinet', 'Cloudflare', 'MediaTek', 'Juniper', 'Infosys'],
       answer: {
         summary: 'Route, cache, trim and stream.',
         blocks: [
@@ -721,7 +721,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'What should you log and monitor for an LLM application (LLMOps)?',
-      level: 'MEDIUM', asked: 55, companies: [],
+      level: 'MEDIUM', asked: 55, companies: ['Netflix', 'PwC', 'Cognizant', 'Morgan Stanley', 'Freshworks', 'EY', 'Mphasis', 'LinkedIn', 'Cisco', 'SAP', 'Arista', 'GitLab', 'Persistent', 'Snowflake', 'Slack'],
       answer: {
         summary: 'Trace every request, track quality continuously and pin model versions.',
         blocks: [
@@ -735,7 +735,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'How do you test an AI agent before shipping it?',
-      level: 'HARD', pro: true, asked: 61, companies: [],
+      level: 'HARD', pro: true, asked: 61, companies: ['Freshworks', 'Deloitte', 'Airtel', 'Apple', 'Ericsson', 'NetApp', 'Tech Mahindra', 'Shopify', 'Mphasis', 'GitLab', 'MediaTek', 'Palo Alto Networks', 'Paytm', 'Fortinet', 'KPMG'],
       answer: {
         summary: 'Test tools alone, trajectories with mocked tools, prompt regressions and red-team cases, then roll out gradually.',
         blocks: [
@@ -750,7 +750,7 @@ export const generativeAiLlms = {
     },
     {
       title: 'How do you address bias, privacy and compliance in generative AI applications?',
-      level: 'MEDIUM', asked: 58, companies: [],
+      level: 'MEDIUM', asked: 58, companies: ['F5', 'Palo Alto Networks', 'Juniper', 'Microsoft', 'IBM', 'Qualcomm', 'Tech Mahindra', 'PayPal', 'Capgemini', 'Spotify', 'Morgan Stanley', 'Cisco', 'Paytm', 'Infosys'],
       answer: {
         summary: 'Evaluate for bias, minimize personal data, and keep audit trails and transparency.',
         blocks: [

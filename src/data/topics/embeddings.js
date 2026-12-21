@@ -5,7 +5,7 @@ export const embeddings = {
   questions: [
     {
       title: 'What are embeddings, and how are they used in retrieval?',
-      level: 'EASY', asked: 60, companies: [],
+      level: 'EASY', asked: 60, companies: ['Wipro', 'Intel', 'Airbnb', 'Visa', 'PwC', 'Mphasis', 'Bosch', 'PhonePe', 'Paytm', 'SAP', 'Oracle', 'PayPal', 'Zoho'],
       answer: {
         summary: 'An embedding is a dense vector where similar meanings land close together; retrieval returns the nearest vectors to the query.',
         blocks: [
@@ -20,7 +20,7 @@ export const embeddings = {
     },
     {
       title: 'How are text embedding models trained?',
-      level: 'MEDIUM', asked: 44, companies: [],
+      level: 'MEDIUM', asked: 44, companies: ['Broadcom', 'PhonePe', 'Capgemini', 'Adobe', 'Meesho', 'Mphasis', 'Amazon', 'Fortinet', 'TCS', 'HPE', 'Microsoft', 'Huawei', 'AMD', 'Twitter (X)'],
       answer: {
         summary: 'Transformer encoders trained with contrastive learning: related texts are pulled together, unrelated ones pushed apart.',
         blocks: [
@@ -35,7 +35,7 @@ export const embeddings = {
     },
     {
       title: 'What is the difference between a bi-encoder and a cross-encoder?',
-      level: 'MEDIUM', asked: 58, companies: [],
+      level: 'MEDIUM', asked: 58, companies: ['Juniper', 'Cloudflare', 'Broadcom', 'Arista', 'Paytm', 'Samsung', 'Nvidia', 'Cognizant', 'Nokia', 'Jio', 'F5', 'Tesla'],
       answer: {
         summary: 'Bi-encoders are fast and scalable; cross-encoders are more accurate but too slow for a whole corpus.',
         blocks: [
@@ -48,7 +48,7 @@ export const embeddings = {
     },
     {
       title: 'How do dense and sparse embeddings differ?',
-      level: 'EASY', asked: 41, companies: [],
+      level: 'EASY', asked: 41, companies: ['Snowflake', 'LTIMindtree', 'Lenovo', 'ServiceNow', 'PwC', 'Akamai', 'Accenture', 'Google', 'Broadcom', 'MediaTek', 'Uber', 'Huawei', 'Intel', 'Meta'],
       answer: {
         summary: 'Dense captures meaning; sparse captures exact terms. Hybrid search combines both.',
         blocks: [
@@ -60,7 +60,7 @@ export const embeddings = {
     },
     {
       title: 'Cosine similarity, dot product or Euclidean distance: which should you use?',
-      level: 'EASY', asked: 47, companies: [],
+      level: 'EASY', asked: 47, companies: ['Netflix', 'Slack', 'Google', 'LTIMindtree', 'Databricks', 'Nagarro', 'Microsoft', 'Freshworks', 'Nvidia', 'Twilio', 'Mphasis', 'MongoDB', 'F5', 'Snap', 'Lenovo'],
       answer: {
         summary: 'Use the metric the model was trained with; most text models use cosine.',
         blocks: [
@@ -75,7 +75,7 @@ export const embeddings = {
     },
     {
       title: 'How does embedding dimensionality affect retrieval, and what is Matryoshka representation learning?',
-      level: 'MEDIUM', asked: 39, companies: [],
+      level: 'MEDIUM', asked: 39, companies: ['Spotify', 'Capgemini', 'Flipkart', 'AMD', 'Qualcomm', 'Snowflake', 'Wipro', 'Zoom', 'Nvidia', 'Meesho', 'Cognizant', 'EY', 'Samsung'],
       answer: {
         summary: 'More dimensions give slightly better quality at higher storage and latency. Matryoshka embeddings can be truncated with little loss.',
         blocks: [
@@ -90,7 +90,7 @@ export const embeddings = {
     },
     {
       title: 'Dimensionality reduction versus quantization: how do you scale embeddings?',
-      level: 'MEDIUM', asked: 37, companies: [],
+      level: 'MEDIUM', asked: 37, companies: ['Akamai', 'SAP', 'Visa', 'Accenture', 'Oracle', 'JPMorgan', 'Netflix', 'HCL', 'Capgemini', 'F5', 'KPMG', 'Salesforce', 'Spotify'],
       answer: {
         summary: 'Reduction shrinks the number of values; quantization shrinks bits per value. Quantization usually keeps more quality per byte saved.',
         blocks: [
@@ -103,7 +103,7 @@ export const embeddings = {
     },
     {
       title: 'How do you choose an embedding model?',
-      level: 'MEDIUM', asked: 52, companies: [],
+      level: 'MEDIUM', asked: 52, companies: ['JPMorgan', 'Myntra', 'Microsoft', 'Snap', 'IBM', 'Honeywell', 'Morgan Stanley', 'Airtel', 'Zoho', 'Amazon', 'MongoDB', 'Databricks', 'Fortinet', 'Visa'],
       answer: {
         summary: 'Set requirements, shortlist from MTEB, then decide on your own labeled data.',
         blocks: [
@@ -118,7 +118,7 @@ export const embeddings = {
     },
     {
       title: 'What are asymmetric search and query or document prefixes?',
-      level: 'EASY', asked: 30, companies: [],
+      level: 'EASY', asked: 30, companies: ['Shopify', 'Deloitte', 'Qualcomm', 'Atlassian', 'Dell', 'Fortinet', 'Cognizant', 'Broadcom', 'Zoho', 'Nokia', 'F5', 'Uber', 'Palo Alto Networks', 'Jio', 'Juniper'],
       answer: {
         summary: 'Queries are short and documents long, so many models expect different prefixes for each.',
         blocks: [
@@ -132,7 +132,7 @@ export const embeddings = {
     },
     {
       title: 'What happens when the input is longer than the embedding model maximum length?',
-      level: 'EASY', asked: 33, companies: [],
+      level: 'EASY', asked: 33, companies: ['Datadog', 'Adobe', 'Razorpay', 'KPMG', 'Ola', 'Amazon', 'Cognizant', 'PayPal', 'Slack', 'EY', 'Microsoft', 'ServiceNow', 'VMware', 'LTIMindtree'],
       answer: {
         summary: 'Most models silently truncate, so the tail of a long chunk is ignored.',
         blocks: [
@@ -146,7 +146,7 @@ export const embeddings = {
     },
     {
       title: 'How do you handle multilingual or cross-lingual retrieval?',
-      level: 'MEDIUM', asked: 29, companies: [],
+      level: 'MEDIUM', asked: 29, companies: ['Microsoft', 'Capgemini', 'Dell', 'Oracle', 'Akamai', 'Intel', 'Accenture', 'Jio', 'Cisco', 'Apple', 'PayPal', 'VMware', 'Paytm'],
       answer: {
         summary: 'Use a multilingual model with a shared space and evaluate each language separately.',
         blocks: [
@@ -161,7 +161,7 @@ export const embeddings = {
     },
     {
       title: 'When should you fine-tune an embedding model, and how?',
-      level: 'HARD', pro: true, asked: 46, companies: [],
+      level: 'HARD', pro: true, asked: 46, companies: ['Nvidia', 'Apple', 'JPMorgan', 'Siemens', 'LinkedIn', 'Arista', 'Nagarro', 'Morgan Stanley', 'Google', 'Visa', 'ServiceNow', 'Capgemini', 'Twilio'],
       answer: {
         summary: 'Only after chunking, hybrid search and reranking still leave a measured gap. It requires re-embedding the corpus.',
         blocks: [
@@ -176,7 +176,7 @@ export const embeddings = {
     },
     {
       title: 'What can embeddings not capture well?',
-      level: 'MEDIUM', asked: 43, companies: [],
+      level: 'MEDIUM', asked: 43, companies: ['Twitter (X)', 'Bosch', 'Datadog', 'Texas Instruments', 'Meesho', 'GitHub', 'Zomato', 'Snowflake', 'Mphasis', 'Flipkart', 'Twilio', 'Airbnb', 'Qualcomm', 'JPMorgan', 'Intel'],
       answer: {
         summary: 'Exact identifiers, negation, numbers and multi-document reasoning.',
         blocks: [
@@ -190,7 +190,7 @@ export const embeddings = {
     },
     {
       title: 'What is embedding drift, and how do you change embedding models without downtime?',
-      level: 'HARD', pro: true, asked: 49, companies: [],
+      level: 'HARD', pro: true, asked: 49, companies: ['Wipro', 'Samsung', 'Cloudflare', 'Texas Instruments', 'Cognizant', 'Atlassian', 'Fortinet', 'IBM', 'Visa', 'Oracle', 'Tech Mahindra', 'MongoDB', 'Juniper'],
       answer: {
         summary: 'Vectors from different models live in incompatible spaces. Migrate with a new versioned index and a safe cutover.',
         blocks: [
@@ -207,7 +207,7 @@ export const embeddings = {
     },
     {
       title: 'What are multimodal embeddings?',
-      level: 'EASY', asked: 27, companies: [],
+      level: 'EASY', asked: 27, companies: ['Deloitte', 'Cognizant', 'Arista', 'HCL', 'Wipro', 'Ericsson', 'Atlassian', 'Capgemini', 'IBM', 'Cloudflare', 'PayPal', 'Paytm'],
       answer: {
         summary: 'Models such as CLIP embed images and text into one shared space.',
         blocks: [
@@ -219,7 +219,7 @@ export const embeddings = {
     },
     {
       title: 'Why does chunking strategy matter so much in RAG?',
-      level: 'EASY', asked: 62, companies: [],
+      level: 'EASY', asked: 62, companies: ['GitHub', 'Razorpay', 'Zoom', 'Arista', 'SAP', 'GitLab', 'Deloitte', 'ServiceNow', 'Dell', 'Cloudflare', 'Ola', 'Microsoft'],
       answer: {
         summary: 'The chunk is the unit of retrieval, and chunking is often the cheapest place to gain quality.',
         blocks: [
@@ -232,7 +232,7 @@ export const embeddings = {
     },
     {
       title: 'What are the common chunking methods?',
-      level: 'EASY', asked: 57, companies: [],
+      level: 'EASY', asked: 57, companies: ['Meesho', 'PhonePe', 'Spotify', 'Lenovo', 'EY', 'Mphasis', 'Morgan Stanley', 'LinkedIn', 'Zoom', 'GitHub', 'Dropbox', 'Capgemini', 'Microsoft'],
       answer: {
         summary: 'From simple fixed-size splits to semantic and document-specific approaches.',
         blocks: [
@@ -248,7 +248,7 @@ export const embeddings = {
     },
     {
       title: 'How do you choose chunk size and overlap?',
-      level: 'MEDIUM', asked: 66, companies: [],
+      level: 'MEDIUM', asked: 66, companies: ['ServiceNow', 'Broadcom', 'LinkedIn', 'HPE', 'Bosch', 'Nokia', 'GitLab', 'Dropbox', 'Dell', 'Snowflake', 'Atlassian', 'Arista', 'Juniper', 'Microsoft', 'Zomato'],
       answer: {
         summary: 'Match the content and questions, then run a grid of sizes against labeled queries.',
         blocks: [
@@ -264,7 +264,7 @@ export const embeddings = {
     },
     {
       title: 'What is the purpose of overlap between chunks?',
-      level: 'EASY', asked: 45, companies: [],
+      level: 'EASY', asked: 45, companies: ['ServiceNow', 'Walmart', 'Visa', 'Twitter (X)', 'Barclays', 'Snowflake', 'Swiggy', 'Persistent', 'Uber', 'Honeywell', 'SAP', 'Myntra', 'Siemens'],
       answer: {
         summary: 'Overlap preserves context across chunk boundaries.',
         blocks: [
@@ -279,7 +279,7 @@ export const embeddings = {
     },
     {
       title: 'What are the pros and cons of semantic chunking?',
-      level: 'MEDIUM', asked: 38, companies: [],
+      level: 'MEDIUM', asked: 38, companies: ['Mphasis', 'Adobe', 'ServiceNow', 'Airtel', 'Jio', 'Tech Mahindra', 'Persistent', 'IBM', 'Red Hat', 'Wipro', 'Twitter (X)', 'Razorpay'],
       answer: {
         summary: 'Coherent chunks, but extra cost, tuning and no guaranteed win over a tuned recursive splitter.',
         blocks: [
@@ -292,7 +292,7 @@ export const embeddings = {
     },
     {
       title: 'What are parent-child retrieval and sentence-window retrieval?',
-      level: 'MEDIUM', asked: 48, companies: [],
+      level: 'MEDIUM', asked: 48, companies: ['Deloitte', 'AMD', 'Arista', 'Fortinet', 'Meta', 'Walmart', 'Nokia', 'Visa', 'LinkedIn', 'JPMorgan', 'Google', 'Swiggy', 'Airbnb'],
       answer: {
         summary: 'Both separate the unit that is searched from the unit given to the LLM.',
         blocks: [
@@ -305,7 +305,7 @@ export const embeddings = {
     },
     {
       title: 'What is the contextual chunk header or contextual retrieval technique?',
-      level: 'MEDIUM', asked: 41, companies: [],
+      level: 'MEDIUM', asked: 41, companies: ['Stripe', 'Nokia', 'TCS', 'Airtel', 'Jio', 'Akamai', 'VMware', 'AMD', 'Netflix', 'Wipro', 'Cisco', 'Barclays', 'Intel', 'Apple', 'Razorpay'],
       answer: {
         summary: 'Prepend document context to each chunk before embedding so ambiguous chunks become clear.',
         blocks: [
@@ -320,7 +320,7 @@ export const embeddings = {
     },
     {
       title: 'What is late chunking?',
-      level: 'HARD', pro: true, asked: 31, companies: [],
+      level: 'HARD', pro: true, asked: 31, companies: ['Samsung', 'HCL', 'Amazon', 'Adobe', 'Zoho', 'Juniper', 'Arista', 'Jio', 'IBM', 'Ericsson', 'VMware', 'Meesho'],
       answer: {
         summary: 'Embed the whole document first, then pool token embeddings per chunk span, so each chunk carries document context.',
         blocks: [
@@ -335,7 +335,7 @@ export const embeddings = {
     },
     {
       title: 'How do you chunk tables, PDFs and scanned documents?',
-      level: 'MEDIUM', asked: 40, companies: [],
+      level: 'MEDIUM', asked: 40, companies: ['Barclays', 'Tech Mahindra', 'Infosys', 'Datadog', 'Dropbox', 'Salesforce', 'EY', 'VMware', 'TCS', 'Broadcom', 'Flipkart', 'Dell', 'GitLab', 'PwC', 'Shopify'],
       answer: {
         summary: 'Layout-aware parsing, OCR for scans, intact tables and rich metadata.',
         blocks: [
@@ -351,7 +351,7 @@ export const embeddings = {
     },
     {
       title: 'How do you chunk source code?',
-      level: 'MEDIUM', asked: 36, companies: [],
+      level: 'MEDIUM', asked: 36, companies: ['Siemens', 'Morgan Stanley', 'Bosch', 'ServiceNow', 'Lenovo', 'GitLab', 'Ericsson', 'Juniper', 'Amazon', 'Meta', 'Texas Instruments', 'Snap', 'Fortinet', 'PwC', 'Barclays'],
       answer: {
         summary: 'Split on syntax boundaries and include context in each chunk.',
         blocks: [
@@ -366,7 +366,7 @@ export const embeddings = {
     },
     {
       title: 'What metadata should you store with each chunk?',
-      level: 'EASY', asked: 50, companies: [],
+      level: 'EASY', asked: 50, companies: ['SAP', 'Myntra', 'Databricks', 'Salesforce', 'HPE', 'Datadog', 'Airtel', 'Cisco', 'Huawei', 'Stripe', 'Ericsson', 'Cognizant', 'PayPal'],
       answer: {
         summary: 'Enough to filter, cite, debug, deduplicate and enforce permissions. Decide the schema before indexing at scale.',
         blocks: [
@@ -381,7 +381,7 @@ export const embeddings = {
     },
     {
       title: 'What chunk enhancement techniques exist, and what are their pros and cons?',
-      level: 'MEDIUM', asked: 35, companies: [],
+      level: 'MEDIUM', asked: 35, companies: ['Nokia', 'Razorpay', 'SAP', 'Slack', 'Fortinet', 'Uber', 'Ericsson', 'Meesho', 'MongoDB', 'Intel', 'Barclays', 'LinkedIn'],
       answer: {
         summary: 'Add titles, summaries, hypothetical questions or keywords to chunks; validate each against a baseline.',
         blocks: [
@@ -394,7 +394,7 @@ export const embeddings = {
     },
     {
       title: 'How do you handle very long documents or many levels of detail?',
-      level: 'HARD', pro: true, asked: 34, companies: [],
+      level: 'HARD', pro: true, asked: 34, companies: ['Freshworks', 'Ola', 'Twitter (X)', 'Zomato', 'Red Hat', 'ServiceNow', 'HPE', 'Honeywell', 'LinkedIn', 'Amazon', 'Nagarro', 'Paytm', 'Bosch'],
       answer: {
         summary: 'Hierarchical indexing with summaries on top and detailed chunks below.',
         blocks: [
@@ -409,7 +409,7 @@ export const embeddings = {
     },
     {
       title: 'How do you deduplicate content and keep the index up to date?',
-      level: 'MEDIUM', asked: 42, companies: [],
+      level: 'MEDIUM', asked: 42, companies: ['GitLab', 'Amazon', 'Intel', 'Dell', 'Nvidia', 'Bosch', 'Ola', 'Adobe', 'Freshworks', 'Atlassian', 'Shopify', 'Akamai'],
       answer: {
         summary: 'Hash content, reprocess only changes, replace chunks atomically and run ingestion idempotently.',
         blocks: [
@@ -424,7 +424,7 @@ export const embeddings = {
     },
     {
       title: 'Compare keyword-based (BM25) and semantic retrieval.',
-      level: 'EASY', asked: 59, companies: [],
+      level: 'EASY', asked: 59, companies: ['Freshworks', 'Capgemini', 'PayPal', 'Jio', 'Qualcomm', 'Dell', 'Accenture', 'Palo Alto Networks', 'Samsung', 'Flipkart', 'Nokia', 'Google', 'Arista'],
       answer: {
         summary: 'Neither dominates, so production systems usually combine them.',
         blocks: [
@@ -436,7 +436,7 @@ export const embeddings = {
     },
     {
       title: 'How does hybrid search work, and when do you use it instead of pure semantic search?',
-      level: 'MEDIUM', asked: 63, companies: [],
+      level: 'MEDIUM', asked: 63, companies: ['Morgan Stanley', 'Siemens', 'Juniper', 'IBM', 'NetApp', 'PwC', 'VMware', 'Deloitte', 'Zoho', 'Meta', 'Jio', 'Goldman Sachs', 'Zomato', 'Atlassian'],
       answer: {
         summary: 'Run keyword and vector search in parallel, then merge the ranked lists.',
         blocks: [
@@ -450,7 +450,7 @@ export const embeddings = {
     },
     {
       title: 'What is approximate nearest neighbor (ANN) search, and why is it needed?',
-      level: 'MEDIUM', asked: 46, companies: [],
+      level: 'MEDIUM', asked: 46, companies: ['Cloudflare', 'MediaTek', 'Wipro', 'Databricks', 'Visa', 'Nagarro', 'Google', 'Akamai', 'Red Hat', 'GitHub', 'PhonePe', 'Honeywell', 'LinkedIn', 'Twitter (X)'],
       answer: {
         summary: 'Exact search cost grows linearly with corpus size; ANN trades a little recall for big speed.',
         blocks: [
@@ -466,7 +466,7 @@ export const embeddings = {
     },
     {
       title: 'How does HNSW work, and what do M, efConstruction and efSearch control?',
-      level: 'HARD', pro: true, asked: 65, companies: [],
+      level: 'HARD', pro: true, asked: 65, companies: ['Palo Alto Networks', 'Meta', 'Airtel', 'EY', 'Cognizant', 'Snap', 'Fortinet', 'Freshworks', 'Tesla', 'Microsoft', 'VMware', 'Cisco', 'Flipkart', 'NetApp', 'Jio'],
       answer: {
         summary: 'A multi-layer graph: sparse long-range shortcuts above, dense local links below.',
         blocks: [
@@ -486,7 +486,7 @@ export const embeddings = {
     },
     {
       title: 'How do IVF and product quantization (PQ) work?',
-      level: 'HARD', pro: true, asked: 47, companies: [],
+      level: 'HARD', pro: true, asked: 47, companies: ['Zomato', 'Tech Mahindra', 'Zoho', 'Cognizant', 'Adobe', 'Arista', 'Apple', 'Atlassian', 'AMD', 'Cisco', 'Cloudflare', 'Ericsson'],
       answer: {
         summary: 'IVF narrows the search to a few clusters; PQ compresses vectors into short codes. Together they scale to billions.',
         blocks: [
@@ -499,7 +499,7 @@ export const embeddings = {
     },
     {
       title: 'How do you choose between flat, HNSW and IVF-PQ indexes?',
-      level: 'MEDIUM', asked: 53, companies: [],
+      level: 'MEDIUM', asked: 53, companies: ['Goldman Sachs', 'Cognizant', 'Amazon', 'Dell', 'Salesforce', 'Arista', 'Netflix', 'Atlassian', 'Oracle', 'Microsoft', 'LinkedIn', 'Fortinet'],
       answer: {
         summary: 'Pick by data size, memory and write pattern, then benchmark on your own vectors.',
         blocks: [
@@ -514,7 +514,7 @@ export const embeddings = {
     },
     {
       title: 'You are at 0.90 recall and need 0.97 without changing the embedding model. What do you change?',
-      level: 'HARD', pro: true, asked: 51, companies: [],
+      level: 'HARD', pro: true, asked: 51, companies: ['Wipro', 'Huawei', 'Palo Alto Networks', 'AMD', 'Paytm', 'Mphasis', 'Tech Mahindra', 'Freshworks', 'Siemens', 'Cognizant', 'Samsung', 'Apple', 'Twitter (X)'],
       answer: {
         summary: 'Raise search effort, rebuild the index, reduce compression or rerank; measure against exact search after each change.',
         blocks: [
@@ -529,7 +529,7 @@ export const embeddings = {
     },
     {
       title: 'What is metadata filtering, and what is the difference between pre-filtering and post-filtering?',
-      level: 'HARD', pro: true, asked: 55, companies: [],
+      level: 'HARD', pro: true, asked: 55, companies: ['Meesho', 'Google', 'Infosys', 'Samsung', 'Razorpay', 'ServiceNow', 'Goldman Sachs', 'Snap', 'Cisco', 'Snowflake', 'PayPal', 'Accenture', 'Nvidia', 'Slack', 'JPMorgan'],
       answer: {
         summary: 'Post-filtering is simple but can return too few results; pre-filtering guarantees k but can slow graph traversal.',
         blocks: [
@@ -542,7 +542,7 @@ export const embeddings = {
     },
     {
       title: 'What is reranking, and why use a cross-encoder?',
-      level: 'MEDIUM', asked: 60, companies: [],
+      level: 'MEDIUM', asked: 60, companies: ['Arista', 'Mphasis', 'Oracle', 'F5', 'Amazon', 'Uber', 'Zoho', 'Dell', 'Samsung', 'Akamai', 'Cognizant', 'AMD', 'Salesforce', 'Paytm', 'Microsoft'],
       answer: {
         summary: 'A reranker rescoring the top 20 to 100 candidates captures fine-grained relevance that independent embeddings miss.',
         blocks: [
@@ -557,7 +557,7 @@ export const embeddings = {
     },
     {
       title: 'How do you balance relevance and diversity in retrieved chunks?',
-      level: 'MEDIUM', asked: 32, companies: [],
+      level: 'MEDIUM', asked: 32, companies: ['Qualcomm', 'Capgemini', 'Apple', 'Accenture', 'AMD', 'Cisco', 'Akamai', 'Nokia', 'HCL', 'Juniper', 'Cloudflare', 'PayPal', 'Uber', 'Intel', 'Salesforce'],
       answer: {
         summary: 'Plain top-k returns near-duplicates. Maximal marginal relevance balances query similarity against redundancy.',
         blocks: [
@@ -571,7 +571,7 @@ export const embeddings = {
     },
     {
       title: 'What query transformation techniques improve retrieval?',
-      level: 'MEDIUM', asked: 54, companies: [],
+      level: 'MEDIUM', asked: 54, companies: ['Broadcom', 'Myntra', 'Zoho', 'Arista', 'Salesforce', 'Siemens', 'Huawei', 'Mphasis', 'Twitter (X)', 'LTIMindtree', 'Infosys', 'Meesho', 'Wipro', 'Meta'],
       answer: {
         summary: 'Rewrite, expand, or decompose the query; apply selectively because each adds LLM cost.',
         blocks: [
@@ -587,7 +587,7 @@ export const embeddings = {
     },
     {
       title: 'What is ColBERT, and what are multi-vector retrieval and late interaction?',
-      level: 'HARD', pro: true, asked: 37, companies: [],
+      level: 'HARD', pro: true, asked: 37, companies: ['Cognizant', 'Myntra', 'Paytm', 'Tesla', 'Google', 'Visa', 'Samsung', 'Adobe', 'LinkedIn', 'Zoom', 'MongoDB', 'ServiceNow', 'Ola', 'Oracle'],
       answer: {
         summary: 'One vector per token; each query token finds its best document token and the maxima are summed (MaxSim).',
         blocks: [
@@ -599,7 +599,7 @@ export const embeddings = {
     },
     {
       title: 'How do you choose how many chunks (top-k) to retrieve and pass to the LLM?',
-      level: 'MEDIUM', asked: 56, companies: [],
+      level: 'MEDIUM', asked: 56, companies: ['F5', 'AMD', 'Twitter (X)', 'Google', 'Akamai', 'Amazon', 'Intel', 'Cloudflare', 'Fortinet', 'Nvidia', 'Juniper', 'TCS', 'Tech Mahindra'],
       answer: {
         summary: 'Retrieve broadly to protect recall, then rerank and keep a small set that fits the token budget.',
         blocks: [
@@ -614,7 +614,7 @@ export const embeddings = {
     },
     {
       title: 'What should the system do when nothing relevant is retrieved?',
-      level: 'EASY', asked: 52, companies: [],
+      level: 'EASY', asked: 52, companies: ['F5', 'Snowflake', 'Juniper', 'Salesforce', 'Fortinet', 'Amazon', 'ServiceNow', 'KPMG', 'Nokia', 'Zoho', 'Bosch', 'PwC'],
       answer: {
         summary: 'Detect weak evidence and avoid letting the LLM answer from nothing.',
         blocks: [
@@ -629,7 +629,7 @@ export const embeddings = {
     },
     {
       title: 'How do you handle follow-up questions in conversational retrieval?',
-      level: 'EASY', asked: 49, companies: [],
+      level: 'EASY', asked: 49, companies: ['Myntra', 'HCL', 'Meta', 'Dell', 'Uber', 'Tesla', 'Twilio', 'Honeywell', 'Cisco', 'KPMG', 'Shopify', 'Tech Mahindra', 'Paytm'],
       answer: {
         summary: 'Rewrite each turn into a standalone query, then retrieve with it.',
         blocks: [
@@ -644,7 +644,7 @@ export const embeddings = {
     },
     {
       title: 'What is agentic or iterative retrieval, and when is it worth it?',
-      level: 'MEDIUM', asked: 58, companies: [],
+      level: 'MEDIUM', asked: 58, companies: ['Netflix', 'SAP', 'Nvidia', 'Visa', 'Stripe', 'Databricks', 'Airbnb', 'Myntra', 'LinkedIn', 'Barclays', 'Jio', 'IBM', 'Oracle'],
       answer: {
         summary: 'An LLM-driven loop decides what to search, evaluates results and searches again until it has enough evidence.',
         blocks: [
@@ -657,7 +657,7 @@ export const embeddings = {
     },
     {
       title: 'What are the key metrics for evaluating retrieval quality?',
-      level: 'MEDIUM', asked: 70, companies: [],
+      level: 'MEDIUM', asked: 70, companies: ['Airtel', 'GitLab', 'Morgan Stanley', 'Adobe', 'Ericsson', 'PwC', 'Samsung', 'Cisco', 'Wipro', 'TCS', 'Nokia', 'Salesforce'],
       answer: {
         summary: 'Recall@k matters most because the LLM cannot use what was not retrieved.',
         blocks: [
@@ -674,7 +674,7 @@ export const embeddings = {
     },
     {
       title: 'How do you build a retrieval evaluation set?',
-      level: 'MEDIUM', asked: 44, companies: [],
+      level: 'MEDIUM', asked: 44, companies: ['Ericsson', 'Jio', 'Microsoft', 'Salesforce', 'Apple', 'Meta', 'Cisco', 'Wipro', 'F5', 'Atlassian', 'Mphasis', 'Morgan Stanley', 'KPMG', 'GitHub'],
       answer: {
         summary: 'Real queries labeled by experts, topped up with filtered synthetic questions, including hard cases.',
         blocks: [
@@ -689,7 +689,7 @@ export const embeddings = {
     },
     {
       title: 'How do you debug poor retrieval in a RAG system?',
-      level: 'HARD', pro: true, asked: 61, companies: [],
+      level: 'HARD', pro: true, asked: 61, companies: ['Datadog', 'Zoom', 'Adobe', 'AMD', 'Myntra', 'Snap', 'LinkedIn', 'GitHub', 'Twitter (X)', 'Jio', 'PayPal', 'Bosch', 'Ola', 'Netflix', 'Twilio'],
       answer: {
         summary: 'Inspect each stage of a failing query and locate where the relevant chunk is lost.',
         blocks: [
@@ -704,7 +704,7 @@ export const embeddings = {
     },
     {
       title: 'Retrieval metrics look good but users get wrong answers. What do you check?',
-      level: 'HARD', pro: true, asked: 53, companies: [],
+      level: 'HARD', pro: true, asked: 53, companies: ['LinkedIn', 'Adobe', 'Capgemini', 'AMD', 'IBM', 'Databricks', 'Fortinet', 'Meesho', 'Walmart', 'Meta', 'Twitter (X)', 'Red Hat', 'PhonePe', 'Texas Instruments'],
       answer: {
         summary: 'The problem is often after retrieval: prompt assembly, generation, or a mismatched eval set.',
         blocks: [
@@ -720,7 +720,7 @@ export const embeddings = {
     },
     {
       title: 'What is a sensible latency budget for a retrieval pipeline, and how do you cache?',
-      level: 'MEDIUM', asked: 43, companies: [],
+      level: 'MEDIUM', asked: 43, companies: ['Meesho', 'Amazon', 'Deloitte', 'Salesforce', 'Wipro', 'Twitter (X)', 'Slack', 'PhonePe', 'Freshworks', 'Zoho', 'Dropbox', 'GitLab', 'SAP', 'VMware'],
       answer: {
         summary: 'For a 1 to 2 second answer, generation is the largest part; retrieval stages must be small.',
         blocks: [
@@ -740,7 +740,7 @@ export const embeddings = {
     },
     {
       title: 'How do you scale retrieval to tens of millions or billions of vectors?',
-      level: 'HARD', pro: true, asked: 57, companies: [],
+      level: 'HARD', pro: true, asked: 57, companies: ['Dropbox', 'Cognizant', 'NetApp', 'Oracle', 'Palo Alto Networks', 'Airtel', 'Huawei', 'Wipro', 'Google', 'Capgemini', 'Microsoft', 'Qualcomm'],
       answer: {
         summary: 'Start with capacity math, then compress, shard and tier.',
         blocks: [
@@ -757,7 +757,7 @@ export const embeddings = {
     },
     {
       title: 'How do you handle multi-tenancy and access control in retrieval?',
-      level: 'HARD', pro: true, asked: 48, companies: [],
+      level: 'HARD', pro: true, asked: 48, companies: ['Barclays', 'Slack', 'Morgan Stanley', 'Airbnb', 'Bosch', 'MongoDB', 'Walmart', 'Capgemini', 'Zoom', 'Zomato', 'LinkedIn', 'Salesforce', 'Datadog'],
       answer: {
         summary: 'Store tenant and ACL data on every chunk and enforce it inside the search, never after generation.',
         blocks: [
@@ -774,7 +774,7 @@ export const embeddings = {
     },
     {
       title: 'How do you keep the index fresh and handle deleted or outdated documents?',
-      level: 'MEDIUM', asked: 39, companies: [],
+      level: 'MEDIUM', asked: 39, companies: ['Siemens', 'Dropbox', 'Myntra', 'LinkedIn', 'Twilio', 'Morgan Stanley', 'Meta', 'Adobe', 'F5', 'Wipro', 'Atlassian', 'Intel', 'Razorpay', 'GitHub', 'Flipkart'],
       answer: {
         summary: 'Detect changes, re-embed only what changed, delete promptly and set freshness targets per source.',
         blocks: [
@@ -790,7 +790,7 @@ export const embeddings = {
     },
     {
       title: 'How do you choose a vector database?',
-      level: 'MEDIUM', asked: 64, companies: [],
+      level: 'MEDIUM', asked: 64, companies: ['Google', 'ServiceNow', 'Broadcom', 'Snowflake', 'Goldman Sachs', 'Red Hat', 'Amazon', 'Adobe', 'Snap', 'Infosys', 'Siemens', 'Qualcomm'],
       answer: {
         summary: 'Weigh scale, filtering, operations and cost, then benchmark with your own vectors and filters.',
         blocks: [
@@ -806,7 +806,7 @@ export const embeddings = {
     },
     {
       title: 'What would you monitor in production for retrieval?',
-      level: 'MEDIUM', asked: 36, companies: [],
+      level: 'MEDIUM', asked: 36, companies: ['TCS', 'Morgan Stanley', 'Meesho', 'Qualcomm', 'Apple', 'Datadog', 'Netflix', 'Adobe', 'Infosys', 'SAP', 'Uber', 'Myntra', 'JPMorgan', 'Zomato'],
       answer: {
         summary: 'Watch for knowledge gaps, quality drift and pipeline health.',
         blocks: [
@@ -821,7 +821,7 @@ export const embeddings = {
     },
     {
       title: 'How do you reduce embedding and retrieval cost?',
-      level: 'MEDIUM', asked: 41, companies: [],
+      level: 'MEDIUM', asked: 41, companies: ['Red Hat', 'Morgan Stanley', 'Amazon', 'Wipro', 'Snowflake', 'F5', 'Airtel', 'Ola', 'Deloitte', 'IBM', 'HCL', 'Lenovo', 'Juniper', 'Oracle'],
       answer: {
         summary: 'Embed less, store less, retrieve less and cache more.',
         blocks: [
@@ -837,7 +837,7 @@ export const embeddings = {
     },
     {
       title: 'What security risks exist in retrieval, and how do you mitigate them?',
-      level: 'HARD', pro: true, asked: 46, companies: [],
+      level: 'HARD', pro: true, asked: 46, companies: ['Walmart', 'Nokia', 'Huawei', 'VMware', 'Nvidia', 'AMD', 'Tech Mahindra', 'Microsoft', 'TCS', 'Capgemini', 'Mphasis', 'Infosys', 'Ola', 'Dropbox'],
       answer: {
         summary: 'Cross-tenant leakage, indirect prompt injection and knowledge-base poisoning.',
         blocks: [
@@ -851,7 +851,7 @@ export const embeddings = {
     },
     {
       title: 'Design the retrieval layer for a 50-million-chunk knowledge base with 50 queries per second and a 300 ms p95 retrieval budget.',
-      level: 'HARD', pro: true, asked: 72, companies: [],
+      level: 'HARD', pro: true, asked: 72, companies: ['SAP', 'Morgan Stanley', 'Airtel', 'Barclays', 'Nagarro', 'Infosys', 'Mphasis', 'Cloudflare', 'Swiggy', 'F5', 'Red Hat', 'Twitter (X)', 'Snowflake', 'Goldman Sachs', 'Datadog'],
       answer: {
         summary: 'Structure-aware ingestion, a quantized sharded HNSW index with hybrid search, reranking, caching and CI-based evaluation.',
         blocks: [

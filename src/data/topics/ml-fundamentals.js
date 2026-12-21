@@ -5,7 +5,7 @@ export const mlFundamentals = {
   questions: [
     {
       title: 'What is the bias-variance tradeoff?',
-      level: 'EASY', asked: 80, companies: [],
+      level: 'EASY', asked: 80, companies: ['Goldman Sachs', 'IBM', 'Accenture', 'Walmart', 'Lenovo', 'Red Hat', 'Snap', 'EY', 'Samsung', 'Google', 'Snowflake', 'GitLab', 'Tesla', 'Ericsson', 'Airbnb'],
       answer: {
         summary: 'Bias is error from overly simple assumptions; variance is error from sensitivity to training data. More complexity lowers bias but raises variance.',
         blocks: [
@@ -18,7 +18,7 @@ export const mlFundamentals = {
     },
     {
       title: 'What is overfitting, and how do you detect and prevent it?',
-      level: 'EASY', asked: 76, companies: [],
+      level: 'EASY', asked: 76, companies: ['Visa', 'Intel', 'Adobe', 'LTIMindtree', 'Cisco', 'Samsung', 'Ericsson', 'Google', 'MongoDB', 'ServiceNow', 'EY', 'Dell'],
       answer: {
         summary: 'The model memorizes noise and performs poorly on unseen data, e.g. 95% train accuracy but about 70% validation.',
         blocks: [
@@ -32,7 +32,7 @@ export const mlFundamentals = {
     },
     {
       title: 'What is the difference between L1 and L2 regularization?',
-      level: 'EASY', asked: 72, companies: [],
+      level: 'EASY', asked: 72, companies: ['Databricks', 'Akamai', 'Juniper', 'Cisco', 'ServiceNow', 'NetApp', 'Arista', 'EY', 'Walmart', 'Razorpay', 'HCL', 'KPMG', 'Dropbox'],
       answer: {
         summary: 'Both penalize coefficient size; L1 zeroes weights out, L2 shrinks them smoothly.',
         blocks: [
@@ -45,7 +45,7 @@ export const mlFundamentals = {
     },
     {
       title: 'What is cross-validation and why is it used?',
-      level: 'EASY', asked: 65, companies: [],
+      level: 'EASY', asked: 65, companies: ['Ola', 'IBM', 'Intel', 'Texas Instruments', 'Siemens', 'VMware', 'Amazon', 'Shopify', 'Twilio', 'Freshworks', 'Snap', 'Morgan Stanley'],
       answer: {
         summary: 'Train on k-1 folds, validate on the remaining one, and average the k scores.',
         blocks: [
@@ -59,7 +59,7 @@ export const mlFundamentals = {
     },
     {
       title: 'What is data leakage and how would you detect it?',
-      level: 'MEDIUM', asked: 70, companies: [],
+      level: 'MEDIUM', asked: 70, companies: ['Adobe', 'Meesho', 'HCL', 'Spotify', 'Nvidia', 'Slack', 'Flipkart', 'Morgan Stanley', 'Stripe', 'Cisco', 'Mphasis', 'IBM', 'Broadcom'],
       answer: {
         summary: 'Information unavailable at prediction time sneaks into training, giving unrealistically good validation scores.',
         blocks: [
@@ -71,7 +71,7 @@ export const mlFundamentals = {
     },
     {
       title: 'What is the difference between supervised, unsupervised, semi-supervised and reinforcement learning?',
-      level: 'EASY', asked: 58, companies: [],
+      level: 'EASY', asked: 58, companies: ['Twilio', 'Juniper', 'Salesforce', 'Uber', 'Accenture', 'VMware', 'Qualcomm', 'Amazon', 'Meta', 'Intel', 'Arista', 'Wipro', 'Akamai'],
       answer: {
         summary: 'They differ in what signal the model learns from.',
         blocks: [
@@ -86,7 +86,7 @@ export const mlFundamentals = {
     },
     {
       title: 'Do we need to scale features? Which models care?',
-      level: 'EASY', asked: 61, companies: [],
+      level: 'EASY', asked: 61, companies: ['Barclays', 'Wipro', 'Tech Mahindra', 'Spotify', 'Visa', 'Oracle', 'Meta', 'Tesla', 'KPMG', 'Nokia', 'IBM', 'Samsung', 'Adobe'],
       answer: {
         summary: 'Scale for distance-based or gradient-based models; trees do not care.',
         blocks: [
@@ -99,7 +99,7 @@ export const mlFundamentals = {
     },
     {
       title: 'How do you handle missing data?',
-      level: 'EASY', asked: 63, companies: [],
+      level: 'EASY', asked: 63, companies: ['Capgemini', 'ServiceNow', 'Nagarro', 'Persistent', 'LinkedIn', 'PhonePe', 'Atlassian', 'Netflix', 'Akamai', 'Honeywell', 'Nvidia', 'SAP', 'Ericsson', 'F5'],
       answer: {
         summary: 'Understand why it is missing first, then choose between dropping, imputing or native handling.',
         blocks: [
@@ -115,7 +115,7 @@ export const mlFundamentals = {
     },
     {
       title: 'How would you handle a dataset where only 1% of examples are positive?',
-      level: 'MEDIUM', asked: 74, companies: [],
+      level: 'MEDIUM', asked: 74, companies: ['Juniper', 'Persistent', 'Arista', 'LinkedIn', 'HCL', 'Tesla', 'Siemens', 'ServiceNow', 'Cognizant', 'Zomato', 'Samsung', 'Google'],
       answer: {
         summary: 'Avoid accuracy, treat the imbalance at data and algorithm level, and tune the threshold.',
         blocks: [
@@ -130,7 +130,7 @@ export const mlFundamentals = {
     },
     {
       title: 'How does linear regression work, and what are its assumptions?',
-      level: 'MEDIUM', asked: 59, companies: [],
+      level: 'MEDIUM', asked: 59, companies: ['Freshworks', 'Snap', 'Razorpay', 'Morgan Stanley', 'Shopify', 'Amazon', 'Capgemini', 'MediaTek', 'Arista', 'Microsoft', 'Wipro', 'Google', 'Texas Instruments'],
       answer: {
         summary: 'Fits a line or hyperplane minimizing the sum of squared errors, via normal equation or gradient descent.',
         blocks: [
@@ -145,7 +145,7 @@ export const mlFundamentals = {
     },
     {
       title: 'How does logistic regression differ from linear regression?',
-      level: 'EASY', asked: 66, companies: [],
+      level: 'EASY', asked: 66, companies: ['Tech Mahindra', 'Meesho', 'Broadcom', 'TCS', 'Nagarro', 'Visa', 'Arista', 'Twilio', 'Apple', 'Cisco', 'HPE', 'Google'],
       answer: {
         summary: 'Linear predicts a continuous value; logistic predicts a class probability via the sigmoid.',
         blocks: [
@@ -159,7 +159,7 @@ export const mlFundamentals = {
     },
     {
       title: 'How does a decision tree work, and how do you stop it from overfitting?',
-      level: 'EASY', asked: 62, companies: [],
+      level: 'EASY', asked: 62, companies: ['Twilio', 'Qualcomm', 'Wipro', 'Juniper', 'Jio', 'Cisco', 'IBM', 'Nokia', 'Apple', 'Ericsson', 'Palo Alto Networks', 'Nvidia', 'JPMorgan'],
       answer: {
         summary: 'It splits on the feature and threshold that best separate the target; deep trees memorize.',
         blocks: [
@@ -173,7 +173,7 @@ export const mlFundamentals = {
     },
     {
       title: 'How does a random forest improve on a single decision tree?',
-      level: 'MEDIUM', asked: 64, companies: [],
+      level: 'MEDIUM', asked: 64, companies: ['Slack', 'Bosch', 'TCS', 'Texas Instruments', 'Dell', 'Databricks', 'Nokia', 'LTIMindtree', 'MongoDB', 'Red Hat', 'Razorpay', 'Morgan Stanley'],
       answer: {
         summary: 'Many decorrelated trees averaged together sharply reduce variance while keeping bias low.',
         blocks: [
@@ -188,7 +188,7 @@ export const mlFundamentals = {
     },
     {
       title: 'What is the difference between bagging and boosting?',
-      level: 'MEDIUM', asked: 68, companies: [],
+      level: 'MEDIUM', asked: 68, companies: ['Mphasis', 'HCL', 'Datadog', 'PwC', 'Samsung', 'Accenture', 'Broadcom', 'TCS', 'Morgan Stanley', 'Snap', 'Apple', 'Paytm', 'Airtel'],
       answer: {
         summary: 'Bagging trains in parallel to cut variance; boosting trains sequentially to cut bias.',
         blocks: [
@@ -201,7 +201,7 @@ export const mlFundamentals = {
     },
     {
       title: 'How does gradient boosting work, and which XGBoost hyperparameters matter most?',
-      level: 'HARD', pro: true, asked: 71, companies: [],
+      level: 'HARD', pro: true, asked: 71, companies: ['Cognizant', 'Swiggy', 'Arista', 'Tech Mahindra', 'Intel', 'Mphasis', 'Oracle', 'Slack', 'Meesho', 'HCL', 'TCS', 'Honeywell', 'Ericsson', 'NetApp'],
       answer: {
         summary: 'Shallow trees are added one at a time, each fit to the negative gradient (residual errors) of the current ensemble.',
         blocks: [
@@ -216,7 +216,7 @@ export const mlFundamentals = {
     },
     {
       title: 'When would you choose logistic regression over a random forest?',
-      level: 'MEDIUM', asked: 52, companies: [],
+      level: 'MEDIUM', asked: 52, companies: ['Twilio', 'Ericsson', 'Cisco', 'PhonePe', 'Wipro', 'Tesla', 'TCS', 'Adobe', 'Lenovo', 'HPE', 'Arista', 'Meesho'],
       answer: {
         summary: 'When you need interpretability, calibration, a fast baseline, or have limited or sparse data.',
         blocks: [
@@ -229,7 +229,7 @@ export const mlFundamentals = {
     },
     {
       title: 'How does the k-nearest neighbors (KNN) algorithm work?',
-      level: 'EASY', asked: 55, companies: [],
+      level: 'EASY', asked: 55, companies: ['HCL', 'HPE', 'JPMorgan', 'Freshworks', 'Juniper', 'Twilio', 'Stripe', 'Microsoft', 'GitHub', 'SAP', 'Accenture', 'Razorpay', 'Barclays'],
       answer: {
         summary: 'Find the k closest training points and take a majority vote (or average for regression).',
         blocks: [
@@ -243,7 +243,7 @@ export const mlFundamentals = {
     },
     {
       title: 'How does k-means clustering work, and how do you choose k?',
-      level: 'MEDIUM', asked: 60, companies: [],
+      level: 'MEDIUM', asked: 60, companies: ['Capgemini', 'Atlassian', 'Paytm', 'Swiggy', 'Nokia', 'Tech Mahindra', 'KPMG', 'Snap', 'Akamai', 'HCL', 'Wipro', 'Mphasis'],
       answer: {
         summary: 'Assign points to the nearest centroid, recompute centroids as means, repeat until stable.',
         blocks: [
@@ -257,7 +257,7 @@ export const mlFundamentals = {
     },
     {
       title: 'What is PCA and when would you use it?',
-      level: 'MEDIUM', asked: 57, companies: [],
+      level: 'MEDIUM', asked: 57, companies: ['Meta', 'Atlassian', 'Cloudflare', 'Infosys', 'IBM', 'LinkedIn', 'Ola', 'F5', 'Paytm', 'Flipkart', 'Morgan Stanley', 'Intel'],
       answer: {
         summary: 'Finds orthogonal directions of maximum variance and projects data onto the top few.',
         blocks: [
@@ -271,7 +271,7 @@ export const mlFundamentals = {
     },
     {
       title: 'How does an SVM work, and what is the kernel trick?',
-      level: 'HARD', pro: true, asked: 54, companies: [],
+      level: 'HARD', pro: true, asked: 54, companies: ['Ericsson', 'Amazon', 'Huawei', 'Barclays', 'Adobe', 'Zoho', 'PayPal', 'Google', 'Microsoft', 'Capgemini', 'HCL', 'LTIMindtree'],
       answer: {
         summary: 'Finds the maximum-margin hyperplane; the kernel trick gives nonlinear boundaries without explicit mapping.',
         blocks: [
@@ -286,7 +286,7 @@ export const mlFundamentals = {
     },
     {
       title: 'How does Naive Bayes work, and why is it called naive?',
-      level: 'EASY', asked: 49, companies: [],
+      level: 'EASY', asked: 49, companies: ['Walmart', 'SAP', 'Snap', 'Honeywell', 'Myntra', 'Zoom', 'Capgemini', 'Twitter (X)', 'Jio', 'Zoho', 'Cisco', 'Paytm', 'Tech Mahindra', 'Microsoft', 'Meta'],
       answer: {
         summary: 'Class probability is proportional to prior times the product of per-feature likelihoods; features are assumed conditionally independent.',
         blocks: [
@@ -300,7 +300,7 @@ export const mlFundamentals = {
     },
     {
       title: 'What are precision, recall and F1-score, and when do you prefer one over the other?',
-      level: 'EASY', asked: 83, companies: [],
+      level: 'EASY', asked: 83, companies: ['Cognizant', 'Wipro', 'LTIMindtree', 'Lenovo', 'Swiggy', 'Dropbox', 'Tech Mahindra', 'Adobe', 'HPE', 'Snap', 'Walmart', 'EY', 'Google'],
       answer: {
         summary: 'Precision asks "of predicted positives, how many are right"; recall asks "of true positives, how many did we find".',
         blocks: [
@@ -318,7 +318,7 @@ export const mlFundamentals = {
     },
     {
       title: 'What is a confusion matrix, and why is accuracy misleading on imbalanced data?',
-      level: 'EASY', asked: 56, companies: [],
+      level: 'EASY', asked: 56, companies: ['Persistent', 'GitLab', 'ServiceNow', 'Stripe', 'Texas Instruments', 'Visa', 'Siemens', 'Morgan Stanley', 'Cognizant', 'Tech Mahindra', 'Amazon', 'Arista', 'NetApp'],
       answer: {
         summary: 'A confusion matrix counts TP, FP, TN and FN; all other classification metrics derive from it.',
         blocks: [
@@ -328,7 +328,7 @@ export const mlFundamentals = {
     },
     {
       title: 'What is ROC-AUC, and how does it differ from PR-AUC?',
-      level: 'MEDIUM', asked: 67, companies: [],
+      level: 'MEDIUM', asked: 67, companies: ['Barclays', 'IBM', 'Shopify', 'Adobe', 'Snowflake', 'Accenture', 'Fortinet', 'Huawei', 'Amazon', 'Morgan Stanley', 'Palo Alto Networks', 'JPMorgan', 'Ola'],
       answer: {
         summary: 'ROC-AUC is threshold-independent but can look optimistic on imbalanced data; PR-AUC focuses on the positive class.',
         blocks: [
@@ -340,7 +340,7 @@ export const mlFundamentals = {
     },
     {
       title: 'Your model has high AUC-ROC but low precision. What is going on, and what do you do?',
-      level: 'HARD', pro: true, asked: 59, companies: [],
+      level: 'HARD', pro: true, asked: 59, companies: ['Amazon', 'Nagarro', 'MongoDB', 'Nvidia', 'Goldman Sachs', 'Snap', 'Mphasis', 'LinkedIn', 'AMD', 'GitLab', 'LTIMindtree', 'SAP', 'Microsoft', 'PhonePe', 'Persistent'],
       answer: {
         summary: 'Likely class imbalance: a small false positive rate still means many false positives relative to true positives.',
         blocks: [
@@ -355,7 +355,7 @@ export const mlFundamentals = {
     },
     {
       title: 'Why might validation performance be misleading?',
-      level: 'HARD', pro: true, asked: 53, companies: [],
+      level: 'HARD', pro: true, asked: 53, companies: ['Fortinet', 'Netflix', 'Nokia', 'Intel', 'Capgemini', 'Akamai', 'Cisco', 'Microsoft', 'HCL', 'Jio', 'Zoho', 'Salesforce', 'Tech Mahindra', 'Paytm'],
       answer: {
         summary: 'Leakage, unrepresentative data, over-tuning, mismatched metrics or small validation sets.',
         blocks: [
@@ -367,7 +367,7 @@ export const mlFundamentals = {
     },
     {
       title: 'What is a loss function, and how do you pick one?',
-      level: 'MEDIUM', asked: 50, companies: [],
+      level: 'MEDIUM', asked: 50, companies: ['JPMorgan', 'PayPal', 'Airtel', 'Tech Mahindra', 'Palo Alto Networks', 'Atlassian', 'Accenture', 'Tesla', 'Salesforce', 'KPMG', 'Goldman Sachs', 'Deloitte', 'GitHub', 'Zoom'],
       answer: {
         summary: 'A loss measures how wrong a prediction is on one example; training minimizes its average.',
         blocks: [
@@ -381,7 +381,7 @@ export const mlFundamentals = {
     },
     {
       title: 'How does gradient descent work, and what is the difference between batch, mini-batch and stochastic variants?',
-      level: 'MEDIUM', asked: 69, companies: [],
+      level: 'MEDIUM', asked: 69, companies: ['HCL', 'Nokia', 'Google', 'VMware', 'Adobe', 'Zoom', 'Tech Mahindra', 'Juniper', 'AMD', 'Wipro', 'GitLab', 'Meta', 'Persistent', 'F5', 'MongoDB'],
       answer: {
         summary: 'Move parameters opposite the gradient of the loss, scaled by the learning rate.',
         blocks: [
@@ -395,7 +395,7 @@ export const mlFundamentals = {
     },
     {
       title: 'How does the learning rate affect training, and how do you tune it?',
-      level: 'MEDIUM', asked: 64, companies: [],
+      level: 'MEDIUM', asked: 64, companies: ['HPE', 'Uber', 'Nvidia', 'Zoho', 'PayPal', 'Deloitte', 'Airtel', 'Wipro', 'Amazon', 'GitHub', 'Snowflake', 'Lenovo', 'Razorpay', 'GitLab', 'Datadog'],
       answer: {
         summary: 'Too high: loss oscillates or diverges. Too low: slow and may stall.',
         blocks: [
@@ -409,7 +409,7 @@ export const mlFundamentals = {
     },
     {
       title: 'How do you tune hyperparameters?',
-      level: 'MEDIUM', asked: 58, companies: [],
+      level: 'MEDIUM', asked: 58, companies: ['Ericsson', 'Huawei', 'KPMG', 'Amazon', 'Slack', 'AMD', 'Zoom', 'JPMorgan', 'PayPal', 'MongoDB', 'Capgemini', 'Microsoft'],
       answer: {
         summary: 'Use a search strategy, evaluate on validation (never the test set) and log every experiment.',
         blocks: [
@@ -424,7 +424,7 @@ export const mlFundamentals = {
     },
     {
       title: 'How do neural networks learn? Explain backpropagation.',
-      level: 'MEDIUM', asked: 77, companies: [],
+      level: 'MEDIUM', asked: 77, companies: ['VMware', 'Oracle', 'Amazon', 'AMD', 'Juniper', 'Netflix', 'Akamai', 'PwC', 'Nvidia', 'Zoom', 'Flipkart', 'Honeywell'],
       answer: {
         summary: 'Forward pass to a loss, backward pass for gradients, optimizer step; repeat.',
         blocks: [
@@ -438,7 +438,7 @@ export const mlFundamentals = {
     },
     {
       title: 'Explain the vanishing and exploding gradient problems. How can they be mitigated?',
-      level: 'HARD', pro: true, asked: 66, companies: [],
+      level: 'HARD', pro: true, asked: 66, companies: ['Google', 'Cisco', 'Wipro', 'Netflix', 'Apple', 'Deloitte', 'Oracle', 'Meta', 'Nvidia', 'Tech Mahindra', 'Infosys', 'Microsoft'],
       answer: {
         summary: 'Repeated multiplication of small or large derivatives makes gradients vanish or blow up in deep networks.',
         blocks: [
@@ -451,7 +451,7 @@ export const mlFundamentals = {
     },
     {
       title: 'What are common activation functions, and what is the dying ReLU problem?',
-      level: 'EASY', asked: 55, companies: [],
+      level: 'EASY', asked: 55, companies: ['Nvidia', 'LTIMindtree', 'MongoDB', 'Honeywell', 'Slack', 'Spotify', 'Stripe', 'Visa', 'Snowflake', 'Oracle', 'Arista', 'Dell', 'Wipro'],
       answer: {
         summary: 'Sigmoid and tanh saturate; ReLU is cheap but can die.',
         blocks: [
@@ -465,7 +465,7 @@ export const mlFundamentals = {
     },
     {
       title: 'What is batch normalization, and how does it differ from layer normalization?',
-      level: 'HARD', pro: true, asked: 56, companies: [],
+      level: 'HARD', pro: true, asked: 56, companies: ['Snap', 'Snowflake', 'Mphasis', 'Red Hat', 'Adobe', 'EY', 'Dell', 'Walmart', 'Persistent', 'Nvidia', 'TCS', 'Samsung', 'Fortinet', 'Accenture'],
       answer: {
         summary: 'Batch norm normalizes across the mini-batch; layer norm normalizes across the features of each example.',
         blocks: [
@@ -477,7 +477,7 @@ export const mlFundamentals = {
     },
     {
       title: 'How does dropout work, and why does it help?',
-      level: 'EASY', asked: 61, companies: [],
+      level: 'EASY', asked: 61, companies: ['Slack', 'Akamai', 'Capgemini', 'Juniper', 'Barclays', 'Oracle', 'Fortinet', 'AMD', 'Walmart', 'LTIMindtree', 'KPMG', 'PayPal', 'Zoho'],
       answer: {
         summary: 'Neurons are randomly zeroed with probability p during training, like training an ensemble of thinned networks.',
         blocks: [
@@ -491,7 +491,7 @@ export const mlFundamentals = {
     },
     {
       title: 'How do CNNs work, and why are they good for images?',
-      level: 'MEDIUM', asked: 57, companies: [],
+      level: 'MEDIUM', asked: 57, companies: ['EY', 'Broadcom', 'MongoDB', 'TCS', 'Apple', 'Wipro', 'Lenovo', 'Twitter (X)', 'Razorpay', 'GitLab', 'Microsoft', 'Databricks', 'Walmart', 'Myntra', 'Freshworks'],
       answer: {
         summary: 'Convolution filters detect local patterns, with far fewer parameters than fully connected layers.',
         blocks: [
@@ -506,7 +506,7 @@ export const mlFundamentals = {
     },
     {
       title: 'What is the difference between RNNs, LSTMs and Transformers?',
-      level: 'MEDIUM', asked: 73, companies: [],
+      level: 'MEDIUM', asked: 73, companies: ['MongoDB', 'GitLab', 'Zoom', 'Microsoft', 'GitHub', 'Huawei', 'Mphasis', 'Walmart', 'Meta', 'Stripe', 'MediaTek', 'Texas Instruments', 'Amazon'],
       answer: {
         summary: 'RNNs go token by token, LSTMs add gates, Transformers use parallel self-attention.',
         blocks: [
@@ -520,7 +520,7 @@ export const mlFundamentals = {
     },
     {
       title: 'How does the attention mechanism work in a Transformer?',
-      level: 'HARD', pro: true, asked: 81, companies: [],
+      level: 'HARD', pro: true, asked: 81, companies: ['Samsung', 'AMD', 'Nokia', 'Goldman Sachs', 'Tech Mahindra', 'Intel', 'Cisco', 'PhonePe', 'Stripe', 'Walmart', 'LinkedIn', 'Freshworks'],
       answer: {
         summary: 'Each token becomes a query, key and value; attention weights come from scaled query-key dot products through softmax.',
         blocks: [
@@ -535,7 +535,7 @@ export const mlFundamentals = {
     },
     {
       title: 'What are embeddings, and where are they used?',
-      level: 'EASY', asked: 60, companies: [],
+      level: 'EASY', asked: 60, companies: ['PhonePe', 'VMware', 'Capgemini', 'Jio', 'TCS', 'Samsung', 'Dell', 'Freshworks', 'Red Hat', 'Nokia', 'Razorpay', 'Airbnb', 'LinkedIn'],
       answer: {
         summary: 'Dense vectors where similar items sit close together in vector space.',
         blocks: [
@@ -549,7 +549,7 @@ export const mlFundamentals = {
     },
     {
       title: 'What is transfer learning, and what is the difference between fine-tuning and feature extraction?',
-      level: 'MEDIUM', asked: 62, companies: [],
+      level: 'MEDIUM', asked: 62, companies: ['Zoho', 'Microsoft', 'Samsung', 'Persistent', 'Freshworks', 'PhonePe', 'Walmart', 'Flipkart', 'Razorpay', 'Airbnb', 'JPMorgan', 'Texas Instruments', 'Nokia', 'PwC', 'Mphasis'],
       answer: {
         summary: 'Reuse a pretrained model for a new task with far less data and compute.',
         blocks: [
@@ -562,7 +562,7 @@ export const mlFundamentals = {
     },
     {
       title: 'What is the difference between a generative and a discriminative model?',
-      level: 'EASY', asked: 51, companies: [],
+      level: 'EASY', asked: 51, companies: ['Zoho', 'Barclays', 'Visa', 'Google', 'Swiggy', 'Honeywell', 'Cloudflare', 'ServiceNow', 'Stripe', 'Fortinet', 'AMD', 'Snowflake'],
       answer: {
         summary: 'Discriminative models learn the label given the input; generative models learn how the data is produced.',
         blocks: [

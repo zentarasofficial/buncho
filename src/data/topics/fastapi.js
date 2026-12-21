@@ -5,7 +5,7 @@ export const fastapi = {
   questions: [
     {
       title: 'What is FastAPI and why is it so popular?',
-      level: 'EASY', asked: 68, companies: [],
+      level: 'EASY', asked: 68, companies: ['Samsung', 'Amazon', 'Ericsson', 'Microsoft', 'Akamai', 'LTIMindtree', 'TCS', 'Google', 'Arista', 'Meta', 'Cisco', 'Deloitte', 'Palo Alto Networks'],
       answer: {
         summary: 'A modern Python framework for building APIs where type hints drive validation, serialization and docs.',
         blocks: [
@@ -20,7 +20,7 @@ export const fastapi = {
     },
     {
       title: 'What roles do Starlette, Pydantic and ASGI play in FastAPI?',
-      level: 'EASY', asked: 55, companies: [],
+      level: 'EASY', asked: 55, companies: ['Airtel', 'Datadog', 'Zomato', 'HCL', 'MongoDB', 'Juniper', 'Ericsson', 'Goldman Sachs', 'Microsoft', 'Walmart', 'Zoho', 'KPMG', 'Wipro', 'Slack', 'Cisco'],
       answer: {
         summary: 'Starlette is the web toolkit, Pydantic handles data, ASGI is the server interface.',
         blocks: [
@@ -34,7 +34,7 @@ export const fastapi = {
     },
     {
       title: 'How does FastAPI differ from Flask and Django?',
-      level: 'EASY', asked: 60, companies: [],
+      level: 'EASY', asked: 60, companies: ['HCL', 'Flipkart', 'Deloitte', 'Twilio', 'Myntra', 'Freshworks', 'Salesforce', 'Palo Alto Networks', 'Tech Mahindra', 'Mphasis', 'Zoho', 'Juniper', 'Snap', 'Slack', 'AMD'],
       answer: {
         summary: 'FastAPI is async and API-focused, Flask is minimal, Django is full-stack.',
         blocks: [
@@ -48,7 +48,7 @@ export const fastapi = {
     },
     {
       title: 'How do you create and run a FastAPI application?',
-      level: 'EASY', asked: 50, companies: [],
+      level: 'EASY', asked: 50, companies: ['Meta', 'Nvidia', 'HPE', 'Akamai', 'Flipkart', 'Jio', 'Airtel', 'Nokia', 'HCL', 'Huawei', 'Cognizant', 'Ericsson', 'Netflix', 'Arista'],
       answer: {
         summary: 'Install fastapi[standard], define routes in main.py and start a server.',
         blocks: [
@@ -63,7 +63,7 @@ export const fastapi = {
     },
     {
       title: 'How do you define routes (path operations)?',
-      level: 'EASY', asked: 52, companies: [],
+      level: 'EASY', asked: 52, companies: ['Uber', 'EY', 'Fortinet', 'Nagarro', 'Palo Alto Networks', 'Huawei', 'ServiceNow', 'PwC', 'Akamai', 'SAP', 'Datadog', 'Arista', 'Mphasis', 'Barclays', 'Samsung'],
       answer: {
         summary: 'Attach an HTTP method decorator to a function and declare inputs with type hints.',
         blocks: [
@@ -78,7 +78,7 @@ export const fastapi = {
     },
     {
       title: 'What are path parameters, and what happens with a wrong type?',
-      level: 'EASY', asked: 57, companies: [],
+      level: 'EASY', asked: 57, companies: ['Salesforce', 'Twilio', 'Nokia', 'Airtel', 'Infosys', 'IBM', 'Dell', 'GitHub', 'Tech Mahindra', 'Goldman Sachs', 'GitLab', 'Razorpay', 'Mphasis', 'Oracle', 'PhonePe'],
       answer: {
         summary: 'Dynamic URL segments in curly braces. A wrong type returns 422 before your function runs.',
         blocks: [
@@ -92,7 +92,7 @@ export const fastapi = {
     },
     {
       title: 'What are query parameters, and how do you validate them?',
-      level: 'EASY', asked: 58, companies: [],
+      level: 'EASY', asked: 58, companies: ['Accenture', 'Dropbox', 'Freshworks', 'PhonePe', 'Airtel', 'LTIMindtree', 'Deloitte', 'Akamai', 'Red Hat', 'Huawei', 'Cloudflare', 'Google', 'Salesforce', 'Microsoft'],
       answer: {
         summary: 'Any function parameter not in the path is a query parameter; validate with type hints and Query().',
         blocks: [
@@ -108,7 +108,7 @@ export const fastapi = {
     },
     {
       title: 'How do you receive a request body?',
-      level: 'MEDIUM', asked: 54, companies: [],
+      level: 'MEDIUM', asked: 54, companies: ['SAP', 'Capgemini', 'ServiceNow', 'Intel', 'Oracle', 'Honeywell', 'Stripe', 'Zomato', 'KPMG', 'Zoom', 'Goldman Sachs', 'Zoho', 'Databricks'],
       answer: {
         summary: 'Define a Pydantic model and use it as a typed parameter on POST, PUT or PATCH routes.',
         blocks: [
@@ -122,7 +122,7 @@ export const fastapi = {
     },
     {
       title: 'How do path, query and body parameters work together in one endpoint?',
-      level: 'EASY', asked: 43, companies: [],
+      level: 'EASY', asked: 43, companies: ['Dropbox', 'JPMorgan', 'Nagarro', 'SAP', 'GitHub', 'MediaTek', 'VMware', 'ServiceNow', 'Myntra', 'Ola', 'Mphasis', 'Slack'],
       answer: {
         summary: 'FastAPI tells them apart by type and declaration, and validates all at once.',
         blocks: [
@@ -137,7 +137,7 @@ export const fastapi = {
     },
     {
       title: 'What are response models, and why use them?',
-      level: 'EASY', asked: 59, companies: [],
+      level: 'EASY', asked: 59, companies: ['Dropbox', 'Bosch', 'Qualcomm', 'Ola', 'Cisco', 'Flipkart', 'Spotify', 'Morgan Stanley', 'GitLab', 'Honeywell', 'Capgemini', 'Mphasis'],
       answer: {
         summary: 'A response model validates, filters and documents what the endpoint returns.',
         blocks: [
@@ -152,7 +152,7 @@ export const fastapi = {
     },
     {
       title: 'How do you set status codes and return errors?',
-      level: 'EASY', asked: 51, companies: [],
+      level: 'EASY', asked: 51, companies: ['Amazon', 'Myntra', 'Mphasis', 'Twitter (X)', 'Databricks', 'PhonePe', 'Stripe', 'Accenture', 'VMware', 'Netflix', 'Barclays', 'Ola', 'Paytm', 'Jio', 'Apple'],
       answer: {
         summary: 'Set success codes with status_code on the decorator; raise HTTPException for errors.',
         blocks: [
@@ -166,7 +166,7 @@ export const fastapi = {
     },
     {
       title: 'Which HTTP status codes should you know?',
-      level: 'EASY', asked: 56, companies: [],
+      level: 'EASY', asked: 56, companies: ['Snowflake', 'Ericsson', 'TCS', 'Tech Mahindra', 'Airtel', 'Juniper', 'Cognizant', 'Deloitte', 'Infosys', 'PwC', 'Visa', 'Dell', 'Dropbox', 'Bosch', 'Broadcom'],
       answer: {
         summary: 'Know the common success, client error and server error codes.',
         blocks: [
@@ -180,7 +180,7 @@ export const fastapi = {
     },
     {
       title: 'How does request validation work, and what does a 422 response look like?',
-      level: 'EASY', asked: 53, companies: [],
+      level: 'EASY', asked: 53, companies: ['Capgemini', 'Swiggy', 'Razorpay', 'PhonePe', 'Snap', 'Oracle', 'Barclays', 'Persistent', 'Spotify', 'GitLab', 'NetApp', 'TCS'],
       answer: {
         summary: 'FastAPI validates path, query, headers, cookies and body against type hints before calling your function.',
         blocks: [
@@ -194,7 +194,7 @@ export const fastapi = {
     },
     {
       title: 'What is automatic API documentation, and how is it generated?',
-      level: 'EASY', asked: 47, companies: [],
+      level: 'EASY', asked: 47, companies: ['Qualcomm', 'Amazon', 'Akamai', 'PhonePe', 'VMware', 'Myntra', 'Oracle', 'Databricks', 'Nagarro', 'Apple', 'GitLab', 'Morgan Stanley', 'Red Hat', 'Barclays'],
       answer: {
         summary: 'FastAPI builds an OpenAPI schema from routes, hints and models, and serves interactive docs.',
         blocks: [
@@ -209,7 +209,7 @@ export const fastapi = {
     },
     {
       title: 'What is the difference between async def and def endpoints?',
-      level: 'MEDIUM', asked: 71, companies: [],
+      level: 'MEDIUM', asked: 71, companies: ['Mphasis', 'MongoDB', 'Dropbox', 'Nokia', 'SAP', 'GitHub', 'Deloitte', 'Lenovo', 'Spotify', 'Airtel', 'Adobe', 'Bosch'],
       answer: {
         summary: 'async def runs on the event loop; plain def runs in a thread pool. Blocking calls in async def freeze everything.',
         blocks: [
@@ -222,7 +222,7 @@ export const fastapi = {
     },
     {
       title: 'How does FastAPI use Python type hints?',
-      level: 'MEDIUM', asked: 46, companies: [],
+      level: 'MEDIUM', asked: 46, companies: ['Huawei', 'LTIMindtree', 'Palo Alto Networks', 'Meta', 'Cloudflare', 'Amazon', 'Microsoft', 'Nokia', 'Infosys', 'Atlassian', 'TCS', 'Oracle', 'Juniper'],
       answer: {
         summary: 'It inspects function signatures at startup to drive conversion, validation, parameter source and docs.',
         blocks: [
@@ -237,7 +237,7 @@ export const fastapi = {
     },
     {
       title: 'What is the lifecycle of a request in FastAPI?',
-      level: 'MEDIUM', asked: 62, companies: [],
+      level: 'MEDIUM', asked: 62, companies: ['Visa', 'Oracle', 'Intel', 'Airtel', 'Ericsson', 'Samsung', 'Qualcomm', 'Jio', 'Akamai', 'Zoom', 'Mphasis', 'Lenovo', 'HPE'],
       answer: {
         summary: 'Server, middleware, router, dependencies, validation, your function, response model, back through middleware.',
         blocks: [
@@ -254,7 +254,7 @@ export const fastapi = {
     },
     {
       title: 'How do you organize a larger FastAPI project with APIRouter?',
-      level: 'MEDIUM', asked: 63, companies: [],
+      level: 'MEDIUM', asked: 63, companies: ['Snap', 'Snowflake', 'Meesho', 'MediaTek', 'Spotify', 'Bosch', 'Twitter (X)', 'EY', 'Qualcomm', 'Goldman Sachs', 'AMD', 'Freshworks', 'Twilio', 'Amazon'],
       answer: {
         summary: 'Split endpoints into routers with prefix and tags, and separate concerns into folders.',
         blocks: [
@@ -268,7 +268,7 @@ export const fastapi = {
     },
     {
       title: 'How do you read headers, cookies and form data?',
-      level: 'EASY', asked: 35, companies: [],
+      level: 'EASY', asked: 35, companies: ['LTIMindtree', 'Apple', 'ServiceNow', 'Snap', 'Infosys', 'HPE', 'Meesho', 'Ola', 'Mphasis', 'Nvidia', 'Amazon', 'AMD', 'Adobe', 'KPMG', 'Tesla'],
       answer: {
         summary: 'Use Header(), Cookie() and Form() parameters.',
         blocks: [
@@ -282,7 +282,7 @@ export const fastapi = {
     },
     {
       title: 'What are the HTTP methods, and which are idempotent?',
-      level: 'EASY', asked: 54, companies: [],
+      level: 'EASY', asked: 54, companies: ['PwC', 'MongoDB', 'Cognizant', 'Airbnb', 'GitHub', 'Cisco', 'Twitter (X)', 'Twilio', 'Razorpay', 'Slack', 'HCL', 'IBM'],
       answer: {
         summary: 'Idempotent means repeating the request has the same effect as sending it once.',
         blocks: [
@@ -299,7 +299,7 @@ export const fastapi = {
     },
     {
       title: 'Write a minimal CRUD API in FastAPI.',
-      level: 'MEDIUM', asked: 65, companies: [],
+      level: 'MEDIUM', asked: 65, companies: ['PayPal', 'Mphasis', 'Google', 'Spotify', 'Barclays', 'Freshworks', 'Datadog', 'Samsung', 'Akamai', 'JPMorgan', 'Microsoft', 'Snap'],
       answer: {
         summary: 'A model, one endpoint per operation and correct status codes. An in-memory dict is enough to show structure.',
         blocks: [
@@ -316,7 +316,7 @@ export const fastapi = {
     },
     {
       title: 'What role does Pydantic play in FastAPI?',
-      level: 'EASY', asked: 52, companies: [],
+      level: 'EASY', asked: 52, companies: ['Salesforce', 'IBM', 'Snowflake', 'Google', 'F5', 'Nagarro', 'Lenovo', 'Swiggy', 'Fortinet', 'Microsoft', 'Adobe', 'Snap', 'Razorpay'],
       answer: {
         summary: 'Defines data shapes and validates, converts and serializes data using type hints.',
         blocks: [
@@ -331,7 +331,7 @@ export const fastapi = {
     },
     {
       title: 'How do you add constraints to fields with Field()?',
-      level: 'EASY', asked: 44, companies: [],
+      level: 'EASY', asked: 44, companies: ['Airbnb', 'Juniper', 'Akamai', 'Razorpay', 'LTIMindtree', 'Cloudflare', 'Tech Mahindra', 'Siemens', 'Cisco', 'Oracle', 'Deloitte', 'Adobe', 'Persistent', 'Datadog'],
       answer: {
         summary: 'Field() adds validation rules and metadata to model attributes.',
         blocks: [
@@ -346,7 +346,7 @@ export const fastapi = {
     },
     {
       title: 'How do you write custom validators?',
-      level: 'MEDIUM', asked: 45, companies: [],
+      level: 'MEDIUM', asked: 45, companies: ['Flipkart', 'Huawei', 'AMD', 'IBM', 'Cisco', 'F5', 'Arista', 'Broadcom', 'Jio', 'Uber', 'Samsung', 'Amazon', 'Deloitte'],
       answer: {
         summary: 'field_validator for one field, model_validator for cross-field rules; raising ValueError becomes a 422.',
         blocks: [
@@ -358,7 +358,7 @@ export const fastapi = {
     },
     {
       title: 'How do you model nested objects, lists and optional fields?',
-      level: 'EASY', asked: 37, companies: [],
+      level: 'EASY', asked: 37, companies: ['Meesho', 'Nvidia', 'JPMorgan', 'Spotify', 'Persistent', 'Accenture', 'Razorpay', 'Fortinet', 'Mphasis', 'Google', 'Microsoft', 'Uber'],
       answer: {
         summary: 'Models can contain other models and typed collections.',
         blocks: [
@@ -372,7 +372,7 @@ export const fastapi = {
     },
     {
       title: 'Why use separate input, output and database models?',
-      level: 'MEDIUM', asked: 49, companies: [],
+      level: 'MEDIUM', asked: 49, companies: ['Cognizant', 'Cisco', 'Huawei', 'LinkedIn', 'Fortinet', 'Oracle', 'Morgan Stanley', 'Intel', 'Swiggy', 'Datadog', 'Mphasis', 'MongoDB', 'Samsung', 'Netflix'],
       answer: {
         summary: 'Each model exposes only what its layer should see, preventing leaks and mass assignment.',
         blocks: [
@@ -387,7 +387,7 @@ export const fastapi = {
     },
     {
       title: 'How do you implement partial updates (PATCH) correctly?',
-      level: 'MEDIUM', asked: 48, companies: [],
+      level: 'MEDIUM', asked: 48, companies: ['JPMorgan', 'Fortinet', 'Siemens', 'LinkedIn', 'MongoDB', 'SAP', 'Visa', 'PayPal', 'Juniper', 'PwC', 'EY', 'Spotify'],
       answer: {
         summary: 'Use an all-optional update model and apply only the fields the client sent.',
         blocks: [
@@ -402,7 +402,7 @@ export const fastapi = {
     },
     {
       title: 'What is dependency injection in FastAPI, and why is it useful?',
-      level: 'MEDIUM', asked: 74, companies: [],
+      level: 'MEDIUM', asked: 74, companies: ['Twitter (X)', 'Cisco', 'Airtel', 'Zoho', 'Akamai', 'Accenture', 'IBM', 'Atlassian', 'Huawei', 'Wipro', 'Infosys', 'Amazon', 'Ericsson', 'JPMorgan'],
       answer: {
         summary: 'A dependency is a function FastAPI runs before your endpoint; declare it with Depends() and its return value is injected.',
         blocks: [
@@ -417,7 +417,7 @@ export const fastapi = {
     },
     {
       title: 'How do sub-dependencies, class dependencies and router-level dependencies work?',
-      level: 'MEDIUM', asked: 50, companies: [],
+      level: 'MEDIUM', asked: 50, companies: ['Twilio', 'ServiceNow', 'Juniper', 'Texas Instruments', 'Jio', 'MediaTek', 'Razorpay', 'Wipro', 'Tesla', 'Uber', 'Zoho', 'Walmart'],
       answer: {
         summary: 'Dependencies compose, can be classes, and can be attached to routers or the whole app.',
         blocks: [
@@ -431,7 +431,7 @@ export const fastapi = {
     },
     {
       title: 'What is the difference between authentication and authorization?',
-      level: 'EASY', asked: 55, companies: [],
+      level: 'EASY', asked: 55, companies: ['ServiceNow', 'PhonePe', 'PwC', 'Persistent', 'Zomato', 'Siemens', 'Cisco', 'Honeywell', 'Google', 'SAP', 'Oracle', 'Stripe'],
       answer: {
         summary: 'Authentication verifies who you are; authorization decides what you may do.',
         blocks: [
@@ -443,7 +443,7 @@ export const fastapi = {
     },
     {
       title: 'How do you implement OAuth2 with JWT authentication in FastAPI?',
-      level: 'HARD', pro: true, asked: 66, companies: [],
+      level: 'HARD', pro: true, asked: 66, companies: ['Atlassian', 'Qualcomm', 'Broadcom', 'Huawei', 'Dell', 'Fortinet', 'Arista', 'Cognizant', 'Wipro', 'Intel', 'LTIMindtree', 'Zoho'],
       answer: {
         summary: 'A token endpoint verifies credentials and returns a signed JWT; a dependency decodes it on each request.',
         blocks: [
@@ -460,7 +460,7 @@ export const fastapi = {
     },
     {
       title: 'How do you protect an endpoint with an API key?',
-      level: 'MEDIUM', asked: 38, companies: [],
+      level: 'MEDIUM', asked: 38, companies: ['LTIMindtree', 'Amazon', 'Salesforce', 'Slack', 'Ericsson', 'JPMorgan', 'Lenovo', 'Red Hat', 'IBM', 'Jio', 'Deloitte', 'Barclays', 'Mphasis', 'Microsoft'],
       answer: {
         summary: 'Use APIKeyHeader as a dependency and compare in constant time. Suits service-to-service calls and simple internal tools.',
         blocks: [
@@ -474,7 +474,7 @@ export const fastapi = {
     },
     {
       title: 'How should passwords be stored?',
-      level: 'EASY', asked: 58, companies: [],
+      level: 'EASY', asked: 58, companies: ['Wipro', 'Razorpay', 'Nokia', 'Snowflake', 'Swiggy', 'Intel', 'Salesforce', 'Zomato', 'Cisco', 'Myntra', 'Atlassian', 'IBM', 'Twitter (X)'],
       answer: {
         summary: 'Never plaintext or reversible encryption; store a salted hash from a slow algorithm.',
         blocks: [
@@ -489,7 +489,7 @@ export const fastapi = {
     },
     {
       title: 'What is CORS, and how do you configure it in FastAPI?',
-      level: 'MEDIUM', asked: 61, companies: [],
+      level: 'MEDIUM', asked: 61, companies: ['Ericsson', 'ServiceNow', 'Cisco', 'Swiggy', 'Dell', 'Meta', 'GitHub', 'Amazon', 'Tech Mahindra', 'Arista', 'VMware', 'LTIMindtree', 'Fortinet'],
       answer: {
         summary: 'A browser rule blocking cross-origin calls unless the server allows them with CORS headers.',
         blocks: [
@@ -503,7 +503,7 @@ export const fastapi = {
     },
     {
       title: 'What is middleware, and when should you use it instead of a dependency?',
-      level: 'MEDIUM', asked: 52, companies: [],
+      level: 'MEDIUM', asked: 52, companies: ['Zomato', 'Cisco', 'Intel', 'Zoho', 'IBM', 'Google', 'VMware', 'Netflix', 'Uber', 'Akamai', 'Meesho', 'Airbnb', 'EY', 'Cloudflare'],
       answer: {
         summary: 'Middleware wraps every request and response; dependencies apply to specific routes.',
         blocks: [
@@ -516,7 +516,7 @@ export const fastapi = {
     },
     {
       title: 'How do you handle exceptions in FastAPI?',
-      level: 'MEDIUM', asked: 47, companies: [],
+      level: 'MEDIUM', asked: 47, companies: ['PhonePe', 'Cognizant', 'Ola', 'Meta', 'Accenture', 'Goldman Sachs', 'Snowflake', 'Datadog', 'Tesla', 'Spotify', 'Amazon', 'Twitter (X)', 'PwC'],
       answer: {
         summary: 'Raise HTTPException for expected errors; register handlers for consistent responses.',
         blocks: [
@@ -530,7 +530,7 @@ export const fastapi = {
     },
     {
       title: 'What are background tasks, and when should you use a task queue instead?',
-      level: 'MEDIUM', asked: 67, companies: [],
+      level: 'MEDIUM', asked: 67, companies: ['Infosys', 'Mphasis', 'Snowflake', 'Qualcomm', 'LTIMindtree', 'Nvidia', 'ServiceNow', 'Freshworks', 'VMware', 'Deloitte', 'Persistent', 'Twitter (X)'],
       answer: {
         summary: 'BackgroundTasks run after the response is sent but in-process, with no retries or persistence.',
         blocks: [
@@ -542,7 +542,7 @@ export const fastapi = {
     },
     {
       title: 'How do you handle file uploads?',
-      level: 'MEDIUM', asked: 51, companies: [],
+      level: 'MEDIUM', asked: 51, companies: ['Broadcom', 'Nokia', 'Atlassian', 'Samsung', 'Oracle', 'HCL', 'Amazon', 'Arista', 'Dell', 'Zoho', 'Palo Alto Networks', 'Ola', 'Microsoft'],
       answer: {
         summary: 'Use UploadFile with python-multipart, stream in chunks, and validate everything.',
         blocks: [
@@ -557,7 +557,7 @@ export const fastapi = {
     },
     {
       title: 'How do WebSockets work in FastAPI?',
-      level: 'MEDIUM', asked: 46, companies: [],
+      level: 'MEDIUM', asked: 46, companies: ['LinkedIn', 'Oracle', 'Samsung', 'Huawei', 'Microsoft', 'LTIMindtree', 'Siemens', 'Adobe', 'Amazon', 'ServiceNow', 'PwC', 'Twitter (X)'],
       answer: {
         summary: 'A long-lived two-way connection for chat, live updates and token streaming.',
         blocks: [
@@ -573,7 +573,7 @@ export const fastapi = {
     },
     {
       title: 'What are lifespan events, and how do you use them?',
-      level: 'MEDIUM', asked: 59, companies: [],
+      level: 'MEDIUM', asked: 59, companies: ['Snowflake', 'MediaTek', 'Walmart', 'Akamai', 'MongoDB', 'Qualcomm', 'Mphasis', 'Wipro', 'Airtel', 'Zomato', 'Dell', 'Twilio'],
       answer: {
         summary: 'Startup and shutdown logic as an async context manager, replacing deprecated on_event hooks.',
         blocks: [
@@ -586,7 +586,7 @@ export const fastapi = {
     },
     {
       title: 'Which response classes does FastAPI provide?',
-      level: 'EASY', asked: 34, companies: [],
+      level: 'EASY', asked: 34, companies: ['Meesho', 'PwC', 'MongoDB', 'GitHub', 'Databricks', 'Nvidia', 'Arista', 'SAP', 'Datadog', 'NetApp', 'Capgemini', 'Lenovo'],
       answer: {
         summary: 'JSON by default, plus HTML, text, redirect, file and streaming responses.',
         blocks: [
@@ -603,7 +603,7 @@ export const fastapi = {
     },
     {
       title: 'What security best practices apply to a FastAPI service?',
-      level: 'MEDIUM', asked: 56, companies: [],
+      level: 'MEDIUM', asked: 56, companies: ['HPE', 'F5', 'Ericsson', 'Zoho', 'Flipkart', 'Paytm', 'Netflix', 'VMware', 'Juniper', 'Cloudflare', 'Nokia', 'Cisco', 'AMD'],
       answer: {
         summary: 'Secure transport and secrets, strict input and output handling, and operational hardening.',
         blocks: [
@@ -617,7 +617,7 @@ export const fastapi = {
     },
     {
       title: 'How does FastAPI handle concurrency?',
-      level: 'HARD', pro: true, asked: 60, companies: [],
+      level: 'HARD', pro: true, asked: 60, companies: ['Google', 'Walmart', 'Infosys', 'Cisco', 'LTIMindtree', 'Nvidia', 'Stripe', 'Palo Alto Networks', 'PhonePe', 'Texas Instruments', 'Nokia', 'JPMorgan', 'Netflix', 'Fortinet'],
       answer: {
         summary: 'One event loop per worker for async I/O; a thread pool for sync endpoints; processes for real parallelism.',
         blocks: [
@@ -632,7 +632,7 @@ export const fastapi = {
     },
     {
       title: 'What are the most common async mistakes in FastAPI, and how do you fix them?',
-      level: 'HARD', pro: true, asked: 64, companies: [],
+      level: 'HARD', pro: true, asked: 64, companies: ['Meta', 'Freshworks', 'Goldman Sachs', 'Honeywell', 'GitLab', 'Capgemini', 'Amazon', 'Walmart', 'Paytm', 'Razorpay', 'Bosch', 'PayPal', 'Microsoft', 'Juniper'],
       answer: {
         summary: 'The biggest one is blocking the event loop inside async def.',
         blocks: [
@@ -646,7 +646,7 @@ export const fastapi = {
     },
     {
       title: 'How do you call several external APIs concurrently?',
-      level: 'MEDIUM', asked: 48, companies: [],
+      level: 'MEDIUM', asked: 48, companies: ['Slack', 'Databricks', 'Shopify', 'Mphasis', 'Razorpay', 'Tesla', 'Amazon', 'Swiggy', 'GitHub', 'Microsoft', 'Zoho', 'Barclays'],
       answer: {
         summary: 'asyncio.gather with a shared httpx.AsyncClient and timeouts.',
         blocks: [
@@ -661,7 +661,7 @@ export const fastapi = {
     },
     {
       title: 'How do you handle CPU-bound or long-running work?',
-      level: 'MEDIUM', asked: 55, companies: [],
+      level: 'MEDIUM', asked: 55, companies: ['Google', 'ServiceNow', 'PwC', 'Juniper', 'Stripe', 'JPMorgan', 'Meesho', 'Razorpay', 'Zoho', 'Dell', 'Accenture', 'PhonePe', 'Infosys'],
       answer: {
         summary: 'Keep it off the event loop and return a job ID immediately.',
         blocks: [
@@ -676,7 +676,7 @@ export const fastapi = {
     },
     {
       title: 'What is the difference between Uvicorn and Gunicorn, and how many workers should you run?',
-      level: 'MEDIUM', asked: 57, companies: [],
+      level: 'MEDIUM', asked: 57, companies: ['JPMorgan', 'Tech Mahindra', 'PayPal', 'Snowflake', 'Accenture', 'Bosch', 'Infosys', 'Cisco', 'IBM', 'Razorpay', 'Adobe', 'Atlassian'],
       answer: {
         summary: 'Uvicorn is the ASGI server; Gunicorn is a process manager that can supervise Uvicorn workers.',
         blocks: [
@@ -691,7 +691,7 @@ export const fastapi = {
     },
     {
       title: 'How do you connect FastAPI to a database with SQLAlchemy?',
-      level: 'MEDIUM', asked: 69, companies: [],
+      level: 'MEDIUM', asked: 69, companies: ['Barclays', 'Nokia', 'Goldman Sachs', 'Meta', 'Snap', 'Lenovo', 'Airbnb', 'LTIMindtree', 'Atlassian', 'Texas Instruments', 'Datadog', 'IBM', 'Walmart', 'MongoDB', 'Salesforce'],
       answer: {
         summary: 'Create the engine and session factory once; provide a session per request through a yield dependency.',
         blocks: [
@@ -706,7 +706,7 @@ export const fastapi = {
     },
     {
       title: 'How do you use async database access?',
-      level: 'HARD', pro: true, asked: 53, companies: [],
+      level: 'HARD', pro: true, asked: 53, companies: ['HCL', 'Razorpay', 'Meta', 'Ericsson', 'Amazon', 'LTIMindtree', 'Adobe', 'Salesforce', 'Capgemini', 'F5', 'Persistent', 'SAP', 'Bosch'],
       answer: {
         summary: 'Async engine and driver, and await every database call.',
         blocks: [
@@ -721,7 +721,7 @@ export const fastapi = {
     },
     {
       title: 'How do you return ORM objects through Pydantic response models?',
-      level: 'EASY', asked: 42, companies: [],
+      level: 'EASY', asked: 42, companies: ['Siemens', 'Accenture', 'Tech Mahindra', 'Qualcomm', 'Nokia', 'Atlassian', 'Dell', 'Freshworks', 'Huawei', 'Morgan Stanley', 'Nvidia', 'Spotify'],
       answer: {
         summary: 'Enable attribute-based validation on the schema.',
         blocks: [
@@ -735,7 +735,7 @@ export const fastapi = {
     },
     {
       title: 'What is connection pooling, and how do you size it?',
-      level: 'HARD', pro: true, asked: 49, companies: [],
+      level: 'HARD', pro: true, asked: 49, companies: ['Juniper', 'Mphasis', 'Broadcom', 'LTIMindtree', 'IBM', 'Cloudflare', 'Salesforce', 'F5', 'Apple', 'Ericsson', 'Dell', 'HCL', 'Amazon', 'Deloitte', 'Paytm'],
       answer: {
         summary: 'A pool reuses open DB connections. Total connections must stay under the database limit across all instances.',
         blocks: [
@@ -750,7 +750,7 @@ export const fastapi = {
     },
     {
       title: 'How do you implement pagination?',
-      level: 'MEDIUM', asked: 62, companies: [],
+      level: 'MEDIUM', asked: 62, companies: ['Spotify', 'Tech Mahindra', 'Fortinet', 'Oracle', 'Qualcomm', 'MediaTek', 'Jio', 'Netflix', 'F5', 'Ericsson', 'Intel', 'SAP', 'IBM', 'Akamai', 'Paytm'],
       answer: {
         summary: 'Offset pagination is simple; cursor (keyset) pagination stays fast and stable.',
         blocks: [
@@ -763,7 +763,7 @@ export const fastapi = {
     },
     {
       title: 'What is the N+1 query problem, and how do you avoid it?',
-      level: 'MEDIUM', asked: 63, companies: [],
+      level: 'MEDIUM', asked: 63, companies: ['Deloitte', 'Cloudflare', 'Myntra', 'ServiceNow', 'Lenovo', 'Cognizant', 'Accenture', 'Broadcom', 'Juniper', 'PayPal', 'NetApp', 'Salesforce', 'LTIMindtree'],
       answer: {
         summary: 'One query for parents plus one extra query per parent for related rows.',
         blocks: [
@@ -777,7 +777,7 @@ export const fastapi = {
     },
     {
       title: 'How do you manage transactions and database migrations?',
-      level: 'MEDIUM', asked: 45, companies: [],
+      level: 'MEDIUM', asked: 45, companies: ['KPMG', 'Persistent', 'Mphasis', 'Morgan Stanley', 'Zoom', 'Twilio', 'JPMorgan', 'Databricks', 'HPE', 'Swiggy', 'Palo Alto Networks', 'Red Hat', 'Meta', 'Amazon', 'Zomato'],
       answer: {
         summary: 'One unit of work per request, and versioned migrations with Alembic.',
         blocks: [
@@ -790,7 +790,7 @@ export const fastapi = {
     },
     {
       title: 'How do you test FastAPI applications?',
-      level: 'MEDIUM', asked: 58, companies: [],
+      level: 'MEDIUM', asked: 58, companies: ['Shopify', 'Myntra', 'Ola', 'Slack', 'Bosch', 'Texas Instruments', 'Swiggy', 'Nagarro', 'LinkedIn', 'Spotify', 'EY', 'ServiceNow'],
       answer: {
         summary: 'TestClient with pytest, covering success, validation errors and auth failures.',
         blocks: [
@@ -804,7 +804,7 @@ export const fastapi = {
     },
     {
       title: 'How do you replace dependencies (database, auth) in tests?',
-      level: 'MEDIUM', asked: 54, companies: [],
+      level: 'MEDIUM', asked: 54, companies: ['Cloudflare', 'Dropbox', 'Capgemini', 'Accenture', 'Dell', 'HCL', 'Akamai', 'Jio', 'Airtel', 'Amazon', 'Deloitte', 'F5', 'Arista', 'Goldman Sachs', 'Paytm'],
       answer: {
         summary: 'Swap them with app.dependency_overrides and clear after each test.',
         blocks: [
@@ -818,7 +818,7 @@ export const fastapi = {
     },
     {
       title: 'How do you manage configuration and secrets?',
-      level: 'MEDIUM', asked: 51, companies: [],
+      level: 'MEDIUM', asked: 51, companies: ['Cisco', 'Netflix', 'Huawei', 'Microsoft', 'VMware', 'Arista', 'Capgemini', 'Deloitte', 'Meta', 'Adobe', 'Tech Mahindra', 'Oracle', 'Stripe', 'Mphasis'],
       answer: {
         summary: 'pydantic-settings reads typed values from environment variables and fails fast.',
         blocks: [
@@ -833,7 +833,7 @@ export const fastapi = {
     },
     {
       title: 'How do you set up logging and request tracing?',
-      level: 'MEDIUM', asked: 40, companies: [],
+      level: 'MEDIUM', asked: 40, companies: ['Databricks', 'Twilio', 'AMD', 'Red Hat', 'Qualcomm', 'Jio', 'Snap', 'Twitter (X)', 'Spotify', 'GitLab', 'Mphasis', 'NetApp', 'TCS', 'Uber'],
       answer: {
         summary: 'Structured logs with a request ID, plus metrics, traces and error tracking.',
         blocks: [
@@ -847,7 +847,7 @@ export const fastapi = {
     },
     {
       title: 'How do you add rate limiting?',
-      level: 'MEDIUM', asked: 53, companies: [],
+      level: 'MEDIUM', asked: 53, companies: ['JPMorgan', 'Samsung', 'LTIMindtree', 'Lenovo', 'Meta', 'Walmart', 'Adobe', 'Atlassian', 'Visa', 'VMware', 'Snowflake', 'Fortinet', 'Meesho', 'Zoom'],
       answer: {
         summary: 'Limit per client (IP, API key or user) and return 429 with Retry-After.',
         blocks: [
@@ -861,7 +861,7 @@ export const fastapi = {
     },
     {
       title: 'How do you cache responses and expensive computations?',
-      level: 'MEDIUM', asked: 50, companies: [],
+      level: 'MEDIUM', asked: 50, companies: ['Zomato', 'Mphasis', 'Accenture', 'F5', 'Airtel', 'Stripe', 'HPE', 'Barclays', 'Dell', 'GitHub', 'TCS', 'SAP', 'Swiggy'],
       answer: {
         summary: 'Choose a cache layer by scope, and decide keys, expiry and invalidation up front.',
         blocks: [
@@ -877,7 +877,7 @@ export const fastapi = {
     },
     {
       title: 'How do you version an API?',
-      level: 'EASY', asked: 41, companies: [],
+      level: 'EASY', asked: 41, companies: ['LinkedIn', 'Qualcomm', 'KPMG', 'Juniper', 'Cisco', 'GitHub', 'Texas Instruments', 'Palo Alto Networks', 'Databricks', 'Barclays', 'JPMorgan', 'Capgemini', 'Meta', 'Zoom', 'Netflix'],
       answer: {
         summary: 'Put the version in the path and avoid breaking changes inside a version.',
         blocks: [
@@ -891,7 +891,7 @@ export const fastapi = {
     },
     {
       title: 'How do you containerize and deploy a FastAPI app with Docker?',
-      level: 'MEDIUM', asked: 61, companies: [],
+      level: 'MEDIUM', asked: 61, companies: ['Barclays', 'Mphasis', 'Intel', 'Shopify', 'Juniper', 'Nokia', 'Cloudflare', 'Paytm', 'SAP', 'Atlassian', 'Razorpay', 'VMware', 'Ericsson'],
       answer: {
         summary: 'Slim image, cached dependency layer, non-root user, Uvicorn on 0.0.0.0.',
         blocks: [
@@ -907,7 +907,7 @@ export const fastapi = {
     },
     {
       title: 'What are health and readiness endpoints?',
-      level: 'EASY', asked: 44, companies: [],
+      level: 'EASY', asked: 44, companies: ['LTIMindtree', 'Freshworks', 'PayPal', 'Google', 'Morgan Stanley', 'Cisco', 'Visa', 'Spotify', 'Adobe', 'HCL', 'Snap', 'Microsoft', 'Datadog', 'Mphasis'],
       answer: {
         summary: 'Liveness says the process is up; readiness says dependencies are ready for traffic.',
         blocks: [

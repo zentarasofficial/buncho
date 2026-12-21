@@ -5,7 +5,7 @@ export const fineTuning = {
   questions: [
     {
       title: 'How do you decide between prompt engineering, RAG and fine-tuning?',
-      level: 'MEDIUM', asked: 78, companies: [],
+      level: 'MEDIUM', asked: 78, companies: ['Ola', 'Morgan Stanley', 'Freshworks', 'Mphasis', 'Netflix', 'Huawei', 'Cognizant', 'Honeywell', 'Salesforce', 'GitLab', 'Broadcom', 'Oracle', 'Paytm'],
       answer: {
         summary: 'Prompting and retrieval change what the model sees; fine-tuning changes how it responds.',
         blocks: [
@@ -20,7 +20,7 @@ export const fineTuning = {
     },
     {
       title: 'What is the difference between continued pretraining, supervised fine-tuning, instruction tuning and preference tuning?',
-      level: 'MEDIUM', asked: 60, companies: [],
+      level: 'MEDIUM', asked: 60, companies: ['Cognizant', 'Microsoft', 'Datadog', 'LinkedIn', 'Walmart', 'Huawei', 'Netflix', 'GitHub', 'Tesla', 'Goldman Sachs', 'Twilio', 'Red Hat'],
       answer: {
         summary: 'Four stages that add knowledge, task behaviour, general instruction following and preferences.',
         blocks: [
@@ -35,7 +35,7 @@ export const fineTuning = {
     },
     {
       title: 'Should you start from a base model or an instruction-tuned (chat) model?',
-      level: 'EASY', asked: 45, companies: [],
+      level: 'EASY', asked: 45, companies: ['Airtel', 'Flipkart', 'Broadcom', 'Nvidia', 'Amazon', 'SAP', 'Red Hat', 'Datadog', 'Capgemini', 'Dell', 'Twilio', 'Stripe', 'Cloudflare', 'Infosys'],
       answer: {
         summary: 'For most application tasks, start from the instruction-tuned variant.',
         blocks: [
@@ -48,7 +48,7 @@ export const fineTuning = {
     },
     {
       title: 'Walk me through how you fine-tune an LLM end to end.',
-      level: 'MEDIUM', asked: 82, companies: [],
+      level: 'MEDIUM', asked: 82, companies: ['Zoom', 'ServiceNow', 'Microsoft', 'Morgan Stanley', 'Datadog', 'GitLab', 'Infosys', 'Deloitte', 'Fortinet', 'Akamai', 'Freshworks', 'Persistent', 'Databricks', 'NetApp'],
       answer: {
         summary: 'Baseline first, then data, training, evaluation and a careful rollout.',
         blocks: [
@@ -64,7 +64,7 @@ export const fineTuning = {
     },
     {
       title: 'How do you prepare a high-quality fine-tuning dataset?',
-      level: 'MEDIUM', asked: 66, companies: [],
+      level: 'MEDIUM', asked: 66, companies: ['AMD', 'Mphasis', 'PhonePe', 'Salesforce', 'Freshworks', 'Ola', 'Meesho', 'Barclays', 'Zoho', 'Infosys', 'Spotify', 'Akamai'],
       answer: {
         summary: 'Realistic prompts, correct consistent responses, clean data, edge-case coverage and versioning.',
         blocks: [
@@ -79,7 +79,7 @@ export const fineTuning = {
     },
     {
       title: 'What is a chat template, and what goes wrong if you get it wrong?',
-      level: 'EASY', asked: 48, companies: [],
+      level: 'EASY', asked: 48, companies: ['Nokia', 'Oracle', 'Accenture', 'GitHub', 'Meesho', 'Texas Instruments', 'Goldman Sachs', 'Twitter (X)', 'Bosch', 'Deloitte', 'Razorpay', 'Walmart', 'Tech Mahindra'],
       answer: {
         summary: 'It formats messages into the exact token sequence (role and end-of-turn tokens) the model was trained on.',
         blocks: [
@@ -94,7 +94,7 @@ export const fineTuning = {
     },
     {
       title: 'What is loss masking, and why train only on the response tokens?',
-      level: 'MEDIUM', asked: 52, companies: [],
+      level: 'MEDIUM', asked: 52, companies: ['Juniper', 'Qualcomm', 'Palo Alto Networks', 'MongoDB', 'Broadcom', 'Ola', 'Nokia', 'Visa', 'VMware', 'Salesforce', 'EY', 'Zoom', 'Meesho', 'Oracle'],
       answer: {
         summary: 'Prompt token labels are set to an ignore value so loss is computed only on the assistant response.',
         blocks: [
@@ -108,7 +108,7 @@ export const fineTuning = {
     },
     {
       title: 'How much data do you need for supervised fine-tuning?',
-      level: 'EASY', asked: 63, companies: [],
+      level: 'EASY', asked: 63, companies: ['Palo Alto Networks', 'Juniper', 'Zoho', 'Amazon', 'Cisco', 'Uber', 'Mphasis', 'Tesla', 'Adobe', 'Zoom', 'Red Hat', 'AMD', 'Databricks', 'MongoDB', 'Walmart'],
       answer: {
         summary: 'Quality and diversity beat quantity; start small and add targeted data.',
         blocks: [
@@ -123,7 +123,7 @@ export const fineTuning = {
     },
     {
       title: 'Can you use synthetic data for fine-tuning? What are the risks?',
-      level: 'MEDIUM', asked: 55, companies: [],
+      level: 'MEDIUM', asked: 55, companies: ['Nokia', 'Cisco', 'Twitter (X)', 'Nagarro', 'Morgan Stanley', 'Apple', 'Mphasis', 'SAP', 'Barclays', 'Airbnb', 'Nvidia', 'Texas Instruments', 'Samsung', 'VMware'],
       answer: {
         summary: 'Yes, a stronger model can generate or augment data, but filter it and test on real cases.',
         blocks: [
@@ -135,7 +135,7 @@ export const fineTuning = {
     },
     {
       title: 'How do you split data and prevent contamination between training and evaluation sets?',
-      level: 'MEDIUM', asked: 41, companies: [],
+      level: 'MEDIUM', asked: 41, companies: ['Twitter (X)', 'Mphasis', 'Jio', 'Razorpay', 'Shopify', 'Accenture', 'IBM', 'PwC', 'Meta', 'Google', 'Visa', 'Persistent'],
       answer: {
         summary: 'Separate validation and test sets, deduplicate across splits and split by group or time when needed.',
         blocks: [
@@ -150,7 +150,7 @@ export const fineTuning = {
     },
     {
       title: 'How do you govern training data for fine-tuning (licensing, PII, toxicity, consent)?',
-      level: 'MEDIUM', asked: 36, companies: [],
+      level: 'MEDIUM', asked: 36, companies: ['PayPal', 'Bosch', 'Mphasis', 'Paytm', 'ServiceNow', 'Nagarro', 'Texas Instruments', 'Nokia', 'Persistent', 'Arista', 'Intel', 'Ericsson'],
       answer: {
         summary: 'Track provenance, remove what you cannot use, and keep audit logs.',
         blocks: [
@@ -165,7 +165,7 @@ export const fineTuning = {
     },
     {
       title: 'What should you consider when choosing the maximum sequence length for training?',
-      level: 'MEDIUM', asked: 33, companies: [],
+      level: 'MEDIUM', asked: 33, companies: ['Broadcom', 'MediaTek', 'Nagarro', 'Spotify', 'HPE', 'Flipkart', 'Huawei', 'Salesforce', 'HCL', 'Myntra', 'Qualcomm', 'Cisco', 'Paytm', 'Deloitte', 'Bosch'],
       answer: {
         summary: 'Cover your real inputs and outputs with the smallest length that works.',
         blocks: [
@@ -180,7 +180,7 @@ export const fineTuning = {
     },
     {
       title: 'What are the trade-offs between full fine-tuning, LoRA and QLoRA?',
-      level: 'MEDIUM', asked: 85, companies: [],
+      level: 'MEDIUM', asked: 85, companies: ['MongoDB', 'LinkedIn', 'GitLab', 'Snap', 'GitHub', 'Siemens', 'PhonePe', 'Stripe', 'PwC', 'Morgan Stanley', 'Myntra', 'Zomato', 'Google'],
       answer: {
         summary: 'Choose by budget, model size and how far the target behaviour is from the base model.',
         blocks: [
@@ -194,7 +194,7 @@ export const fineTuning = {
     },
     {
       title: 'How does LoRA work?',
-      level: 'HARD', pro: true, asked: 88, companies: [],
+      level: 'HARD', pro: true, asked: 88, companies: ['Wipro', 'Apple', 'Databricks', 'LTIMindtree', 'Mphasis', 'Adobe', 'MediaTek', 'Ericsson', 'AMD', 'ServiceNow', 'Airtel', 'Palo Alto Networks', 'MongoDB'],
       answer: {
         summary: 'Freeze W0 and learn a low-rank update B·A; only the small matrices get gradients.',
         blocks: [
@@ -210,7 +210,7 @@ export const fineTuning = {
     },
     {
       title: 'How do you choose LoRA rank, alpha and dropout?',
-      level: 'MEDIUM', asked: 57, companies: [],
+      level: 'MEDIUM', asked: 57, companies: ['ServiceNow', 'Swiggy', 'Shopify', 'GitLab', 'Freshworks', 'Datadog', 'Persistent', 'Zoom', 'Myntra', 'GitHub', 'Morgan Stanley', 'EY', 'Jio'],
       answer: {
         summary: 'Rank sets capacity, alpha sets scale, dropout adds light regularization. Tune against validation and regression suites.',
         blocks: [
@@ -224,7 +224,7 @@ export const fineTuning = {
     },
     {
       title: 'Which modules should LoRA target?',
-      level: 'EASY', asked: 44, companies: [],
+      level: 'EASY', asked: 44, companies: ['Freshworks', 'Fortinet', 'AMD', 'Dell', 'Intel', 'Adobe', 'Deloitte', 'Wipro', 'Meesho', 'TCS', 'Spotify', 'MediaTek'],
       answer: {
         summary: 'Current practice targets all linear layers rather than only attention q and v.',
         blocks: [
@@ -237,7 +237,7 @@ export const fineTuning = {
     },
     {
       title: 'What is QLoRA, and what makes it memory-efficient?',
-      level: 'HARD', pro: true, asked: 70, companies: [],
+      level: 'HARD', pro: true, asked: 70, companies: ['Siemens', 'LinkedIn', 'Goldman Sachs', 'Samsung', 'EY', 'Nokia', 'Ericsson', 'Jio', 'GitLab', 'Uber', 'F5', 'Huawei', 'Wipro', 'GitHub'],
       answer: {
         summary: 'A 4-bit frozen base with higher-precision LoRA adapters, plus two memory tricks.',
         blocks: [
@@ -252,7 +252,7 @@ export const fineTuning = {
     },
     {
       title: 'What other parameter-efficient fine-tuning methods exist?',
-      level: 'MEDIUM', asked: 38, companies: [],
+      level: 'MEDIUM', asked: 38, companies: ['Juniper', 'Amazon', 'Samsung', 'Broadcom', 'Dell', 'Cloudflare', 'Palo Alto Networks', 'Wipro', 'Tech Mahindra', 'HCL', 'Mphasis', 'Texas Instruments', 'EY', 'Akamai'],
       answer: {
         summary: 'Adapters, prefix and prompt tuning, IA3 and DoRA; LoRA stays the default.',
         blocks: [
@@ -268,7 +268,7 @@ export const fineTuning = {
     },
     {
       title: 'How much GPU memory does full fine-tuning need?',
-      level: 'HARD', pro: true, asked: 64, companies: [],
+      level: 'HARD', pro: true, asked: 64, companies: ['ServiceNow', 'Juniper', 'JPMorgan', 'Capgemini', 'Twitter (X)', 'SAP', 'Meta', 'Oracle', 'Flipkart', 'MongoDB', 'Cisco', 'Apple'],
       answer: {
         summary: 'About 16 bytes per parameter with mixed precision and Adam, before activations.',
         blocks: [
@@ -284,7 +284,7 @@ export const fineTuning = {
     },
     {
       title: 'You have 2,000 labeled examples and one 40 GB GPU. How do you fine-tune a 13B model?',
-      level: 'HARD', pro: true, asked: 80, companies: [],
+      level: 'HARD', pro: true, asked: 80, companies: ['Goldman Sachs', 'Cloudflare', 'Salesforce', 'Flipkart', 'LTIMindtree', 'Akamai', 'Cognizant', 'Ericsson', 'Airtel', 'Capgemini', 'Juniper', 'Accenture'],
       answer: {
         summary: 'Full fine-tuning is out (well over 200 GB). Use QLoRA; the 4-bit base is roughly 7 to 8 GB.',
         blocks: [
@@ -300,7 +300,7 @@ export const fineTuning = {
     },
     {
       title: 'How do gradient checkpointing, gradient accumulation and mixed precision help?',
-      level: 'MEDIUM', asked: 59, companies: [],
+      level: 'MEDIUM', asked: 59, companies: ['ServiceNow', 'VMware', 'Goldman Sachs', 'Databricks', 'PhonePe', 'Meta', 'Mphasis', 'Dropbox', 'Morgan Stanley', 'Arista', 'Airbnb', 'Swiggy', 'Samsung', 'Nokia', 'Red Hat'],
       answer: {
         summary: 'Three standard ways to fit bigger models and batches in memory.',
         blocks: [
@@ -315,7 +315,7 @@ export const fineTuning = {
     },
     {
       title: 'How do you train across multiple GPUs: data parallelism, FSDP, DeepSpeed ZeRO and model parallelism?',
-      level: 'HARD', pro: true, asked: 54, companies: [],
+      level: 'HARD', pro: true, asked: 54, companies: ['Broadcom', 'Airtel', 'Deloitte', 'Palo Alto Networks', 'Samsung', 'Uber', 'Texas Instruments', 'AMD', 'Visa', 'Qualcomm', 'Zoom', 'Snap', 'Mphasis'],
       answer: {
         summary: 'Replicate, shard or split the model, and mind communication cost.',
         blocks: [
@@ -331,7 +331,7 @@ export const fineTuning = {
     },
     {
       title: 'Which libraries and tools do you use for fine-tuning?',
-      level: 'EASY', asked: 47, companies: [],
+      level: 'EASY', asked: 47, companies: ['EY', 'SAP', 'Dell', 'Cognizant', 'MongoDB', 'MediaTek', 'Datadog', 'Cisco', 'Mphasis', 'Juniper', 'Nvidia', 'Snowflake'],
       answer: {
         summary: 'Hugging Face Transformers, PEFT, TRL and bitsandbytes are the standard stack.',
         blocks: [
@@ -345,7 +345,7 @@ export const fineTuning = {
     },
     {
       title: 'How would you serve many LoRA adapters on one base model?',
-      level: 'HARD', pro: true, asked: 51, companies: [],
+      level: 'HARD', pro: true, asked: 51, companies: ['Nokia', 'Netflix', 'Dell', 'Atlassian', 'Mphasis', 'Tech Mahindra', 'Accenture', 'Apple', 'Cloudflare', 'LTIMindtree', 'Zoho', 'Cisco'],
       answer: {
         summary: 'Load the base once and apply the right small adapter per request.',
         blocks: [
@@ -358,7 +358,7 @@ export const fineTuning = {
     },
     {
       title: 'Can LoRA teach a model new knowledge?',
-      level: 'MEDIUM', asked: 62, companies: [],
+      level: 'MEDIUM', asked: 62, companies: ['Qualcomm', 'PayPal', 'Jio', 'Datadog', 'Snap', 'Amazon', 'GitHub', 'Swiggy', 'Tesla', 'Myntra', 'Morgan Stanley', 'Walmart', 'JPMorgan', 'Deloitte'],
       answer: {
         summary: 'LoRA and SFT mainly shape behaviour; fact memorization is unreliable and hard to update.',
         blocks: [
@@ -373,7 +373,7 @@ export const fineTuning = {
     },
     {
       title: 'Why can\'t we just use supervised fine-tuning for alignment?',
-      level: 'MEDIUM', asked: 46, companies: [],
+      level: 'MEDIUM', asked: 46, companies: ['Walmart', 'Freshworks', 'Infosys', 'Persistent', 'Paytm', 'LinkedIn', 'Nokia', 'Dropbox', 'Snowflake', 'Myntra', 'Stripe', 'Razorpay', 'JPMorgan', 'Swiggy', 'Lenovo'],
       answer: {
         summary: 'SFT imitates demonstrations but never learns what to avoid or which of two answers is better.',
         blocks: [
@@ -387,7 +387,7 @@ export const fineTuning = {
     },
     {
       title: 'Walk me through how RLHF works end to end.',
-      level: 'HARD', pro: true, asked: 79, companies: [],
+      level: 'HARD', pro: true, asked: 79, companies: ['Wipro', 'Intel', 'Capgemini', 'Atlassian', 'Samsung', 'Fortinet', 'Paytm', 'Salesforce', 'IBM', 'Meta', 'PayPal', 'Uber', 'Netflix', 'Cisco'],
       answer: {
         summary: 'SFT, then a reward model, then PPO with a KL penalty. Effective but expensive and unstable.',
         blocks: [
@@ -402,7 +402,7 @@ export const fineTuning = {
     },
     {
       title: 'How is a reward model trained, and what can go wrong?',
-      level: 'HARD', pro: true, asked: 43, companies: [],
+      level: 'HARD', pro: true, asked: 43, companies: ['Barclays', 'JPMorgan', 'Razorpay', 'HPE', 'Cisco', 'Snowflake', 'Walmart', 'Freshworks', 'MediaTek', 'PayPal', 'AMD', 'Zomato', 'EY'],
       answer: {
         summary: 'A language model with a scalar head, trained on preference pairs with a Bradley-Terry style loss.',
         blocks: [
@@ -415,7 +415,7 @@ export const fineTuning = {
     },
     {
       title: 'What is PPO doing in RLHF, and what does the KL penalty do?',
-      level: 'HARD', pro: true, asked: 52, companies: [],
+      level: 'HARD', pro: true, asked: 52, companies: ['Google', 'Ericsson', 'Zoom', 'Mphasis', 'Akamai', 'EY', 'Intel', 'Snowflake', 'Apple', 'PhonePe', 'Texas Instruments', 'Barclays', 'Spotify', 'Netflix'],
       answer: {
         summary: 'PPO updates the policy with clipped, advantage-based steps; the KL penalty stops it drifting from the reference model.',
         blocks: [
@@ -429,7 +429,7 @@ export const fineTuning = {
     },
     {
       title: 'What is DPO, and how does it work?',
-      level: 'HARD', pro: true, asked: 84, companies: [],
+      level: 'HARD', pro: true, asked: 84, companies: ['Accenture', 'Persistent', 'Flipkart', 'Cisco', 'ServiceNow', 'Freshworks', 'SAP', 'GitLab', 'Jio', 'Salesforce', 'PhonePe', 'Ericsson', 'Samsung', 'Adobe'],
       answer: {
         summary: 'Direct Preference Optimization trains on preference pairs without a reward model or RL loop.',
         blocks: [
@@ -444,7 +444,7 @@ export const fineTuning = {
     },
     {
       title: 'Why did DPO largely replace PPO-based RLHF in many pipelines, and when is PPO still better?',
-      level: 'HARD', pro: true, asked: 58, companies: [],
+      level: 'HARD', pro: true, asked: 58, companies: ['Wipro', 'Nvidia', 'Google', 'Snap', 'Salesforce', 'Samsung', 'F5', 'Freshworks', 'Oracle', 'Dell', 'Juniper', 'Microsoft', 'Zoho'],
       answer: {
         summary: 'DPO is simpler, cheaper and more stable, but limited to offline data.',
         blocks: [
@@ -456,7 +456,7 @@ export const fineTuning = {
     },
     {
       title: 'What are KTO, ORPO and IPO, and how do they differ from DPO?',
-      level: 'HARD', pro: true, asked: 35, companies: [],
+      level: 'HARD', pro: true, asked: 35, companies: ['Texas Instruments', 'Amazon', 'Databricks', 'Zoho', 'Airtel', 'Cloudflare', 'Uber', 'PwC', 'Ericsson', 'Jio', 'MediaTek', 'PayPal', 'Persistent', 'Swiggy', 'GitHub'],
       answer: {
         summary: 'Variants that change the data format or objective; compare them empirically on your eval set.',
         blocks: [
@@ -470,7 +470,7 @@ export const fineTuning = {
     },
     {
       title: 'What is GRPO, and how does it differ from PPO?',
-      level: 'HARD', pro: true, asked: 73, companies: [],
+      level: 'HARD', pro: true, asked: 73, companies: ['PayPal', 'Cognizant', 'Meesho', 'Meta', 'Paytm', 'PwC', 'Swiggy', 'Uber', 'Barclays', 'LinkedIn', 'Tesla', 'F5'],
       answer: {
         summary: 'Group Relative Policy Optimization uses group-relative rewards as advantages, with no critic model.',
         blocks: [
@@ -485,7 +485,7 @@ export const fineTuning = {
     },
     {
       title: 'What is RLVR (reinforcement learning with verifiable rewards), and when should you use it instead of a learned reward model?',
-      level: 'HARD', pro: true, asked: 56, companies: [],
+      level: 'HARD', pro: true, asked: 56, companies: ['Dropbox', 'Lenovo', 'Tech Mahindra', 'Nokia', 'Siemens', 'Ola', 'Arista', 'TCS', 'Ericsson', 'Texas Instruments', 'Honeywell', 'HCL'],
       answer: {
         summary: 'A programmatic checker is the reward. Use it whenever correctness can be verified automatically.',
         blocks: [
@@ -497,7 +497,7 @@ export const fineTuning = {
     },
     {
       title: 'What is reward hacking, and how do you detect and mitigate it?',
-      level: 'HARD', pro: true, asked: 50, companies: [],
+      level: 'HARD', pro: true, asked: 50, companies: ['Mphasis', 'TCS', 'Razorpay', 'HCL', 'Juniper', 'Microsoft', 'Walmart', 'Samsung', 'NetApp', 'Infosys', 'Airbnb', 'PayPal', 'Visa', 'Tech Mahindra', 'IBM'],
       answer: {
         summary: 'The policy scores high without doing the intended task.',
         blocks: [
@@ -510,7 +510,7 @@ export const fineTuning = {
     },
     {
       title: 'How do you collect and improve preference data?',
-      level: 'MEDIUM', asked: 40, companies: [],
+      level: 'MEDIUM', asked: 40, companies: ['Samsung', 'Tech Mahindra', 'Nokia', 'Nvidia', 'F5', 'Huawei', 'Cisco', 'Oracle', 'Airtel', 'Uber', 'Zoho', 'Capgemini'],
       answer: {
         summary: 'Mix human, product and AI feedback, with strong quality controls.',
         blocks: [
@@ -524,7 +524,7 @@ export const fineTuning = {
     },
     {
       title: 'What are rejection sampling and best-of-n fine-tuning?',
-      level: 'MEDIUM', asked: 34, companies: [],
+      level: 'MEDIUM', asked: 34, companies: ['Dropbox', 'Atlassian', 'EY', 'IBM', 'Morgan Stanley', 'GitLab', 'HPE', 'Persistent', 'Amazon', 'Zomato', 'Myntra', 'Fortinet', 'Microsoft', 'Meesho', 'ServiceNow'],
       answer: {
         summary: 'Sample several responses, keep the best, and run plain SFT on them.',
         blocks: [
@@ -540,7 +540,7 @@ export const fineTuning = {
     },
     {
       title: 'How would you design a preference-tuning pipeline for a product LLM?',
-      level: 'HARD', pro: true, asked: 49, companies: [],
+      level: 'HARD', pro: true, asked: 49, companies: ['Myntra', 'Red Hat', 'Airtel', 'Nvidia', 'Spotify', 'Salesforce', 'JPMorgan', 'Cognizant', 'Snap', 'LinkedIn', 'Bosch', 'Tech Mahindra', 'Fortinet', 'PwC', 'Twilio'],
       answer: {
         summary: 'SFT first, then labeled preferences, DPO or RLVR, and a gradual rollout.',
         blocks: [
@@ -556,7 +556,7 @@ export const fineTuning = {
     },
     {
       title: 'Which hyperparameters matter most in fine-tuning, and what are typical values?',
-      level: 'MEDIUM', asked: 67, companies: [],
+      level: 'MEDIUM', asked: 67, companies: ['Nokia', 'Honeywell', 'IBM', 'Huawei', 'Goldman Sachs', 'Deloitte', 'Google', 'Slack', 'Myntra', 'Datadog', 'LTIMindtree', 'PwC', 'Fortinet', 'GitLab'],
       answer: {
         summary: 'Learning rate is the most sensitive; tune on validation metrics and change one thing at a time.',
         blocks: [
@@ -572,7 +572,7 @@ export const fineTuning = {
     },
     {
       title: 'What is the role of warmup and learning-rate scheduling?',
-      level: 'EASY', asked: 37, companies: [],
+      level: 'EASY', asked: 37, companies: ['Meesho', 'EY', 'Zoom', 'Stripe', 'Datadog', 'KPMG', 'Snap', 'Honeywell', 'Barclays', 'GitHub', 'ServiceNow', 'Airbnb', 'Freshworks', 'Tesla'],
       answer: {
         summary: 'Warmup avoids early instability; decay lets the model settle.',
         blocks: [
@@ -585,7 +585,7 @@ export const fineTuning = {
     },
     {
       title: 'How do you tell if a fine-tune is overfitting, and what do you do?',
-      level: 'MEDIUM', asked: 55, companies: [],
+      level: 'MEDIUM', asked: 55, companies: ['Ola', 'Shopify', 'Visa', 'Databricks', 'HPE', 'SAP', 'GitLab', 'Zomato', 'GitHub', 'Texas Instruments', 'Swiggy', 'Palo Alto Networks', 'Bosch', 'Red Hat'],
       answer: {
         summary: 'Training loss keeps falling while validation loss flattens or rises.',
         blocks: [
@@ -598,7 +598,7 @@ export const fineTuning = {
     },
     {
       title: 'How do you detect and mitigate catastrophic forgetting?',
-      level: 'HARD', pro: true, asked: 61, companies: [],
+      level: 'HARD', pro: true, asked: 61, companies: ['Microsoft', 'MediaTek', 'Broadcom', 'NetApp', 'Wipro', 'LTIMindtree', 'Netflix', 'Salesforce', 'Uber', 'Barclays', 'HCL', 'ServiceNow', 'SAP'],
       answer: {
         summary: 'Compare general capabilities before and after tuning; use parameter-efficient methods and replay.',
         blocks: [
@@ -611,7 +611,7 @@ export const fineTuning = {
     },
     {
       title: 'Your training loss is not decreasing, spikes, or becomes NaN. How do you debug it?',
-      level: 'HARD', pro: true, asked: 68, companies: [],
+      level: 'HARD', pro: true, asked: 68, companies: ['Cisco', 'Freshworks', 'Shopify', 'Persistent', 'Snap', 'Barclays', 'Adobe', 'MediaTek', 'Lenovo', 'Morgan Stanley', 'Arista', 'PwC', 'LinkedIn'],
       answer: {
         summary: 'Check data first, then learning rate, then try to overfit a tiny subset.',
         blocks: [
@@ -626,7 +626,7 @@ export const fineTuning = {
     },
     {
       title: 'Training loss looks fine but the model\'s outputs are bad, or it never stops generating. What do you check?',
-      level: 'HARD', pro: true, asked: 59, companies: [],
+      level: 'HARD', pro: true, asked: 59, companies: ['LTIMindtree', 'ServiceNow', 'F5', 'Qualcomm', 'Cisco', 'Palo Alto Networks', 'Paytm', 'Samsung', 'Snap', 'HPE', 'Deloitte', 'Barclays', 'Zoom', 'Huawei', 'Airtel'],
       answer: {
         summary: 'Usually a template or end-of-sequence token problem rather than the loss.',
         blocks: [
@@ -641,7 +641,7 @@ export const fineTuning = {
     },
     {
       title: 'How do you evaluate a fine-tuned model?',
-      level: 'MEDIUM', asked: 72, companies: [],
+      level: 'MEDIUM', asked: 72, companies: ['Tech Mahindra', 'Nokia', 'LTIMindtree', 'Ericsson', 'Airtel', 'IBM', 'Visa', 'EY', 'Freshworks', 'Nvidia', 'Myntra', 'Deloitte', 'Lenovo', 'HCL'],
       answer: {
         summary: 'Task metrics on a clean test set, baselines, a regression suite and online checks.',
         blocks: [
@@ -656,7 +656,7 @@ export const fineTuning = {
     },
     {
       title: 'What should a promotion gate for a new fine-tuned model include?',
-      level: 'HARD', pro: true, asked: 39, companies: [],
+      level: 'HARD', pro: true, asked: 39, companies: ['Myntra', 'F5', 'Oracle', 'Accenture', 'Tech Mahindra', 'Deloitte', 'Netflix', 'Broadcom', 'Meta', 'Amazon', 'Nokia', 'PayPal', 'Ericsson', 'Wipro'],
       answer: {
         summary: 'Quality thresholds, no regressions, operational checks and full traceability.',
         blocks: [
@@ -671,7 +671,7 @@ export const fineTuning = {
     },
     {
       title: 'Merge the adapter or keep it separate? How do you deploy a fine-tuned model?',
-      level: 'MEDIUM', asked: 53, companies: [],
+      level: 'MEDIUM', asked: 53, companies: ['Shopify', 'Tesla', 'JPMorgan', 'Akamai', 'NetApp', 'TCS', 'Barclays', 'Apple', 'Uber', 'Meta', 'Ericsson', 'Flipkart', 'Texas Instruments', 'Twitter (X)'],
       answer: {
         summary: 'Merge for lowest latency and one artifact; keep separate to share a base across tasks or tenants.',
         blocks: [
@@ -685,7 +685,7 @@ export const fineTuning = {
     },
     {
       title: 'How do you estimate the cost and time of a fine-tuning run?',
-      level: 'HARD', pro: true, asked: 45, companies: [],
+      level: 'HARD', pro: true, asked: 45, companies: ['Texas Instruments', 'Freshworks', 'Cisco', 'Juniper', 'Jio', 'Palo Alto Networks', 'Accenture', 'Dropbox', 'LTIMindtree', 'KPMG', 'Apple', 'LinkedIn', 'Airtel', 'Stripe', 'Snap'],
       answer: {
         summary: 'Full fine-tuning compute is about 6 x parameters x tokens FLOPs.',
         blocks: [
@@ -701,7 +701,7 @@ export const fineTuning = {
     },
     {
       title: 'When would you use a managed fine-tuning service instead of training yourself?',
-      level: 'EASY', asked: 42, companies: [],
+      level: 'EASY', asked: 42, companies: ['Persistent', 'Meta', 'Palo Alto Networks', 'Amazon', 'Accenture', 'Texas Instruments', 'Flipkart', 'Goldman Sachs', 'Ericsson', 'Barclays', 'Myntra', 'Visa', 'Akamai', 'Snowflake'],
       answer: {
         summary: 'Managed is quick for simple gains; self-hosting gives control and scale economics.',
         blocks: [
@@ -714,7 +714,7 @@ export const fineTuning = {
     },
     {
       title: 'When would you distill a model instead of fine-tuning it directly?',
-      level: 'MEDIUM', asked: 44, companies: [],
+      level: 'MEDIUM', asked: 44, companies: ['Arista', 'JPMorgan', 'Akamai', 'Cloudflare', 'Apple', 'Meta', 'Tech Mahindra', 'Juniper', 'PayPal', 'F5', 'Fortinet', 'Snap', 'Walmart', 'Zoho', 'KPMG'],
       answer: {
         summary: 'Fine-tuning adapts behaviour; distillation transfers a large teacher into a smaller student to cut latency and cost.',
         blocks: [
@@ -729,7 +729,7 @@ export const fineTuning = {
     },
     {
       title: 'How do you version and govern fine-tuned models?',
-      level: 'MEDIUM', asked: 37, companies: [],
+      level: 'MEDIUM', asked: 37, companies: ['ServiceNow', 'Apple', 'Infosys', 'PayPal', 'TCS', 'Nvidia', 'Netflix', 'Capgemini', 'Zoho', 'Airtel', 'Dell', 'AMD', 'Ericsson', 'Visa'],
       answer: {
         summary: 'Version everything that determines the model and gate promotion through a registry.',
         blocks: [
@@ -744,7 +744,7 @@ export const fineTuning = {
     },
     {
       title: 'What are the privacy risks of fine-tuning on private data, and how do you reduce them?',
-      level: 'HARD', pro: true, asked: 48, companies: [],
+      level: 'HARD', pro: true, asked: 48, companies: ['NetApp', 'Juniper', 'Jio', 'Huawei', 'Nokia', 'Oracle', 'Salesforce', 'Atlassian', 'Adobe', 'Fortinet', 'Nagarro', 'Mphasis', 'MediaTek', 'LTIMindtree', 'Flipkart'],
       answer: {
         summary: 'Models can memorize and reproduce rare strings, especially with many epochs or small datasets.',
         blocks: [

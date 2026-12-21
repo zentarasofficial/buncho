@@ -7,9 +7,7 @@ export const deepLearning = {
   questions: [
     {
       title: 'What is a neural network, and why do we need non-linear activation functions?',
-      level: 'EASY',
-      asked: 80,
-      companies: [],
+      level: 'EASY', pro: true, asked: 80, companies: ['Barclays', 'SAP', 'Mphasis', 'Ericsson', 'Red Hat', 'Zoho', 'GitLab', 'Stripe', 'MediaTek', 'Google', 'Nokia', 'Netflix', 'Spotify', 'Oracle'],
       answer: {
         summary: 'A neural network stacks layers of neurons. Without non-linear activations, all those layers collapse into one linear transformation.',
         blocks: [
@@ -28,9 +26,7 @@ export const deepLearning = {
     },
     {
       title: 'Explain backpropagation step by step.',
-      level: 'MEDIUM',
-      asked: 78,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 78, companies: ['Persistent', 'NetApp', 'Deloitte', 'IBM', 'Oracle', 'Huawei', 'Airtel', 'Jio', 'Qualcomm', 'Myntra', 'MediaTek', 'Datadog', 'LTIMindtree', 'Snap'],
       answer: {
         summary: 'A forward pass computes the loss, a backward pass uses the chain rule to get every gradient, and the optimizer updates the parameters.',
         blocks: [
@@ -48,9 +44,7 @@ export const deepLearning = {
     },
     {
       title: 'What is cross-entropy loss, and why is it used with softmax?',
-      level: 'MEDIUM',
-      asked: 70,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 70, companies: ['Lenovo', 'Fortinet', 'Juniper', 'Accenture', 'F5', 'Amazon', 'Infosys', 'Nvidia', 'LTIMindtree', 'LinkedIn', 'Texas Instruments', 'Myntra'],
       answer: {
         summary: 'Softmax turns logits into probabilities; cross-entropy is the negative log of the probability given to the true class.',
         blocks: [
@@ -69,9 +63,7 @@ export const deepLearning = {
     },
     {
       title: 'Why is softmax implemented in a numerically stable way?',
-      level: 'MEDIUM',
-      asked: 50,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 50, companies: ['Paytm', 'Snowflake', 'LinkedIn', 'LTIMindtree', 'Zoom', 'MongoDB', 'Shopify', 'Cisco', 'Wipro', 'Amazon', 'ServiceNow', 'Nagarro', 'SAP', 'KPMG', 'HCL'],
       answer: {
         summary: 'Large logits overflow and tiny ones underflow, giving NaN losses. Subtract the max logit first.',
         blocks: [
@@ -89,9 +81,7 @@ export const deepLearning = {
     },
     {
       title: 'Why can’t we initialize all weights to zero, and what are Xavier and He initialization?',
-      level: 'MEDIUM',
-      asked: 60,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 60, companies: ['Amazon', 'Deloitte', 'Flipkart', 'Ericsson', 'Google', 'Zoho', 'Adobe', 'Huawei', 'Nokia', 'Netflix', 'Cognizant', 'Broadcom'],
       answer: {
         summary: 'Identical weights give identical neurons and gradients, so symmetry is never broken. Xavier and He pick scales that keep signals stable.',
         blocks: [
@@ -106,9 +96,7 @@ export const deepLearning = {
     },
     {
       title: 'What are an epoch, a batch, a batch size and an iteration?',
-      level: 'EASY',
-      asked: 55,
-      companies: [],
+      level: 'EASY', pro: false, asked: 55, companies: ['Goldman Sachs', 'Nagarro', 'PwC', 'Meesho', 'TCS', 'LinkedIn', 'LTIMindtree', 'Nokia', 'Shopify', 'Palo Alto Networks', 'Google', 'Swiggy'],
       answer: {
         summary: 'Epoch = one pass over the data; batch size = examples per update; iteration = one update.',
         blocks: [
@@ -126,9 +114,7 @@ export const deepLearning = {
     },
     {
       title: 'Explain the vanishing and exploding gradient problems, and how do you identify them?',
-      level: 'MEDIUM',
-      asked: 75,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 75, companies: ['LinkedIn', 'Amazon', 'Microsoft', 'Airtel', 'PayPal', 'LTIMindtree', 'Apple', 'Jio', 'IBM', 'NetApp', 'Google', 'Dell', 'Intel'],
       answer: {
         summary: 'Gradients shrink or grow exponentially as they are multiplied backward through many layers.',
         blocks: [
@@ -152,9 +138,7 @@ export const deepLearning = {
     },
     {
       title: 'What does the universal approximation theorem say, and what does it not say?',
-      level: 'MEDIUM',
-      asked: 40,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 40, companies: ['Nokia', 'Tech Mahindra', 'Meta', 'Datadog', 'Zoho', 'Flipkart', 'PwC', 'GitHub', 'Slack', 'Google', 'Nvidia', 'Fortinet', 'AMD'],
       answer: {
         summary: 'One hidden layer with enough neurons can approximate any continuous function on a bounded domain, but it guarantees nothing about training or generalization.',
         blocks: [
@@ -169,9 +153,7 @@ export const deepLearning = {
     },
     {
       title: 'How does the Adam optimizer work, and what are its caveats?',
-      level: 'MEDIUM',
-      asked: 75,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 75, companies: ['Apple', 'Zoho', 'IBM', 'NetApp', 'Accenture', 'Huawei', 'Adobe', 'Ericsson', 'Oracle', 'Databricks', 'Myntra', 'Freshworks', 'Lenovo', 'Flipkart'],
       answer: {
         summary: 'Adam keeps running averages of gradients and squared gradients, giving each parameter its own adaptive step size.',
         blocks: [
@@ -201,9 +183,7 @@ export const deepLearning = {
     },
     {
       title: 'What is the difference between SGD with momentum, RMSprop and Adam?',
-      level: 'MEDIUM',
-      asked: 60,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 60, companies: ['Arista', 'Myntra', 'Ericsson', 'Amazon', 'Flipkart', 'Nvidia', 'Microsoft', 'Tech Mahindra', 'Apple', 'Intel', 'PayPal', 'NetApp', 'Dell', 'Juniper'],
       answer: {
         summary: 'Momentum smooths updates, RMSprop adapts step size per parameter, and Adam combines both.',
         blocks: [
@@ -221,9 +201,7 @@ export const deepLearning = {
     },
     {
       title: 'How does the learning rate affect training, and what are schedules and warmup?',
-      level: 'MEDIUM',
-      asked: 65,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 65, companies: ['Microsoft', 'Myntra', 'Airbnb', 'Texas Instruments', 'Fortinet', 'Cognizant', 'Barclays', 'Red Hat', 'LinkedIn', 'Twitter (X)', 'Dropbox', 'Samsung'],
       answer: {
         summary: 'Too high diverges, too low crawls. Schedules decay it over time and warmup ramps it up gently at the start.',
         blocks: [
@@ -247,9 +225,7 @@ export const deepLearning = {
     },
     {
       title: 'How does batch size affect training?',
-      level: 'MEDIUM',
-      asked: 55,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 55, companies: ['VMware', 'Mphasis', 'Akamai', 'Airtel', 'Accenture', 'Tech Mahindra', 'Netflix', 'Arista', 'Salesforce', 'LTIMindtree', 'Microsoft', 'Cognizant', 'Intel'],
       answer: {
         summary: 'Small batches are noisy but light; large batches are smooth and efficient but may generalize worse and need a larger learning rate.',
         blocks: [
@@ -264,9 +240,7 @@ export const deepLearning = {
     },
     {
       title: 'What is the difference between batch normalization and layer normalization?',
-      level: 'MEDIUM',
-      asked: 70,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 70, companies: ['Dell', 'JPMorgan', 'F5', 'HPE', 'Juniper', 'Akamai', 'LTIMindtree', 'Nvidia', 'NetApp', 'Nokia', 'Twitter (X)', 'Red Hat', 'Qualcomm'],
       answer: {
         summary: 'Batch norm normalizes each feature across the batch; layer norm normalizes across the features of each example.',
         blocks: [
@@ -280,9 +254,7 @@ export const deepLearning = {
     },
     {
       title: 'How do dropout, weight decay, early stopping and data augmentation prevent overfitting?',
-      level: 'EASY',
-      asked: 75,
-      companies: [],
+      level: 'EASY', pro: false, asked: 75, companies: ['EY', 'Swiggy', 'Mphasis', 'Slack', 'Shopify', 'Tesla', 'SAP', 'Morgan Stanley', 'Visa', 'Lenovo', 'MediaTek', 'Datadog', 'Walmart', 'GitLab', 'Goldman Sachs'],
       answer: {
         summary: 'Each limits the model’s ability to memorize the training set in a different way.',
         blocks: [
@@ -301,9 +273,7 @@ export const deepLearning = {
     },
     {
       title: 'What is gradient clipping, and when do you use it?',
-      level: 'EASY',
-      asked: 45,
-      companies: [],
+      level: 'EASY', pro: true, asked: 45, companies: ['Databricks', 'Razorpay', 'Wipro', 'Flipkart', 'Cognizant', 'Walmart', 'Paytm', 'LinkedIn', 'PayPal', 'ServiceNow', 'Google', 'Dropbox'],
       answer: {
         summary: 'It caps gradient magnitude to prevent exploding gradients and loss spikes.',
         blocks: [
@@ -321,9 +291,7 @@ export const deepLearning = {
     },
     {
       title: 'What is mixed precision training, and what are its risks?',
-      level: 'MEDIUM',
-      asked: 50,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 50, companies: ['EY', 'Airtel', 'Apple', 'Meta', 'Fortinet', 'Samsung', 'Adobe', 'Twitter (X)', 'JPMorgan', 'Stripe', 'Netflix', 'PhonePe', 'Atlassian', 'Zoho'],
       answer: {
         summary: 'Run most ops in 16-bit floats while keeping FP32 master weights, cutting memory and speeding up training.',
         blocks: [
@@ -338,9 +306,7 @@ export const deepLearning = {
     },
     {
       title: 'Your model’s loss is not decreasing. How do you debug it?',
-      level: 'HARD',
-      asked: 70,
-      companies: [],
+      level: 'HARD', pro: false, asked: 70, companies: ['Adobe', 'Qualcomm', 'Ericsson', 'Nvidia', 'Fortinet', 'Arista', 'LinkedIn', 'Palo Alto Networks', 'Tech Mahindra', 'Dell', 'Paytm', 'Accenture', 'Datadog'],
       answer: {
         summary: 'Start by overfitting a tiny subset. If it cannot memorize that, there is a bug in the model, loss or data pipeline.',
         blocks: [
@@ -359,9 +325,7 @@ export const deepLearning = {
     },
     {
       title: 'Training loss goes down but validation loss goes up. What do you do?',
-      level: 'MEDIUM',
-      asked: 70,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 70, companies: ['JPMorgan', 'Nokia', 'TCS', 'Salesforce', 'LTIMindtree', 'Adobe', 'Airtel', 'Flipkart', 'Google', 'PayPal', 'VMware', 'Meta', 'Cloudflare', 'Snowflake', 'Mphasis'],
       answer: {
         summary: 'This is overfitting. Add regularization, more data or early stopping, and rule out a train–validation mismatch.',
         blocks: [
@@ -380,9 +344,7 @@ export const deepLearning = {
     },
     {
       title: 'How does a convolutional neural network work? Explain padding, stride and pooling.',
-      level: 'MEDIUM',
-      asked: 75,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 75, companies: ['KPMG', 'LinkedIn', 'Siemens', 'Barclays', 'Shopify', 'ServiceNow', 'Ola', 'Zoom', 'Red Hat', 'Walmart', 'SAP', 'Bosch', 'Dropbox'],
       answer: {
         summary: 'Learned filters slide over the input to detect local patterns; weight sharing keeps parameters low.',
         blocks: [
@@ -409,9 +371,7 @@ export const deepLearning = {
     },
     {
       title: 'What are residual networks (ResNets), and why do skip connections help?',
-      level: 'MEDIUM',
-      asked: 65,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 65, companies: ['Deloitte', 'Jio', 'Samsung', 'Palo Alto Networks', 'Qualcomm', 'AMD', 'Fortinet', 'LTIMindtree', 'Juniper', 'Cloudflare', 'F5', 'Meta', 'Cognizant', 'SAP', 'Amazon'],
       answer: {
         summary: 'A residual block outputs F(x) + x, so gradients flow through an identity path and very deep networks become trainable.',
         blocks: [
@@ -430,9 +390,7 @@ export const deepLearning = {
     },
     {
       title: 'Why do we prefer LSTMs or GRUs over vanilla RNNs, and what are the LSTM gates?',
-      level: 'MEDIUM',
-      asked: 65,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 65, companies: ['Arista', 'Samsung', 'Nagarro', 'Palo Alto Networks', 'Paytm', 'Databricks', 'Datadog', 'GitLab', 'Zomato', 'Cisco', 'Flipkart', 'Shopify', 'Nokia', 'PhonePe', 'Accenture'],
       answer: {
         summary: 'Vanilla RNNs lose gradients over long sequences. LSTMs and GRUs use gates and an additive cell-state path to keep them alive.',
         blocks: [
@@ -459,9 +417,7 @@ export const deepLearning = {
     },
     {
       title: 'What is a sequence-to-sequence model, and what problem did attention solve?',
-      level: 'MEDIUM',
-      asked: 55,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 55, companies: ['Atlassian', 'Qualcomm', 'Huawei', 'VMware', 'Accenture', 'Flipkart', 'AMD', 'HCL', 'Akamai', 'Cisco', 'Zoho', 'F5'],
       answer: {
         summary: 'An encoder reads the input, a decoder generates the output. Attention removed the fixed-size vector bottleneck.',
         blocks: [
@@ -479,9 +435,7 @@ export const deepLearning = {
     },
     {
       title: 'What is an autoencoder, and what are its uses?',
-      level: 'MEDIUM',
-      asked: 50,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 50, companies: ['HPE', 'Flipkart', 'Honeywell', 'EY', 'Google', 'GitLab', 'Nokia', 'Visa', 'Tech Mahindra', 'Razorpay', 'Nvidia', 'Tesla'],
       answer: {
         summary: 'An encoder compresses input into a latent code and a decoder reconstructs it; training minimizes reconstruction error.',
         blocks: [
@@ -501,9 +455,7 @@ export const deepLearning = {
     },
     {
       title: 'How does a GAN work, and what is mode collapse?',
-      level: 'MEDIUM',
-      asked: 55,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 55, companies: ['Texas Instruments', 'PayPal', 'Nokia', 'Broadcom', 'Meta', 'Apple', 'Intel', 'Dell', 'Netflix', 'Airbnb', 'HCL', 'Honeywell', 'IBM', 'Palo Alto Networks', 'Qualcomm'],
       answer: {
         summary: 'A generator and a discriminator train against each other in a minimax game until the fakes look real.',
         blocks: [
@@ -522,9 +474,7 @@ export const deepLearning = {
     },
     {
       title: 'How do diffusion models work, and how do they compare with GANs?',
-      level: 'MEDIUM',
-      asked: 55,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 55, companies: ['Uber', 'Shopify', 'Goldman Sachs', 'JPMorgan', 'Salesforce', 'Huawei', 'Nokia', 'Capgemini', 'Atlassian', 'Adobe', 'Infosys', 'Freshworks', 'Jio', 'Twitter (X)'],
       answer: {
         summary: 'Diffusion models learn to reverse a gradual noising process, generating by denoising step by step.',
         blocks: [
@@ -546,9 +496,7 @@ export const deepLearning = {
     },
     {
       title: 'What is transfer learning, and what is the difference between feature extraction and fine-tuning?',
-      level: 'EASY',
-      asked: 65,
-      companies: [],
+      level: 'EASY', pro: false, asked: 65, companies: ['KPMG', 'Cognizant', 'Zoho', 'Nagarro', 'Uber', 'Intel', 'VMware', 'F5', 'PayPal', 'Samsung', 'LinkedIn', 'Red Hat'],
       answer: {
         summary: 'Reuse a pretrained model for a new task. Feature extraction freezes the base; fine-tuning also updates it.',
         blocks: [
@@ -563,9 +511,7 @@ export const deepLearning = {
     },
     {
       title: 'What is data augmentation, and how do you choose augmentations?',
-      level: 'EASY',
-      asked: 50,
-      companies: [],
+      level: 'EASY', pro: false, asked: 50, companies: ['Twitter (X)', 'Netflix', 'VMware', 'Airtel', 'Paytm', 'Intel', 'Jio', 'Flipkart', 'Apple', 'Samsung', 'Accenture', 'Amazon'],
       answer: {
         summary: 'Label-preserving random transformations that add variety and reduce overfitting.',
         blocks: [
@@ -594,7 +540,7 @@ export const deepLearning = {
       level: 'HARD',
       pro: true,
       asked: 85,
-      companies: [],
+      companies: ['LinkedIn', 'Bosch', 'Morgan Stanley', 'Stripe', 'Snowflake', 'Spotify', 'MongoDB', 'Siemens', 'PwC', 'Dropbox', 'Razorpay', 'Honeywell', 'Zomato', 'Databricks'],
       answer: {
         summary: 'Each token queries every other token; the output is a relevance-weighted sum of value vectors. Cost is quadratic in sequence length.',
         blocks: [
@@ -620,9 +566,7 @@ export const deepLearning = {
     },
     {
       title: 'Why do we divide the attention scores by the square root of the key dimension?',
-      level: 'MEDIUM',
-      asked: 70,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 70, companies: ['Atlassian', 'Zoom', 'Slack', 'LinkedIn', 'GitHub', 'Dropbox', 'Texas Instruments', 'Intel', 'Twitter (X)', 'Wipro', 'Zoho', 'Accenture', 'JPMorgan', 'Barclays'],
       answer: {
         summary: 'It keeps the score variance roughly constant so softmax does not saturate and gradients do not vanish.',
         blocks: [
@@ -640,9 +584,7 @@ export const deepLearning = {
     },
     {
       title: 'Why does a transformer use multi-head attention instead of a single head?',
-      level: 'MEDIUM',
-      asked: 70,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 70, companies: ['Microsoft', 'Samsung', 'Amazon', 'IBM', 'Infosys', 'Akamai', 'Huawei', 'Cisco', 'Zoho', 'NetApp', 'Cloudflare', 'Paytm', 'Ericsson', 'Nvidia', 'Qualcomm'],
       answer: {
         summary: 'Several heads attend in parallel over different learned projections, so each can specialize, at about the same total cost.',
         blocks: [
@@ -660,9 +602,7 @@ export const deepLearning = {
     },
     {
       title: 'Why do transformers need positional encoding, and what is RoPE?',
-      level: 'MEDIUM',
-      asked: 65,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 65, companies: ['Walmart', 'Dell', 'Datadog', 'JPMorgan', 'IBM', 'Cisco', 'Razorpay', 'Flipkart', 'F5', 'Amazon', 'Ola', 'Morgan Stanley'],
       answer: {
         summary: 'Attention treats input as a set, so position must be injected. RoPE rotates queries and keys so scores depend on relative distance.',
         blocks: [
@@ -680,9 +620,7 @@ export const deepLearning = {
     },
     {
       title: 'What is masked (causal) self-attention, and where is it used?',
-      level: 'MEDIUM',
-      asked: 65,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 65, companies: ['Nokia', 'Deloitte', 'HCL', 'PwC', 'Honeywell', 'LinkedIn', 'Dropbox', 'Nvidia', 'Siemens', 'Red Hat', 'Snap', 'Meesho', 'Datadog', 'Qualcomm', 'Oracle'],
       answer: {
         summary: 'A mask blocks attention to future positions so each token sees only itself and earlier tokens.',
         blocks: [
@@ -700,9 +638,7 @@ export const deepLearning = {
     },
     {
       title: 'What is the difference between encoder-only, decoder-only and encoder-decoder transformers?',
-      level: 'MEDIUM',
-      asked: 70,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 70, companies: ['Flipkart', 'Nokia', 'Nvidia', 'Akamai', 'Oracle', 'Intel', 'Uber', 'Jio', 'Qualcomm', 'Wipro', 'Arista', 'Cloudflare'],
       answer: {
         summary: 'They differ in attention direction and what they are best at: understanding, generating, or transforming one sequence into another.',
         blocks: [
@@ -719,9 +655,7 @@ export const deepLearning = {
     },
     {
       title: 'What advantages do transformers have over RNNs, LSTMs and CNNs?',
-      level: 'MEDIUM',
-      asked: 65,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 65, companies: ['KPMG', 'Snowflake', 'Datadog', 'Zoom', 'Slack', 'GitLab', 'EY', 'Cisco', 'Amazon', 'Juniper', 'Tesla', 'Shopify'],
       answer: {
         summary: 'Parallel training, direct long-range connections and great scaling, at the cost of quadratic attention and heavy data needs.',
         blocks: [
@@ -738,7 +672,7 @@ export const deepLearning = {
       level: 'HARD',
       pro: true,
       asked: 70,
-      companies: [],
+      companies: ['Stripe', 'TCS', 'Ericsson', 'Nagarro', 'Snap', 'Databricks', 'Walmart', 'Flipkart', 'Visa', 'JPMorgan', 'Cognizant', 'Netflix', 'Siemens'],
       answer: {
         summary: 'The cache stores keys and values of past tokens per layer so each generation step only computes the new token. It grows linearly with context and batch size.',
         blocks: [
@@ -765,7 +699,7 @@ export const deepLearning = {
       level: 'HARD',
       pro: true,
       asked: 60,
-      companies: [],
+      companies: ['MongoDB', 'Morgan Stanley', 'Honeywell', 'Deloitte', 'Tech Mahindra', 'Zoom', 'Dropbox', 'PwC', 'HPE', 'Paytm', 'Qualcomm', 'Texas Instruments'],
       answer: {
         summary: 'It computes exact attention in tiles held in fast on-chip memory, avoiding the huge n × n matrix round trip to GPU memory.',
         blocks: [
@@ -779,9 +713,7 @@ export const deepLearning = {
     },
     {
       title: 'How does quantization affect inference speed, memory and quality?',
-      level: 'MEDIUM',
-      asked: 65,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 65, companies: ['Mphasis', 'Tech Mahindra', 'Spotify', 'LTIMindtree', 'Bosch', 'Barclays', 'Nokia', 'Oracle', 'Walmart', 'LinkedIn', 'TCS', 'Fortinet'],
       answer: {
         summary: 'Lower-precision weights shrink memory and speed up memory-bound decoding, at some risk to quality.',
         blocks: [
@@ -801,9 +733,7 @@ export const deepLearning = {
     },
     {
       title: 'What is LoRA, and why is it used for fine-tuning?',
-      level: 'MEDIUM',
-      asked: 75,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 75, companies: ['Freshworks', 'Wipro', 'F5', 'Microsoft', 'NetApp', 'LTIMindtree', 'JPMorgan', 'Adobe', 'Siemens', 'Razorpay', 'Ola', 'Netflix'],
       answer: {
         summary: 'LoRA freezes the base weights and trains small low-rank matrices added to selected layers.',
         blocks: [
@@ -822,9 +752,7 @@ export const deepLearning = {
     },
     {
       title: 'You get a GPU out-of-memory error while training. What do you do?',
-      level: 'HARD',
-      asked: 70,
-      companies: [],
+      level: 'HARD', pro: true, asked: 70, companies: ['Infosys', 'Samsung', 'Jio', 'Stripe', 'Datadog', 'Mphasis', 'Meesho', 'Zoom', 'Amazon', 'Fortinet', 'PayPal', 'Ericsson', 'KPMG'],
       answer: {
         summary: 'Profile first, then cut memory with smaller batches plus accumulation, mixed precision, checkpointing, and sharding for big models.',
         blocks: [
@@ -846,7 +774,7 @@ export const deepLearning = {
       level: 'HARD',
       pro: true,
       asked: 80,
-      companies: [],
+      companies: ['Adobe', 'JPMorgan', 'Nvidia', 'Airtel', 'Slack', 'Deloitte', 'Wipro', 'Capgemini', 'Cloudflare', 'Palo Alto Networks', 'ServiceNow', 'Tech Mahindra', 'Zomato', 'Goldman Sachs'],
       answer: {
         summary: 'Pretrain on next-token prediction, fine-tune on instructions, align to human preferences, then evaluate and optimize for serving.',
         blocks: [

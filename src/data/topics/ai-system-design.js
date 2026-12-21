@@ -10,7 +10,7 @@ export const aiSystemDesign = {
       level: 'HARD',
       pro: true,
       asked: 75,
-      companies: [],
+      companies: ['HPE', 'Snowflake', 'JPMorgan', 'Spotify', 'KPMG', 'Tesla', 'Mphasis', 'Zomato', 'Meesho', 'Twilio', 'Bosch', 'MongoDB', 'Razorpay'],
       answer: {
         summary: 'Clarify requirements, build a metadata-rich ingestion path, use hybrid search plus reranking, ground the answer, and evaluate retrieval and generation separately.',
         blocks: [
@@ -31,9 +31,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'A RAG answer is wrong even though the correct document exists. How do you debug it?',
-      level: 'HARD',
-      asked: 70,
-      companies: [],
+      level: 'HARD', pro: false, asked: 70, companies: ['PhonePe', 'Snap', 'Bosch', 'Honeywell', 'Slack', 'Texas Instruments', 'JPMorgan', 'Meta', 'Razorpay', 'AMD', 'Shopify', 'LinkedIn', 'MediaTek'],
       answer: {
         summary: 'Split the pipeline and test each stage on that one query. Do not start by tuning the prompt.',
         blocks: [
@@ -52,9 +50,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'How do you decide on a chunking and retrieval strategy, and know when it is not working?',
-      level: 'MEDIUM',
-      asked: 60,
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 60, companies: ['Accenture', 'Paytm', 'Fortinet', 'VMware', 'Apple', 'AMD', 'Stripe', 'SAP', 'Red Hat', 'Netflix', 'Walmart', 'Zoho'],
       answer: {
         summary: 'Start from document structure, match chunk size to question type, and compare strategies on a labeled set instead of guessing.',
         blocks: [
@@ -78,9 +74,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'Design a chatbot that answers from an approved knowledge corpus with authorization-aware retrieval.',
-      level: 'HARD',
-      asked: 55,
-      companies: [],
+      level: 'HARD', pro: false, asked: 55, companies: ['Mphasis', 'HCL', 'Cisco', 'Intel', 'Google', 'Samsung', 'Dell', 'Salesforce', 'Ericsson', 'PayPal', 'AMD', 'NetApp'],
       answer: {
         summary: 'Store permissions with every chunk, enforce them at retrieval time, and verify answers against the retrieved text.',
         blocks: [
@@ -101,9 +95,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'Design a chatbot over structured and unstructured data.',
-      level: 'HARD',
-      asked: 55,
-      companies: [],
+      level: 'HARD', pro: true, asked: 55, companies: ['HPE', 'Google', 'Nvidia', 'Ericsson', 'Nokia', 'Huawei', 'Salesforce', 'Oracle', 'Intel', 'KPMG', 'Databricks', 'Paytm'],
       answer: {
         summary: 'Route each question to SQL, document search or both, then merge the results in the final answer.',
         blocks: [
@@ -126,9 +118,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'Design a ChatGPT-style conversational service.',
-      level: 'HARD',
-      asked: 65,
-      companies: [],
+      level: 'HARD', pro: false, asked: 65, companies: ['Mphasis', 'JPMorgan', 'Palo Alto Networks', 'Datadog', 'Dropbox', 'Salesforce', 'Microsoft', 'KPMG', 'Arista', 'Snap', 'Juniper', 'Nagarro'],
       answer: {
         summary: 'Stream tokens through a gateway to autoscaled GPU pools, manage conversation state and context, and protect it with moderation and fallbacks.',
         blocks: [
@@ -158,9 +148,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'Design an end-to-end batching system for LLM queries.',
-      level: 'HARD',
-      asked: 50,
-      companies: [],
+      level: 'HARD', pro: true, asked: 50, companies: ['Datadog', 'Deloitte', 'Infosys', 'Samsung', 'F5', 'Arista', 'IBM', 'Netflix', 'Dell', 'Ericsson', 'PayPal', 'Paytm', 'SAP'],
       answer: {
         summary: 'Offline batch for cheap bulk jobs, online dynamic batching for live traffic, with a max wait time to bound latency.',
         blocks: [
@@ -179,9 +167,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'How do you scale an LLM app from 3 testers to 10 requests per second in production?',
-      level: 'MEDIUM',
-      asked: 55,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 55, companies: ['GitHub', 'Twitter (X)', 'ServiceNow', 'MongoDB', 'SAP', 'Mphasis', 'Datadog', 'Zomato', 'Akamai', 'Persistent', 'Texas Instruments', 'Red Hat', 'Amazon', 'Lenovo', 'Microsoft'],
       answer: {
         summary: 'Load test, check provider limits, add resilience and caching, then release gradually with monitoring.',
         blocks: [
@@ -201,9 +187,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'How do you handle API rate limits and cost, and what if your paid LLM quota runs out?',
-      level: 'MEDIUM',
-      asked: 55,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 55, companies: ['Apple', 'NetApp', 'Uber', 'Mphasis', 'JPMorgan', 'Adobe', 'Barclays', 'Wipro', 'EY', 'Palo Alto Networks', 'Google', 'Morgan Stanley', 'Myntra'],
       answer: {
         summary: 'Prevent overuse with budgets and caching, handle 429s with backoff, and fail over to other providers or models.',
         blocks: [
@@ -222,9 +206,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'How would you reduce LLM inference latency and cost?',
-      level: 'MEDIUM',
-      asked: 65,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 65, companies: ['Flipkart', 'ServiceNow', 'Broadcom', 'Wipro', 'Honeywell', 'Slack', 'Jio', 'Shopify', 'Infosys', 'Amazon', 'SAP', 'Razorpay', 'Red Hat', 'Samsung'],
       answer: {
         summary: 'Work at three levels: the model, the serving stack and the application.',
         blocks: [
@@ -242,9 +224,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'Design an AI agent that books travel or takes actions on a user’s behalf.',
-      level: 'HARD',
-      asked: 60,
-      companies: [],
+      level: 'HARD', pro: true, asked: 60, companies: ['Mphasis', 'Stripe', 'Honeywell', 'Siemens', 'Twitter (X)', 'Meesho', 'JPMorgan', 'EY', 'SAP', 'Slack', 'Goldman Sachs', 'Nagarro', 'ServiceNow', 'Lenovo'],
       answer: {
         summary: 'The LLM proposes, the application validates and executes. Irreversible actions need confirmation and idempotency.',
         blocks: [
@@ -269,7 +249,7 @@ export const aiSystemDesign = {
       level: 'HARD',
       pro: true,
       asked: 60,
-      companies: [],
+      companies: ['ServiceNow', 'Visa', 'Capgemini', 'Meesho', 'Amazon', 'Texas Instruments', 'Samsung', 'Netflix', 'Red Hat', 'Freshworks', 'SAP', 'Goldman Sachs'],
       answer: {
         summary: 'Build repo-aware context, route between small and large models, and verify suggestions before showing them.',
         blocks: [
@@ -289,9 +269,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'How would you evaluate an agent beyond checking its final answer?',
-      level: 'HARD',
-      asked: 55,
-      companies: [],
+      level: 'HARD', pro: false, asked: 55, companies: ['Jio', 'Zoho', 'Myntra', 'Persistent', 'Databricks', 'Capgemini', 'F5', 'Slack', 'Datadog', 'Tesla', 'TCS', 'Dell'],
       answer: {
         summary: 'Evaluate the whole trajectory: tools, arguments, order, loops, recovery, cost and policy violations.',
         blocks: [
@@ -310,9 +288,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'How would you build an evaluation harness for an LLM system, offline and online?',
-      level: 'HARD',
-      asked: 60,
-      companies: [],
+      level: 'HARD', pro: true, asked: 60, companies: ['Juniper', 'Atlassian', 'Adobe', 'Tesla', 'Dell', 'Zoho', 'F5', 'LinkedIn', 'KPMG', 'Microsoft', 'Spotify', 'Qualcomm'],
       answer: {
         summary: 'Treat quality like CI: a versioned dataset that runs on every change offline, plus live experiments and feedback online.',
         blocks: [
@@ -331,9 +307,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'How do you detect and reduce hallucinations?',
-      level: 'MEDIUM',
-      asked: 72,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 72, companies: ['Flipkart', 'Amazon', 'Zomato', 'Nagarro', 'AMD', 'Cloudflare', 'Deloitte', 'Microsoft', 'Bosch', 'Netflix', 'Ericsson', 'Broadcom', 'Jio', 'Google'],
       answer: {
         summary: 'Ground answers in context, fix retrieval first, detect unsupported claims, and refuse or hand off when unsure.',
         blocks: [
@@ -348,9 +322,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'How do you protect an LLM application against prompt injection and unsafe outputs?',
-      level: 'HARD',
-      asked: 65,
-      companies: [],
+      level: 'HARD', pro: false, asked: 65, companies: ['Intel', 'Meta', 'F5', 'MediaTek', 'Cognizant', 'Goldman Sachs', 'Databricks', 'Salesforce', 'Visa', 'GitHub', 'Deloitte', 'IBM', 'Mphasis', 'Fortinet', 'Palo Alto Networks'],
       answer: {
         summary: 'Treat external content as untrusted data, layer defenses, and never let the model decide permissions.',
         blocks: [
@@ -371,9 +343,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'Design a document ingestion and processing pipeline for an AI system.',
-      level: 'HARD',
-      asked: 55,
-      companies: [],
+      level: 'HARD', pro: false, asked: 55, companies: ['Amazon', 'Swiggy', 'Razorpay', 'F5', 'MongoDB', 'Airbnb', 'Deloitte', 'Nokia', 'Nagarro', 'Akamai', 'Snowflake', 'Juniper', 'Twitter (X)'],
       answer: {
         summary: 'An asynchronous, queue-driven pipeline with idempotent stages, hash-based change detection and quality checks.',
         blocks: [
@@ -396,9 +366,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'Design a semantic search system over company documents with an LLM.',
-      level: 'HARD',
-      asked: 55,
-      companies: [],
+      level: 'HARD', pro: false, asked: 55, companies: ['HPE', 'VMware', 'Nokia', 'Cognizant', 'Samsung', 'Paytm', 'Deloitte', 'Meesho', 'Arista', 'Freshworks', 'Datadog', 'Google', 'Zoho'],
       answer: {
         summary: 'Hybrid retrieval with reranking, query understanding, permission enforcement and an ANN index that scales.',
         blocks: [
@@ -419,9 +387,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'Design an LLM-enhanced recommendation system.',
-      level: 'HARD',
-      asked: 45,
-      companies: [],
+      level: 'HARD', pro: false, asked: 45, companies: ['Morgan Stanley', 'Twitter (X)', 'Nokia', 'SAP', 'Amazon', 'Cognizant', 'Goldman Sachs', 'VMware', 'Shopify', 'Razorpay', 'Apple', 'Snap', 'LTIMindtree'],
       answer: {
         summary: 'Keep the classic funnel and use LLMs where they add value: offline features, cold start, explanations and conversation.',
         blocks: [
@@ -448,7 +414,7 @@ export const aiSystemDesign = {
       level: 'MEDIUM',
       pro: true,
       asked: 70,
-      companies: [],
+      companies: ['GitLab', 'Snap', 'Myntra', 'Ola', 'GitHub', 'LinkedIn', 'Swiggy', 'Datadog', 'JPMorgan', 'Razorpay', 'ServiceNow', 'NetApp', 'Infosys'],
       answer: {
         summary: 'Prompting for simple tasks, RAG for knowledge problems, fine-tuning for behavior problems. Use an eval set to decide.',
         blocks: [
@@ -466,9 +432,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'Design a multi-agent system.',
-      level: 'HARD',
-      asked: 60,
-      companies: [],
+      level: 'HARD', pro: false, asked: 60, companies: ['Cisco', 'Walmart', 'ServiceNow', 'Snowflake', 'Meesho', 'Tesla', 'Goldman Sachs', 'JPMorgan', 'Broadcom', 'Uber', 'EY', 'VMware', 'MediaTek', 'Zoho', 'Paytm'],
       answer: {
         summary: 'Use it only when one agent with tools is not enough. An orchestrator routes work to specialists under strict control and observability.',
         blocks: [
@@ -488,9 +452,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'Design a real-time voice assistant.',
-      level: 'HARD',
-      asked: 50,
-      companies: [],
+      level: 'HARD', pro: true, asked: 50, companies: ['Ola', 'Google', 'TCS', 'Adobe', 'Cisco', 'HPE', 'Salesforce', 'Meta', 'Dell', 'NetApp', 'Palo Alto Networks', 'Morgan Stanley', 'Swiggy', 'Texas Instruments', 'Accenture'],
       answer: {
         summary: 'Stream every stage of speech-to-text, LLM and text-to-speech to hit about 1–2 s from end of speech to first audio.',
         blocks: [
@@ -517,9 +479,7 @@ export const aiSystemDesign = {
     },
     {
       title: 'How would you monitor and improve an LLM application in production?',
-      level: 'MEDIUM',
-      asked: 65,
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 65, companies: ['Cognizant', 'EY', 'Nokia', 'Siemens', 'HCL', 'Twilio', 'GitHub', 'Twitter (X)', 'AMD', 'Ericsson', 'Akamai', 'LTIMindtree'],
       answer: {
         summary: 'Log everything needed to replay a request, alert on key signals, feed failures back into evals, and ship changes safely.',
         blocks: [

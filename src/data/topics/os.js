@@ -8,8 +8,7 @@ export const operatingSystems = {
   questions: [
     {
       title: 'What is an operating system, and what are its main functions?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 25, companies: ['Bosch', 'Red Hat', 'JPMorgan', 'Ericsson', 'Nvidia', 'Huawei', 'Meesho', 'LinkedIn', 'Akamai', 'ServiceNow', 'Databricks', 'Honeywell', 'Adobe', 'Texas Instruments', 'Myntra'],
       answer: {
         summary: 'An OS is system software that manages hardware resources and provides services to applications, acting as the interface between users, programs and hardware.',
         blocks: [
@@ -20,8 +19,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the difference between the kernel and the operating system? What are monolithic, microkernel and hybrid kernels?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 49, companies: ['Barclays', 'Flipkart', 'Amazon', 'Tech Mahindra', 'Akamai', 'Uber', 'Apple', 'Microsoft', 'Jio', 'Ola', 'GitLab', 'TCS', 'Google', 'Walmart'],
       answer: {
         summary: 'The kernel is the privileged core of the OS; the OS also includes system libraries, utilities and the shell.',
         blocks: [
@@ -38,8 +36,7 @@ export const operatingSystems = {
     },
     {
       title: 'What are user mode and kernel mode, and how does the CPU switch between them?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 39, companies: ['PayPal', 'LTIMindtree', 'Infosys', 'TCS', 'NetApp', 'Paytm', 'Atlassian', 'Akamai', 'Zoho', 'Ericsson', 'Capgemini', 'Nokia', 'Intel'],
       answer: {
         summary: 'Kernel mode can run any instruction and touch all memory and hardware; user mode is restricted so a buggy app cannot corrupt the system.',
         blocks: [
@@ -49,8 +46,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is a system call, and how does it work?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 17, companies: ['Infosys', 'Cognizant', 'Uber', 'Dell', 'Salesforce', 'Palo Alto Networks', 'Intel', 'Morgan Stanley', 'Apple', 'TCS', 'Samsung', 'Nvidia'],
       answer: {
         summary: 'The controlled entry point through which a user program asks the kernel for a service, such as opening a file, creating a process or allocating memory.',
         blocks: [
@@ -71,8 +67,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is an interrupt, and how does it differ from an exception (trap)?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 47, companies: ['Microsoft', 'Freshworks', 'Tesla', 'Snap', 'Siemens', 'Dell', 'LinkedIn', 'Infosys', 'EY', 'Honeywell', 'Dropbox', 'HCL', 'Visa', 'MongoDB', 'Mphasis'],
       answer: {
         summary: 'Interrupts are asynchronous signals from hardware; exceptions and traps are synchronous and caused by the running instruction.',
         blocks: [
@@ -87,8 +82,7 @@ export const operatingSystems = {
     },
     {
       title: 'Describe the boot process.',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: true, asked: 58, companies: ['Spotify', 'Akamai', 'Apple', 'Mphasis', 'Cognizant', 'Persistent', 'Ola', 'Stripe', 'Netflix', 'Arista', 'Capgemini', 'Nagarro', 'Oracle', 'Accenture', 'Twitter (X)'],
       answer: {
         summary: 'Firmware, then bootloader, then kernel, then the first user-space process.',
         blocks: [
@@ -106,8 +100,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the difference between a program and a process? What does a process’s memory layout look like?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 55, companies: ['Ola', 'Amazon', 'ServiceNow', 'Zoom', 'HPE', 'Razorpay', 'MongoDB', 'Capgemini', 'Snowflake', 'Dropbox', 'Apple', 'Zomato', 'JPMorgan', 'AMD', 'Akamai'],
       answer: {
         summary: 'A program is a passive file of instructions on disk; a process is a running instance with its own address space, registers, open files and state. One program can have many processes.',
         blocks: [
@@ -128,8 +121,7 @@ export const operatingSystems = {
     },
     {
       title: 'What are the states of a process, and what is a process control block (PCB)?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 60, companies: ['Arista', 'LinkedIn', 'IBM', 'NetApp', 'LTIMindtree', 'Akamai', 'Samsung', 'Huawei', 'Apple', 'Zoho', 'Cloudflare', 'TCS', 'Tech Mahindra', 'Uber', 'Palo Alto Networks'],
       answer: {
         summary: 'A process moves between New, Ready, Running, Waiting and Terminated. The PCB is the kernel’s record of the process.',
         blocks: [
@@ -146,8 +138,7 @@ export const operatingSystems = {
     },
     {
       title: 'How do fork() and exec() work?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 30, companies: ['Amazon', 'Capgemini', 'Fortinet', 'Microsoft', 'Walmart', 'Apple', 'HPE', 'ServiceNow', 'LTIMindtree', 'Wipro', 'Meesho', 'JPMorgan', 'Airtel'],
       answer: {
         summary: 'fork() copies the calling process; exec() replaces its program image. Together they are how shells run commands.',
         blocks: [
@@ -172,8 +163,7 @@ export const operatingSystems = {
     },
     {
       title: 'What are zombie and orphan processes, and how do you handle them?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 49, companies: ['Nagarro', 'Infosys', 'Razorpay', 'Zoho', 'Lenovo', 'Twilio', 'Intel', 'IBM', 'Stripe', 'Freshworks', 'Fortinet', 'Jio'],
       answer: {
         summary: 'A zombie has exited but not been reaped; an orphan is still running after its parent exited.',
         blocks: [
@@ -187,8 +177,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is a context switch, and why is it expensive?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 47, companies: ['Walmart', 'Nvidia', 'Twitter (X)', 'Airtel', 'Apple', 'Ola', 'Snap', 'Intel', 'VMware', 'Samsung', 'HCL', 'Jio', 'Slack', 'Netflix'],
       answer: {
         summary: 'A context switch saves the running task’s state (registers, program counter, stack pointer) in its PCB and loads another’s, so the CPU can multitask.',
         blocks: [
@@ -199,8 +188,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the difference between a process and a thread?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 47, companies: ['HPE', 'Databricks', 'Texas Instruments', 'Twitter (X)', 'Swiggy', 'SAP', 'Amazon', 'Accenture', 'Apple', 'Cloudflare', 'Barclays', 'LinkedIn', 'Uber'],
       answer: {
         summary: 'A process owns an address space and resources; a thread is a unit of execution inside a process.',
         blocks: [
@@ -214,8 +202,7 @@ export const operatingSystems = {
     },
     {
       title: 'What are user-level threads and kernel-level threads, and what are the multithreading models?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 13, companies: ['Airtel', 'Microsoft', 'Adobe', 'HCL', 'Tech Mahindra', 'Dell', 'IBM', 'Atlassian', 'Amazon', 'NetApp', 'AMD', 'Capgemini', 'Ericsson'],
       answer: {
         summary: 'User-level threads are managed by a library; kernel-level threads are managed by the OS.',
         blocks: [
@@ -238,8 +225,7 @@ export const operatingSystems = {
     },
     {
       title: 'What do threads share, and what are the benefits and risks of multithreading?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 55, companies: ['Dell', 'Capgemini', 'Palo Alto Networks', 'Qualcomm', 'VMware', 'Cloudflare', 'Airtel', 'GitHub', 'LTIMindtree', 'Freshworks', 'PwC', 'Visa', 'Red Hat'],
       answer: {
         summary: 'Threads share the process’s memory but each has its own stack and registers.',
         blocks: [
@@ -259,8 +245,7 @@ export const operatingSystems = {
     },
     {
       title: 'What are the inter-process communication (IPC) mechanisms?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 49, companies: ['PhonePe', 'Salesforce', 'Akamai', 'Oracle', 'Dell', 'Capgemini', 'Google', 'Zoho', 'Nvidia', 'Airtel', 'Netflix', 'TCS', 'Fortinet', 'Meta'],
       answer: {
         summary: 'Pipes, FIFOs, message queues, shared memory, sockets and signals. Choose by need.',
         blocks: [
@@ -280,8 +265,7 @@ export const operatingSystems = {
     },
     {
       title: 'What are signals, and how do SIGTERM and SIGKILL differ?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 19, companies: ['ServiceNow', 'Slack', 'Cisco', 'Cognizant', 'Lenovo', 'Jio', 'Netflix', 'Arista', 'SAP', 'GitHub', 'GitLab', 'Google', 'Akamai', 'Airtel', 'Atlassian'],
       answer: {
         summary: 'A signal is a software notification delivered to a process. SIGTERM can be caught; SIGKILL cannot.',
         blocks: [
@@ -296,8 +280,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the difference between multiprogramming, multitasking, multiprocessing and multithreading?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: true, asked: 48, companies: ['KPMG', 'Adobe', 'Goldman Sachs', 'Cisco', 'Capgemini', 'Google', 'Broadcom', 'Walmart', 'Nvidia', 'Honeywell', 'LinkedIn', 'Persistent', 'Twitter (X)', 'Stripe'],
       answer: {
         summary: 'Four related ideas about keeping the CPU busy and doing several things at once.',
         blocks: [
@@ -316,8 +299,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is a daemon process, and what is PID 1?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 30, companies: ['Microsoft', 'Walmart', 'Datadog', 'Samsung', 'Cloudflare', 'PayPal', 'PhonePe', 'Jio', 'Tesla', 'Akamai', 'AMD', 'Uber', 'Deloitte', 'Wipro'],
       answer: {
         summary: 'A daemon is a background service process; PID 1 is the ancestor of all user-space processes.',
         blocks: [
@@ -331,8 +313,7 @@ export const operatingSystems = {
     },
     {
       title: 'What does the CPU scheduler do, and which metrics evaluate scheduling algorithms?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 14, companies: ['Salesforce', 'Wipro', 'Google', 'Fortinet', 'IBM', 'Meta', 'Airbnb', 'Paytm', 'Zoom', 'EY', 'Broadcom', 'LinkedIn', 'Netflix'],
       answer: {
         summary: 'The scheduler picks which ready process runs next; the dispatcher then performs the context switch and gives it the CPU.',
         blocks: [
@@ -353,8 +334,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the difference between preemptive and non-preemptive scheduling?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 59, companies: ['Walmart', 'Deloitte', 'Zoom', 'Infosys', 'Mphasis', 'LTIMindtree', 'Databricks', 'Zomato', 'Wipro', 'Paytm', 'Ericsson', 'Oracle', 'Myntra'],
       answer: {
         summary: 'Non-preemptive: a process keeps the CPU until it finishes or blocks. Preemptive: the OS can take the CPU away.',
         blocks: [
@@ -369,8 +349,7 @@ export const operatingSystems = {
     },
     {
       title: 'Explain FCFS scheduling and the convoy effect.',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 44, companies: ['Accenture', 'Amazon', 'AMD', 'HPE', 'Mphasis', 'Honeywell', 'Cloudflare', 'Juniper', 'Huawei', 'Arista', 'Barclays', 'Twilio'],
       answer: {
         summary: 'First-Come, First-Served runs processes in arrival order, non-preemptively. Simple, but average waiting time can be long.',
         blocks: [
@@ -380,8 +359,7 @@ export const operatingSystems = {
     },
     {
       title: 'Explain SJF and SRTF. What are their problems?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 35, companies: ['Paytm', 'MongoDB', 'Ola', 'Meesho', 'Slack', 'Airbnb', 'Zoom', 'PhonePe', 'Mphasis', 'Barclays', 'Uber', 'Amazon'],
       answer: {
         summary: 'SJF picks the process with the smallest next CPU burst. SRTF is its preemptive version.',
         blocks: [
@@ -396,8 +374,7 @@ export const operatingSystems = {
     },
     {
       title: 'Explain round robin scheduling and how the time quantum affects it.',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 18, companies: ['Adobe', 'Red Hat', 'Capgemini', 'Amazon', 'Meta', 'Oracle', 'Cloudflare', 'VMware', 'Juniper', 'Salesforce', 'F5', 'Paytm', 'PhonePe', 'Qualcomm', 'Jio'],
       answer: {
         summary: 'Each process runs for at most one time quantum, then goes to the back of the ready queue. Good response time and fairness; the basis of time-sharing.',
         blocks: [
@@ -412,8 +389,7 @@ export const operatingSystems = {
     },
     {
       title: 'Explain priority scheduling, starvation and aging.',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 19, companies: ['Broadcom', 'Bosch', 'NetApp', 'Cisco', 'Oracle', 'Tech Mahindra', 'Huawei', 'Nokia', 'Samsung', 'Airtel', 'Meta', 'Airbnb', 'SAP', 'Myntra'],
       answer: {
         summary: 'The highest-priority ready process runs. Low-priority processes can starve; aging fixes that.',
         blocks: [
@@ -423,8 +399,7 @@ export const operatingSystems = {
     },
     {
       title: 'What are multilevel queue and multilevel feedback queue scheduling?',
-      level: 'HARD',
-      companies: [],
+      level: 'HARD', pro: true, asked: 30, companies: ['Slack', 'Amazon', 'Microsoft', 'Apple', 'Cognizant', 'Jio', 'Juniper', 'Broadcom', 'NetApp', 'Tech Mahindra', 'Adobe', 'Oracle', 'Accenture', 'Capgemini', 'Infosys'],
       answer: {
         summary: 'Both split the ready queue into levels. MLFQ lets processes move between levels based on behaviour.',
         blocks: [
@@ -439,8 +414,7 @@ export const operatingSystems = {
     },
     {
       title: 'Compute the average waiting time for P1 (arrival 0, burst 5), P2 (arrival 1, burst 3) and P3 (arrival 2, burst 1) under FCFS, SJF, SRTF and round robin.',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 35, companies: ['Microsoft', 'Capgemini', 'ServiceNow', 'Persistent', 'Cisco', 'JPMorgan', 'Qualcomm', 'Zoom', 'Snowflake', 'Meta', 'Uber', 'Myntra', 'Nagarro', 'Amazon'],
       answer: {
         summary: 'SRTF gives the best average waiting time here (about 1.67). Waiting time = completion time − arrival time − burst time.',
         blocks: [
@@ -459,8 +433,7 @@ export const operatingSystems = {
     },
     {
       title: 'How does Linux schedule processes?',
-      level: 'HARD',
-      companies: [],
+      level: 'HARD', pro: false, asked: 41, companies: ['Atlassian', 'Microsoft', 'Cisco', 'Dell', 'Flipkart', 'Amazon', 'Nokia', 'Netflix', 'Tech Mahindra', 'Huawei', 'TCS', 'Apple'],
       answer: {
         summary: 'A preemptive, priority-aware fair scheduler for normal tasks, with separate real-time policies.',
         blocks: [
@@ -470,8 +443,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is a race condition, and what is the critical section problem?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 54, companies: ['Visa', 'Bosch', 'Amazon', 'MediaTek', 'JPMorgan', 'Juniper', 'Dell', 'Morgan Stanley', 'Snowflake', 'Twitter (X)', 'Siemens', 'Lenovo', 'Swiggy'],
       answer: {
         summary: 'A race condition is when the outcome depends on the unpredictable timing of concurrent accesses to shared data.',
         blocks: [
@@ -491,8 +463,7 @@ export const operatingSystems = {
     },
     {
       title: 'Show a race condition and fix it with a lock.',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 37, companies: ['Apple', 'Mphasis', 'Dell', 'Infosys', 'Morgan Stanley', 'Adobe', 'Ericsson', 'Nokia', 'Jio', 'KPMG', 'Walmart', 'ServiceNow', 'HCL', 'Broadcom'],
       answer: {
         summary: 'Python’s GIL does not make counter += 1 atomic, because it compiles to separate load, add and store steps, so threads can still lose updates.',
         blocks: [
@@ -521,8 +492,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the difference between a mutex and a semaphore?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: true, asked: 59, companies: ['Persistent', 'Ericsson', 'Datadog', 'F5', 'PayPal', 'Uber', 'GitLab', 'Razorpay', 'Freshworks', 'Fortinet', 'Nagarro', 'Capgemini', 'ServiceNow', 'Texas Instruments', 'Slack'],
       answer: {
         summary: 'A mutex is a lock with ownership; a semaphore is a counter-based signalling mechanism.',
         blocks: [
@@ -536,8 +506,7 @@ export const operatingSystems = {
     },
     {
       title: 'What are monitors and condition variables?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 19, companies: ['Snowflake', 'Tech Mahindra', 'Palo Alto Networks', 'MongoDB', 'Paytm', 'Snap', 'IBM', 'Oracle', 'Infosys', 'LinkedIn', 'NetApp', 'TCS', 'Wipro', 'Apple'],
       answer: {
         summary: 'A monitor bundles shared data with the procedures that access it, guaranteeing only one thread is active inside at a time.',
         blocks: [
@@ -548,8 +517,7 @@ export const operatingSystems = {
     },
     {
       title: 'When would you use a spinlock instead of a mutex?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 50, companies: ['Deloitte', 'Cognizant', 'Adobe', 'Netflix', 'Capgemini', 'Apple', 'Jio', 'Airtel', 'Flipkart', 'Atlassian', 'Cloudflare', 'Dell', 'PayPal'],
       answer: {
         summary: 'Use a spinlock for very short critical sections on multicore systems, or where sleeping is not allowed.',
         blocks: [
@@ -564,8 +532,7 @@ export const operatingSystems = {
     },
     {
       title: 'Solve the producer-consumer (bounded buffer) problem with semaphores.',
-      level: 'HARD',
-      companies: [],
+      level: 'HARD', pro: false, asked: 18, companies: ['Google', 'Apple', 'Adobe', 'SAP', 'Databricks', 'Barclays', 'KPMG', 'Airbnb', 'Spotify', 'HPE', 'Datadog', 'AMD', 'Honeywell'],
       answer: {
         summary: 'Use three semaphores: empty (free slots, starts at N), full (filled slots, starts at 0) and mutex (protects the buffer, starts at 1).',
         blocks: [
@@ -584,8 +551,7 @@ export const operatingSystems = {
     },
     {
       title: 'Solve the readers-writers problem.',
-      level: 'HARD',
-      companies: [],
+      level: 'HARD', pro: false, asked: 53, companies: ['Persistent', 'PayPal', 'F5', 'Deloitte', 'Paytm', 'Nokia', 'Arista', 'PhonePe', 'Lenovo', 'GitHub', 'TCS', 'Ericsson', 'MongoDB', 'Datadog'],
       answer: {
         summary: 'Many readers may read at once, but a writer needs exclusive access. The first reader locks out writers; the last reader lets them back in.',
         blocks: [
@@ -606,8 +572,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the dining philosophers problem, and how do you avoid deadlock in it?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 46, companies: ['Dell', 'Walmart', 'Intel', 'Juniper', 'Jio', 'Mphasis', 'Cloudflare', 'Datadog', 'SAP', 'Ola', 'Morgan Stanley', 'Paytm', 'Palo Alto Networks'],
       answer: {
         summary: 'Five philosophers, one fork between each pair, two forks needed to eat. If everyone grabs their left fork at once, they deadlock.',
         blocks: [
@@ -618,8 +583,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is priority inversion, and how is it solved?',
-      level: 'HARD',
-      companies: [],
+      level: 'HARD', pro: false, asked: 53, companies: ['Freshworks', 'Samsung', 'MongoDB', 'Akamai', 'Salesforce', 'Amazon', 'Oracle', 'PayPal', 'Razorpay', 'Jio', 'Tech Mahindra', 'Zoho', 'Datadog'],
       answer: {
         summary: 'A high-priority task waits for a lock held by a low-priority task, while a medium-priority task preempts the low one, so the high-priority task is effectively delayed by the medium one. This famously affected the Mars Pathfinder.',
         blocks: [
@@ -629,8 +593,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is a deadlock, and what are the four necessary conditions?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 59, companies: ['Stripe', 'Juniper', 'Arista', 'Salesforce', 'Tech Mahindra', 'Airtel', 'Cloudflare', 'Broadcom', 'Visa', 'Huawei', 'SAP', 'Zoho'],
       answer: {
         summary: 'A deadlock is a state where a set of processes is permanently blocked, each waiting for a resource held by another in the set.',
         blocks: [
@@ -650,8 +613,7 @@ export const operatingSystems = {
     },
     {
       title: 'How do you prevent deadlocks? Show a lock-ordering fix.',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 11, companies: ['Meesho', 'Accenture', 'Capgemini', 'AMD', 'Qualcomm', 'HCL', 'Zoho', 'Snowflake', 'Broadcom', 'Cognizant', 'IBM', 'Red Hat'],
       answer: {
         summary: 'Break one condition. A global lock ordering (no circular wait) is the most practical.',
         blocks: [
@@ -673,8 +635,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is deadlock avoidance, and how does the Banker’s algorithm work?',
-      level: 'HARD',
-      companies: [],
+      level: 'HARD', pro: false, asked: 7, companies: ['IBM', 'Walmart', 'Dropbox', 'Razorpay', 'Capgemini', 'Microsoft', 'Honeywell', 'Twitter (X)', 'Amazon', 'Google', 'Siemens', 'HPE', 'PhonePe', 'Broadcom', 'Ericsson'],
       answer: {
         summary: 'Avoidance grants a request only if the system stays in a safe state, meaning some order exists in which all processes can run to completion.',
         blocks: [
@@ -695,8 +656,7 @@ export const operatingSystems = {
     },
     {
       title: 'How are deadlocks detected and recovered from?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 55, companies: ['PayPal', 'HPE', 'Spotify', 'Slack', 'Walmart', 'Shopify', 'Flipkart', 'Cisco', 'Honeywell', 'Huawei', 'Freshworks', 'Swiggy', 'Atlassian', 'JPMorgan', 'LTIMindtree'],
       answer: {
         summary: 'Detect cycles in a resource allocation or wait-for graph, then terminate or preempt to recover.',
         blocks: [
@@ -711,8 +671,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the difference between deadlock, livelock and starvation?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 45, companies: ['Airbnb', 'IBM', 'Walmart', 'Akamai', 'LinkedIn', 'Honeywell', 'Deloitte', 'Siemens', 'Fortinet', 'Wipro', 'Infosys', 'Shopify', 'Datadog', 'GitHub'],
       answer: {
         summary: 'Deadlock: stuck forever. Livelock: busy but making no progress. Starvation: one process is perpetually passed over.',
         blocks: [
@@ -729,8 +688,7 @@ export const operatingSystems = {
     },
     {
       title: 'What happens if a thread locks a non-recursive mutex twice?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 53, companies: ['Zoho', 'Akamai', 'Airtel', 'LTIMindtree', 'Huawei', 'TCS', 'VMware', 'Accenture', 'Atlassian', 'HPE', 'Zomato', 'Fortinet', 'Samsung', 'HCL', 'Broadcom'],
       answer: {
         summary: 'It deadlocks itself: the second lock call blocks waiting for a mutex that only the same blocked thread could release.',
         blocks: [
@@ -740,8 +698,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the difference between logical (virtual) and physical addresses?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 6, companies: ['Razorpay', 'Cloudflare', 'Nokia', 'Capgemini', 'Deloitte', 'Flipkart', 'Samsung', 'AMD', 'IBM', 'TCS', 'PwC', 'Myntra', 'Stripe'],
       answer: {
         summary: 'A logical address is what a program generates and sees; a physical address is the actual location in RAM.',
         blocks: [
@@ -751,8 +708,7 @@ export const operatingSystems = {
     },
     {
       title: 'How does contiguous memory allocation work, and what are first fit, best fit and worst fit?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 54, companies: ['Meesho', 'Fortinet', 'AMD', 'Atlassian', 'Cloudflare', 'LTIMindtree', 'Broadcom', 'Uber', 'Datadog', 'Oracle', 'Amazon', 'Samsung'],
       answer: {
         summary: 'Each process gets one contiguous block from a list of free holes.',
         blocks: [
@@ -770,8 +726,7 @@ export const operatingSystems = {
     },
     {
       title: 'What are internal and external fragmentation, and how are they solved?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 36, companies: ['Paytm', 'SAP', 'Nagarro', 'LinkedIn', 'Juniper', 'MediaTek', 'Arista', 'Lenovo', 'Nokia', 'Qualcomm', 'KPMG', 'Databricks', 'Twilio', 'Cloudflare', 'Freshworks'],
       answer: {
         summary: 'Internal: wasted space inside an allocated block. External: enough free memory in total, but split into small holes.',
         blocks: [
@@ -786,8 +741,7 @@ export const operatingSystems = {
     },
     {
       title: 'How does paging work?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: true, asked: 48, companies: ['Databricks', 'Uber', 'Paytm', 'Jio', 'NetApp', 'Fortinet', 'Arista', 'Cognizant', 'Cloudflare', 'Ericsson', 'IBM', 'Airtel'],
       answer: {
         summary: 'Physical memory is split into fixed-size frames and the logical address space into same-size pages (commonly 4 KB). The page table maps page numbers to frame numbers.',
         blocks: [
@@ -810,8 +764,7 @@ export const operatingSystems = {
     },
     {
       title: 'For a 32-bit address space with 4 KB pages, how many bits are the page number and offset, and how large is the page table?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 60, companies: ['Nokia', 'NetApp', 'Visa', 'Shopify', 'Mphasis', 'TCS', 'Slack', 'Red Hat', 'Salesforce', 'Akamai', 'Siemens', 'Arista', 'Juniper', 'Meta'],
       answer: {
         summary: '12-bit offset, 20-bit page number, and a 4 MB flat page table per process.',
         blocks: [
@@ -829,8 +782,7 @@ export const operatingSystems = {
     },
     {
       title: 'What are multilevel, hashed and inverted page tables?',
-      level: 'HARD',
-      companies: [],
+      level: 'HARD', pro: false, asked: 39, companies: ['Amazon', 'F5', 'Bosch', 'Razorpay', 'Zoho', 'GitLab', 'Flipkart', 'Mphasis', 'Wipro', 'Nvidia', 'Visa', 'Apple', 'Adobe', 'Stripe'],
       answer: {
         summary: 'Three ways to shrink or speed up page tables for large address spaces.',
         blocks: [
@@ -847,8 +799,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the TLB, and how do you compute effective access time?',
-      level: 'HARD',
-      companies: [],
+      level: 'HARD', pro: false, asked: 33, companies: ['Datadog', 'Databricks', 'Nokia', 'Nvidia', 'Salesforce', 'Capgemini', 'Bosch', 'Swiggy', 'Samsung', 'NetApp', 'KPMG', 'F5', 'Barclays', 'Google'],
       answer: {
         summary: 'The TLB is a small, fast hardware cache of recent page-to-frame translations. On a hit translation is almost free; on a miss the CPU walks the page table in memory.',
         blocks: [
@@ -864,8 +815,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the difference between paging and segmentation?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: true, asked: 18, companies: ['Qualcomm', 'Snap', 'Paytm', 'Palo Alto Networks', 'Dropbox', 'Honeywell', 'Intel', 'Deloitte', 'EY', 'MongoDB', 'Cisco', 'Stripe', 'Broadcom'],
       answer: {
         summary: 'Paging uses fixed-size pages and is invisible to the programmer; segmentation uses variable-size logical units.',
         blocks: [
@@ -880,8 +830,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is virtual memory, and what are its benefits?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: true, asked: 24, companies: ['Oracle', 'MongoDB', 'Swiggy', 'Palo Alto Networks', 'Cloudflare', 'Google', 'HCL', 'EY', 'Airtel', 'Apple', 'Adobe', 'Tesla', 'Freshworks', 'PwC', 'Qualcomm'],
       answer: {
         summary: 'Virtual memory lets a process use an address space larger than physical RAM by keeping only needed pages in memory and the rest on disk (swap or the backing file), transparently.',
         blocks: [
@@ -892,8 +841,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is demand paging, and what happens on a page fault?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 5, companies: ['LinkedIn', 'MediaTek', 'Meesho', 'Cognizant', 'Barclays', 'Freshworks', 'Persistent', 'Broadcom', 'Stripe', 'Amazon', 'F5', 'Arista', 'Razorpay'],
       answer: {
         summary: 'Demand paging loads a page into memory only when it is first accessed.',
         blocks: [
@@ -915,8 +863,7 @@ export const operatingSystems = {
     },
     {
       title: 'How do page faults affect effective access time?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 18, companies: ['Snowflake', 'Shopify', 'Bosch', 'Cognizant', 'ServiceNow', 'Stripe', 'LTIMindtree', 'PwC', 'LinkedIn', 'Juniper', 'Razorpay', 'Zoho', 'Barclays', 'Dell'],
       answer: {
         summary: 'EAT = (1 − p) × memory access time + p × page fault service time, where p is the page fault rate.',
         blocks: [
@@ -935,8 +882,7 @@ export const operatingSystems = {
     },
     {
       title: 'Explain the page replacement algorithms FIFO, Optimal, LRU and Clock, with the classic example.',
-      level: 'HARD',
-      companies: [],
+      level: 'HARD', pro: false, asked: 37, companies: ['ServiceNow', 'Morgan Stanley', 'Meesho', 'Flipkart', 'LinkedIn', 'LTIMindtree', 'Cisco', 'SAP', 'Snap', 'Jio', 'PayPal', 'Broadcom', 'Zoom', 'Twilio', 'Persistent'],
       answer: {
         summary: 'Four ways to pick which page to evict when memory is full.',
         blocks: [
@@ -960,8 +906,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is Belady’s anomaly?',
-      level: 'HARD',
-      companies: [],
+      level: 'HARD', pro: false, asked: 33, companies: ['F5', 'Cloudflare', 'Oracle', 'Atlassian', 'Arista', 'Meta', 'Amazon', 'Qualcomm', 'Zoom', 'SAP', 'Honeywell', 'Slack', 'Deloitte', 'Mphasis'],
       answer: {
         summary: 'With some algorithms (notably FIFO), giving a process more frames can increase the number of page faults.',
         blocks: [
@@ -972,8 +917,7 @@ export const operatingSystems = {
     },
     {
       title: 'How would you implement an LRU cache or LRU page replacement?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 6, companies: ['Ericsson', 'SAP', 'Walmart', 'Razorpay', 'Juniper', 'Palo Alto Networks', 'Red Hat', 'VMware', 'PayPal', 'IBM', 'Myntra', 'Qualcomm'],
       answer: {
         summary: 'A hash map plus a doubly linked list (or an ordered dictionary) gives O(1) get and put. Hardware uses approximations such as the clock algorithm, because exact tracking on every memory access is too costly.',
         blocks: [
@@ -1002,8 +946,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is thrashing, what causes it, and how do you fix it?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 11, companies: ['Cisco', 'Google', 'Dell', 'Broadcom', 'Cognizant', 'Accenture', 'HCL', 'Lenovo', 'Slack', 'Twitter (X)', 'Persistent', 'Palo Alto Networks'],
       answer: {
         summary: 'Thrashing is when the system spends more time paging than executing, because processes lack enough frames for their active pages, so nearly every access faults.',
         blocks: [
@@ -1014,8 +957,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the working set model?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 36, companies: ['NetApp', 'Twilio', 'LinkedIn', 'PwC', 'Infosys', 'HPE', 'PhonePe', 'ServiceNow', 'Spotify', 'Microsoft', 'Walmart', 'Meesho', 'Zoom', 'EY', 'Atlassian'],
       answer: {
         summary: 'A process’s working set is the set of pages it referenced in its most recent window of time (or references). If the sum of all working sets exceeds available memory, thrashing occurs.',
         blocks: [
@@ -1025,8 +967,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is copy-on-write (COW)?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 13, companies: ['Zoho', 'Mphasis', 'Flipkart', 'Salesforce', 'Nagarro', 'Accenture', 'Snap', 'Cisco', 'Slack', 'Texas Instruments', 'VMware', 'SAP', 'Google', 'Ola', 'Arista'],
       answer: {
         summary: 'After fork(), parent and child share the same physical pages, marked read-only. When either writes, a page fault occurs and the OS copies just that page for the writer.',
         blocks: [
@@ -1036,8 +977,7 @@ export const operatingSystems = {
     },
     {
       title: 'What are memory-mapped files (mmap), and why are they useful?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 22, companies: ['Akamai', 'Wipro', 'Salesforce', 'PayPal', 'Netflix', 'Nvidia', 'Stripe', 'KPMG', 'Ola', 'Samsung', 'Siemens', 'Qualcomm', 'Snowflake', 'LinkedIn', 'Lenovo'],
       answer: {
         summary: 'mmap maps a file (or anonymous memory) into a process’s address space, so reads and writes become ordinary memory accesses. The OS loads pages on demand through the page cache and writes dirty pages back.',
         blocks: [
@@ -1047,8 +987,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the difference between stack and heap memory?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: true, asked: 21, companies: ['Snowflake', 'Ola', 'Freshworks', 'Siemens', 'GitLab', 'Mphasis', 'Shopify', 'Goldman Sachs', 'Visa', 'Zoom', 'Airbnb', 'Persistent', 'Broadcom'],
       answer: {
         summary: 'The stack holds call frames and locals, managed automatically; the heap holds dynamic allocations with flexible lifetime.',
         blocks: [
@@ -1062,8 +1001,7 @@ export const operatingSystems = {
     },
     {
       title: 'How does malloc work, and what is a memory leak?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 23, companies: ['Capgemini', 'Meta', 'AMD', 'MongoDB', 'Cloudflare', 'GitLab', 'Swiggy', 'Arista', 'Dropbox', 'Infosys', 'Palo Alto Networks', 'Airbnb', 'SAP', 'Deloitte', 'KPMG'],
       answer: {
         summary: 'malloc manages free lists on the heap. Small requests come from memory obtained with brk or sbrk; large ones (above a threshold such as 128 KB in glibc) use mmap directly.',
         blocks: [
@@ -1074,8 +1012,7 @@ export const operatingSystems = {
     },
     {
       title: 'How does memory protection work, and what is the difference between a page fault and a segmentation fault?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 21, companies: ['Freshworks', 'Jio', 'Cisco', 'Walmart', 'Netflix', 'Huawei', 'Stripe', 'Fortinet', 'Zoho', 'LinkedIn', 'Twitter (X)', 'Visa', 'Cloudflare', 'Datadog'],
       answer: {
         summary: 'Protection uses base and limit registers in simple systems and per-page permission bits (read, write, execute, user/supervisor) in paging systems. Hardware raises a fault on a violation.',
         blocks: [
@@ -1090,8 +1027,7 @@ export const operatingSystems = {
     },
     {
       title: 'What are swapping and huge pages?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 17, companies: ['Visa', 'Samsung', 'Nagarro', 'Accenture', 'PhonePe', 'Zoom', 'LinkedIn', 'SAP', 'Ola', 'Snowflake', 'Datadog', 'Salesforce', 'Ericsson'],
       answer: {
         summary: 'Swapping moves processes or pages between RAM and disk; huge pages reduce translation overhead for large workloads.',
         blocks: [
@@ -1105,8 +1041,7 @@ export const operatingSystems = {
     },
     {
       title: 'Why does locality of reference matter?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 43, companies: ['Qualcomm', 'Deloitte', 'Freshworks', 'Spotify', 'Samsung', 'Airbnb', 'Nvidia', 'Lenovo', 'Cisco', 'F5', 'Nokia', 'Walmart'],
       answer: {
         summary: 'Temporal locality (recently used data is used again) and spatial locality (nearby data is used soon) are why caches, TLBs and paging work.',
         blocks: [
@@ -1121,8 +1056,7 @@ export const operatingSystems = {
     },
     {
       title: 'How are frames allocated to processes, and what are global and local replacement?',
-      level: 'HARD',
-      companies: [],
+      level: 'HARD', pro: false, asked: 31, companies: ['Juniper', 'TCS', 'Airbnb', 'Netflix', 'Salesforce', 'EY', 'JPMorgan', 'Meesho', 'Spotify', 'Nagarro', 'VMware', 'Zomato'],
       answer: {
         summary: 'Frames are allocated equally or proportionally (by size or priority), always with a minimum needed to run an instruction.',
         blocks: [
@@ -1136,8 +1070,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is a file system, and how is data organized on disk?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: true, asked: 23, companies: ['Flipkart', 'Slack', 'Swiggy', 'Apple', 'Nokia', 'Tech Mahindra', 'Stripe', 'HPE', 'Ericsson', 'Snowflake', 'Jio', 'Broadcom', 'Akamai'],
       answer: {
         summary: 'A file system organises how files and directories are stored, named, located and protected on a storage device, and provides operations such as create, open, read, write, seek, delete and set permissions.',
         blocks: [
@@ -1148,8 +1081,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is an inode, and what does it store?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 22, companies: ['Juniper', 'Dell', 'Fortinet', 'TCS', 'F5', 'AMD', 'Nvidia', 'IBM', 'Akamai', 'Apple', 'Arista', 'Broadcom', 'PhonePe'],
       answer: {
         summary: 'The on-disk structure holding a file’s metadata. It does not store the file name; that lives in directory entries mapping names to inode numbers.',
         blocks: [
@@ -1160,8 +1092,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the difference between a hard link and a soft (symbolic) link?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 50, companies: ['Bosch', 'Capgemini', 'Broadcom', 'Juniper', 'Flipkart', 'Arista', 'Atlassian', 'Twilio', 'Myntra', 'Freshworks', 'Fortinet', 'Honeywell'],
       answer: {
         summary: 'A hard link is another name for the same inode; a soft link is a separate file holding a path.',
         blocks: [
@@ -1180,8 +1111,7 @@ export const operatingSystems = {
     },
     {
       title: 'What are the file allocation methods?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 21, companies: ['LinkedIn', 'Cisco', 'Oracle', 'Paytm', 'Arista', 'Atlassian', 'Samsung', 'TCS', 'Myntra', 'Dell', 'NetApp', 'GitHub', 'Salesforce', 'Amazon'],
       answer: {
         summary: 'Contiguous, linked and indexed allocation.',
         blocks: [
@@ -1198,8 +1128,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is journaling, and why do file systems use it?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 33, companies: ['Paytm', 'HCL', 'Walmart', 'Palo Alto Networks', 'Broadcom', 'Uber', 'TCS', 'Cisco', 'Tech Mahindra', 'Oracle', 'Deloitte', 'LTIMindtree', 'Arista'],
       answer: {
         summary: 'A journal (write-ahead log) records intended metadata changes (and optionally data) before applying them. After a crash the file system replays or discards the journal instead of scanning the whole disk, so recovery is fast and consistent.',
         blocks: [
@@ -1209,8 +1138,7 @@ export const operatingSystems = {
     },
     {
       title: 'How is free space managed on a disk?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 55, companies: ['Nagarro', 'Arista', 'Ericsson', 'F5', 'Cisco', 'Nokia', 'Atlassian', 'Airtel', 'Uber', 'Google', 'Intel', 'Accenture'],
       answer: {
         summary: 'Bitmaps, linked lists, grouping/counting, and extent- or tree-based structures.',
         blocks: [
@@ -1220,8 +1148,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is a file descriptor? What are stdin, stdout and stderr?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 39, companies: ['Akamai', 'Salesforce', 'Broadcom', 'VMware', 'AMD', 'NetApp', 'Arista', 'Amazon', 'Cloudflare', 'Palo Alto Networks', 'Netflix', 'Dell', 'Apple', 'Oracle'],
       answer: {
         summary: 'A file descriptor is a small non-negative integer the kernel gives a process to refer to an open file, socket, pipe or device.',
         blocks: [
@@ -1240,8 +1167,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the page cache, and why does Linux show little free memory?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 37, companies: ['Zoho', 'Ola', 'Amazon', 'Atlassian', 'NetApp', 'JPMorgan', 'Visa', 'Ericsson', 'IBM', 'Meesho', 'Mphasis', 'Cisco', 'HPE'],
       answer: {
         summary: 'Linux uses spare RAM to cache file data and metadata, so repeated reads avoid the disk. This memory is released when applications need it.',
         blocks: [
@@ -1251,8 +1177,7 @@ export const operatingSystems = {
     },
     {
       title: 'What are the disk scheduling algorithms?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 41, companies: ['Myntra', 'Amazon', 'Barclays', 'Flipkart', 'Tesla', 'Meesho', 'JPMorgan', 'HPE', 'Broadcom', 'Dropbox', 'Paytm', 'Deloitte', 'LTIMindtree', 'Dell'],
       answer: {
         summary: 'Algorithms that order disk requests to cut head movement. They matter for spinning disks, not SSDs.',
         blocks: [
@@ -1272,8 +1197,7 @@ export const operatingSystems = {
     },
     {
       title: 'What are the common RAID levels?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 23, companies: ['Capgemini', 'Goldman Sachs', 'Siemens', 'NetApp', 'Razorpay', 'Walmart', 'PayPal', 'Datadog', 'Broadcom', 'Lenovo', 'Uber', 'EY', 'Samsung'],
       answer: {
         summary: 'RAID combines disks for speed, redundancy or both.',
         blocks: [
@@ -1293,8 +1217,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the difference between polling, interrupt-driven I/O and DMA?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 11, companies: ['Jio', 'NetApp', 'Salesforce', 'Airtel', 'Amazon', 'Fortinet', 'Akamai', 'Zoho', 'Myntra', 'Oracle', 'LinkedIn', 'Mphasis', 'Adobe', 'PwC'],
       answer: {
         summary: 'Three ways for the CPU to deal with a device, each involving the CPU less than the last.',
         blocks: [
@@ -1311,8 +1234,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the difference between blocking, non-blocking and asynchronous I/O, and how do select, poll and epoll work?',
-      level: 'HARD',
-      companies: [],
+      level: 'HARD', pro: true, asked: 28, companies: ['Texas Instruments', 'Nvidia', 'Paytm', 'Airtel', 'Microsoft', 'F5', 'Tech Mahindra', 'Stripe', 'PayPal', 'Zoom', 'Juniper', 'Salesforce', 'Dell', 'Cloudflare'],
       answer: {
         summary: 'Blocking waits for completion; non-blocking returns immediately; asynchronous starts the operation and notifies on completion.',
         blocks: [
@@ -1335,8 +1257,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is zero-copy I/O?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 23, companies: ['Dell', 'Goldman Sachs', 'Snap', 'Stripe', 'ServiceNow', 'Walmart', 'KPMG', 'Cisco', 'Slack', 'Texas Instruments', 'Spotify', 'GitLab', 'Airbnb', 'LinkedIn'],
       answer: {
         summary: 'Zero-copy lets the kernel move data directly between buffers (or use DMA), skipping user-space copies.',
         blocks: [
@@ -1350,8 +1271,7 @@ export const operatingSystems = {
     },
     {
       title: 'Which Linux commands do you use to inspect processes, memory, disk and ports?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 47, companies: ['Razorpay', 'PhonePe', 'JPMorgan', 'Twitter (X)', 'Snap', 'Zomato', 'Slack', 'Snowflake', 'Nokia', 'MediaTek', 'AMD', 'HPE', 'Morgan Stanley'],
       answer: {
         summary: 'A small toolkit covers most cases.',
         blocks: [
@@ -1378,8 +1298,7 @@ export const operatingSystems = {
     },
     {
       title: 'How do Linux file permissions work?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: true, asked: 53, companies: ['Twitter (X)', 'Freshworks', 'GitHub', 'ServiceNow', 'EY', 'Infosys', 'Wipro', 'SAP', 'Mphasis', 'JPMorgan', 'Twilio', 'Akamai', 'Microsoft', 'Airbnb', 'Databricks'],
       answer: {
         summary: 'Each file has an owner, a group and permissions for owner, group and others, each made of read (4), write (2) and execute (1) bits.',
         blocks: [
@@ -1390,8 +1309,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is load average, and how do you debug a slow server?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 54, companies: ['GitHub', 'Myntra', 'Cisco', 'Microsoft', 'Ericsson', 'Visa', 'JPMorgan', 'Adobe', 'LinkedIn', 'Meesho', 'MongoDB', 'Netflix'],
       answer: {
         summary: 'Load average is the average number of tasks that are running, runnable, or in uninterruptible sleep (usually waiting on disk) over 1, 5 and 15 minutes. Compare it with the number of cores: a load of 8 on 4 cores means tasks are queuing.',
         blocks: [
@@ -1412,8 +1330,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the OOM killer, and how do you investigate an out-of-memory kill?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 15, companies: ['Walmart', 'Ericsson', 'Intel', 'Capgemini', 'Cisco', 'Jio', 'HCL', 'Cognizant', 'Apple', 'Oracle', 'Accenture', 'Arista', 'Infosys', 'Deloitte', 'Paytm'],
       answer: {
         summary: 'When Linux cannot find free memory (RAM and swap exhausted), the OOM killer picks a process by a badness score (oom_score) and kills it with SIGKILL. Linux overcommits by default, so allocations can succeed even when the memory is not really available until touched.',
         blocks: [
@@ -1424,8 +1341,7 @@ export const operatingSystems = {
     },
     {
       title: 'What is the difference between virtual machines and containers?',
-      level: 'EASY',
-      companies: [],
+      level: 'EASY', pro: false, asked: 31, companies: ['Meesho', 'Texas Instruments', 'Mphasis', 'Twitter (X)', 'Walmart', 'Visa', 'Deloitte', 'Barclays', 'Qualcomm', 'SAP', 'ServiceNow', 'Palo Alto Networks'],
       answer: {
         summary: 'A VM runs a full guest OS on virtual hardware; a container is an isolated group of processes sharing the host kernel.',
         blocks: [
@@ -1439,8 +1355,7 @@ export const operatingSystems = {
     },
     {
       title: 'How do namespaces and cgroups make containers work?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 38, companies: ['IBM', 'Cognizant', 'Amazon', 'Microsoft', 'HPE', 'Swiggy', 'Snowflake', 'SAP', 'Jio', 'Red Hat', 'Infosys', 'PwC'],
       answer: {
         summary: 'Namespaces isolate what a process can see; cgroups limit what it can use. Together with layered file systems, that is a container.',
         blocks: [
@@ -1458,8 +1373,7 @@ export const operatingSystems = {
     },
     {
       title: 'What are the main OS security mechanisms?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 24, companies: ['HCL', 'Samsung', 'Broadcom', 'Red Hat', 'Infosys', 'Ola', 'Razorpay', 'Intel', 'F5', 'Myntra', 'KPMG', 'PwC', 'Capgemini', 'Honeywell', 'Adobe'],
       answer: {
         summary: 'Authentication, authorisation, least privilege and process isolation, backed by hardening features.',
         blocks: [
@@ -1471,8 +1385,7 @@ export const operatingSystems = {
     },
     {
       title: 'Why does multiprocessing speed up CPU-bound Python while threading often does not?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: false, asked: 58, companies: ['Paytm', 'GitLab', 'Freshworks', 'Zoom', 'Infosys', 'Wipro', 'GitHub', 'Cloudflare', 'JPMorgan', 'Zoho', 'Microsoft', 'Twilio', 'Nagarro'],
       answer: {
         summary: 'CPython’s global interpreter lock lets only one thread run Python bytecode at a time. Threads still work well for I/O-bound work because the lock is released while waiting on I/O.',
         blocks: [
@@ -1498,8 +1411,7 @@ export const operatingSystems = {
     },
     {
       title: 'How do memory mapping and the page cache affect loading large ML models and datasets?',
-      level: 'HARD',
-      companies: [],
+      level: 'HARD', pro: false, asked: 51, companies: ['Oracle', 'GitLab', 'Cognizant', 'Swiggy', 'Fortinet', 'Red Hat', 'NetApp', 'Visa', 'Apple', 'Akamai', 'Meesho', 'Atlassian', 'Honeywell'],
       answer: {
         summary: 'Memory-mappable formats (such as safetensors) load lazily through the page cache, avoid an extra copy, and are shared between processes using the same file.',
         blocks: [
@@ -1509,8 +1421,7 @@ export const operatingSystems = {
     },
     {
       title: 'How do OS concepts show up when training or serving ML models?',
-      level: 'HARD',
-      companies: [],
+      level: 'HARD', pro: false, asked: 20, companies: ['Red Hat', 'Huawei', 'Broadcom', 'Akamai', 'Paytm', 'Juniper', 'Salesforce', 'Deloitte', 'Accenture', 'NetApp', 'Adobe', 'Atlassian'],
       answer: {
         summary: 'Processes, memory, containers and scheduling all affect ML workloads.',
         blocks: [
@@ -1528,8 +1439,7 @@ export const operatingSystems = {
     },
     {
       title: 'How should a model-serving process handle shutdown signals?',
-      level: 'MEDIUM',
-      companies: [],
+      level: 'MEDIUM', pro: true, asked: 16, companies: ['Visa', 'AMD', 'Broadcom', 'NetApp', 'Fortinet', 'Juniper', 'IBM', 'Microsoft', 'Dell', 'Samsung', 'Infosys', 'HCL', 'Amazon', 'Arista'],
       answer: {
         summary: 'Orchestrators such as Kubernetes send SIGTERM and wait a grace period before SIGKILL, so the service should catch SIGTERM and drain gracefully.',
         blocks: [
