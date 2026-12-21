@@ -1,6 +1,6 @@
 import { ragVectorDb } from './topics/rag-vector-db';
 import { aiAgents } from './topics/ai-agents';
-import { computerNetworks } from './topics/cn';
+import { cn } from './topics/cn';
 import { dbms } from './topics/dbms';
 import {javaCore} from './topics/java';
 import {operatingSystems} from './topics/os';
@@ -16,9 +16,10 @@ import {pythonForAiMl} from './topics/python-for-ai-ml';
 import {statisticsMath} from './topics/statisticsMath';
 import {numpyInterview} from './topics/numpy';
 import {pandasInterview} from './topics/pandas';
+
 export const questionData = {
   ai: [statisticsMath, pythonForAiMl,numpyInterview,pandasInterview, mlFundamentals, deepLearning,fineTuning, fastapi,generativeAiLlms, embeddings, ragVectorDb, aiAgents, aiSystemDesign],
   hr: [hrInterview],
   sql: [],
-  core: [computerNetworks, dbms, javaCore, operatingSystems],
+  core: [cn, dbms, javaCore, operatingSystems],
 };
