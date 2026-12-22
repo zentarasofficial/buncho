@@ -9,6 +9,7 @@ import ThemeToggle from './ThemeToggle';
 import MobileMenu from './MobileMenu';
 import MobileBottomNav from './MobileBottomNav';
 import { useViewer } from './ViewerProvider';
+import CoinPill from './CoinPill';
 
 export default function Navbar() {
   const { loaded, signedIn, isPro, admin, profile: viewerProfile, coins } = useViewer();
@@ -71,17 +72,7 @@ export default function Navbar() {
           <NavLinks links={links} />
 
           <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-            {userId && (
-              <Link
-                href="/dashboard"
-                aria-label={`${coins} Buncho coins`}
-                title="Your Buncho coins"
-                className="flex h-9 items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/15 px-3 text-sm font-semibold tabular-nums transition hover:-translate-y-0.5 hover:bg-amber-400/25 group-data-[compact=true]/nav:h-8"
-              >
-                <span aria-hidden="true">🪙</span>
-                {coins}
-              </Link>
-            )}
+            {userId && <CoinPill coins={coins} ready={Boolean(viewerProfile)} />}
 
             <ThemeToggle premium={isPro} />
 
