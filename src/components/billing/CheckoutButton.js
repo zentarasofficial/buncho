@@ -6,6 +6,7 @@ import Spinner from '@/components/Spinner';
 import { ctaBtn } from '@/components/ui';
 import { formatMoney } from '@/lib/money';
 import { payWithRazorpay } from '@/lib/razorpay-client';
+import { coinSplit } from '@/lib/coin-math';
 import CurrencyDialog from './CurrencyDialog';
 
 /**
@@ -13,8 +14,10 @@ import CurrencyDialog from './CurrencyDialog';
  * priceUsdCents: the same in US cents, for "other currency". usdEnabled: false when paying in USD is switched off.
  * open: false when the admin paused upgrades.
  * studentCode: the students-only code the admin gave this (verified) student, or null.
+ * coins: the user's Buncho coin balance.
  */
-export default function CheckoutButton({ signedIn, label = 'Upgrade to Pro', price, priceUsdCents, usdEnabled = false, open = true, studentCode = null }) {
+export default function CheckoutButton({ signedIn, label = 'Upgrade to Pro', price, priceUsdCents, usdEnabled = false, open = true, studentCode = null, coins = 0 }) {
+  const [useCoins, setUseCoins] = useState(false);
   const [codeOpen, setCodeOpen] = useState(false);
   const [code, setCode] = useState('');
   const [applied, setApplied] = useState(null); // { code, appliesTo, inrRupees, listInrRupees, usdCents, listUsdCents, bonusDays, message }
@@ -81,12 +84,17 @@ export default function CheckoutButton({ signedIn, label = 'Upgrade to Pro', pri
       try {
         // A code limited to one currency is only sent for that currency. The other one is charged at the normal price.
         const useCode = applied && applied.appliesTo?.[currency] ? applied.code : '';
-        const res = await startCheckout({ code: useCode, currency });
+        const res = await startCheckout({ code: useCode, currency, useCoins });
         if (!res.ok) {
           setPayingWith(null);
           return setError(res.error);
         }
         orderId = res.orderId;
+        // Coins covered the whole price, so there is nothing to pay
+        if (res.free) {
+          setChooserOpen(false);
+          return goToResult(orderId);
+        }
         // Razorpay opens its own window on top of the page. The native <dialog> would sit above it, so close that first.
         setChooserOpen(false);
         const { paymentId } = await payWithRazorpay(res);
@@ -112,6 +120,12 @@ export default function CheckoutButton({ signedIn, label = 'Upgrade to Pro', pri
   const showUsd = usdEnabled && shownUsd != null; // dollars are offered only when switched on and priced
   const inrSaved = applied && applied.listInrRupees > applied.inrRupees ? (applied.listInrRupees - applied.inrRupees) * 100 : 0;
   const usdSaved = applied && applied.listUsdCents > applied.usdCents ? applied.listUsdCents - applied.usdCents : 0;
+
+  const spend = useCoins ? coins : 0;
+  const inr = coinSplit(Math.round((shownInr ?? 0) * 100), spend, 'INR');
+  const usd = coinSplit(shownUsd ?? 0, spend, 'USD');
+  const payInr = inr.payMinor / 100;
+  const payUsd = usd.payMinor;
 
   let dialogNote = null;
   if (applied && applied.appliesTo) {
@@ -208,14 +222,28 @@ export default function CheckoutButton({ signedIn, label = 'Upgrade to Pro', pri
         </div>
       )}
 
+      {coins > 0 && (
+        <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-amber-400/50 bg-surface px-3.5 py-3 text-sm">
+          <input type="checkbox" checked={useCoins} onChange={(e) => setUseCoins(e.target.checked)} disabled={busy} className="h-4 w-4 accent-[color:var(--accent)]" />
+          <span className="min-w-0">
+            <span className="block font-semibold">Do you want to use your Buncho coins? 🪙 {coins}</span>
+            <span className="block text-xs text-muted">
+              {useCoins
+                ? `Uses ${inr.coins} coins (₹${inr.coins} off) in INR${showUsd ? `, or ${usd.coins} coins (${formatMoney(usd.coins * 5, 'USD')} off) in USD` : ''}`
+                : `1 coin = ₹1${showUsd ? ' or $0.05' : ''}`}
+            </span>
+          </span>
+        </label>
+      )}
+
       <button type="button" onClick={openChooser} disabled={busy} aria-haspopup="dialog" className={`${ctaBtn} cb-shine relative w-full overflow-hidden`}>
         {busy && <Spinner size={14} />}
         {label}
         {shownInr != null && (
           <>
             {' · '}
-            {formatMoney(shownInr * 100, 'INR')}
-            {showUsd && <span className="font-medium opacity-70"> / {formatMoney(shownUsd, 'USD')}</span>}
+            {formatMoney(inr.payMinor, 'INR')}
+            {showUsd && <span className="font-medium opacity-70"> / {formatMoney(payUsd, 'USD')}</span>}
           </>
         )}
       </button>
@@ -225,7 +253,7 @@ export default function CheckoutButton({ signedIn, label = 'Upgrade to Pro', pri
         <div className="flex items-start gap-2.5 rounded-xl border border-line bg-surface-2/40 px-3 py-2.5">
           <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-accent-soft text-sm font-semibold text-accent">₹</span>
           <span className="min-w-0 text-xs leading-snug">
-            <span className="block font-semibold text-ink">Pay in INR{shownInr != null && ` · ${formatMoney(shownInr * 100, 'INR')}`}</span>
+            <span className="block font-semibold text-ink">Pay in INR{shownInr != null && ` · ${formatMoney(inr.payMinor, 'INR')}`}</span>
             <span className="block text-muted">UPI, cards, net banking, wallets</span>
           </span>
         </div>
@@ -233,7 +261,7 @@ export default function CheckoutButton({ signedIn, label = 'Upgrade to Pro', pri
           <div className="flex items-start gap-2.5 rounded-xl border border-line bg-surface-2/40 px-3 py-2.5">
             <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-surface-2 text-sm font-semibold">$</span>
             <span className="min-w-0 text-xs leading-snug">
-              <span className="block font-semibold text-ink">Pay in USD · {formatMoney(shownUsd, 'USD')}</span>
+              <span className="block font-semibold text-ink">Pay in USD · {formatMoney(payUsd, 'USD')}</span>
               <span className="block text-muted">International cards (Visa, Mastercard, Amex)</span>
             </span>
           </div>
@@ -250,8 +278,8 @@ export default function CheckoutButton({ signedIn, label = 'Upgrade to Pro', pri
         onClose={() => !busy && setChooserOpen(false)}
         busyWith={payingWith}
         error={error}
-        inrRupees={shownInr ?? 0}
-        usdCents={shownUsd ?? 0}
+        inrRupees={payInr}
+        usdCents={payUsd}
         listInrRupees={applied ? applied.listInrRupees : shownInr ?? 0}
         listUsdCents={applied ? applied.listUsdCents : shownUsd ?? 0}
         usdEnabled={usdEnabled && shownUsd != null}

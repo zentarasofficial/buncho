@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import { getOrCreateUser } from '@/lib/user';
 import { verifyAndSettle } from '@/lib/billing';
+import { releaseCoins } from '@/lib/coins';
 import { getSubscription } from '@/lib/subscription';
 import { monthsLabel } from '@/lib/pricing';
 import { formatMoney } from '@/lib/money';
@@ -38,6 +39,9 @@ export default async function BillingReturnPage({ searchParams }) {
     console.error('[billing] return verification failed', orderId, err);
     result = 'pending';
   }
+
+  // Window closed or payment failed: give the coins back straight away
+  if (result === 'failed' || (result === 'pending' && cancelled)) await releaseCoins(orderId).catch(console.error);
 
   let state;
   if (result === 'paid') state = 'paid';

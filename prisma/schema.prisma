@@ -40,6 +40,7 @@ enum PaymentProvider {
   RAZORPAY
   CASHFREE // legacy
   DODO // legacy
+  COINS
 }
 
 // Phase 8: offers and promo codes (set by the admin at /admin/billing)
@@ -101,6 +102,8 @@ model User {
   profilePublic     Boolean   @default(true) // a profile only exists once a username is chosen
   showStats         Boolean   @default(true) // level, stats, badges, topic strengths, activity grid
   profileViews      Int       @default(0)
+  coins             Int       @default(0)
+  coinTransactions  CoinTransaction[]
   
   submissions      Submission[]
   bookmarks        Bookmark[]
@@ -311,6 +314,8 @@ model Payment {
   listPaise     Int             @default(0) // price before any discount (0 on orders made before this column existed)
   discountPaise Int             @default(0)
   discountCode  String?
+  coinsUsed     Int             @default(0)
+  coinsReleased Boolean         @default(false)
 
   @@index([userId, createdAt])
   @@index([status, createdAt])
@@ -522,4 +527,15 @@ model StudentEmailCode {
   expiresAt   DateTime
   attempts    Int      @default(0)
   sentAt      DateTime @default(now())
+}
+
+model CoinTransaction {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  key       String
+  amount    Int
+  createdAt DateTime @default(now())
+
+  @@unique([userId, key])
 }

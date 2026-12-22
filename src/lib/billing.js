@@ -1,9 +1,11 @@
 import { prisma } from './prisma';
 import { addMonths } from './pricing';
+import { releaseCoins, retakeCoins } from './coins';
 import { inspectRazorpayOrder, methodLabel } from './razorpay';
 
 /**
  * Pro payments. Everything goes through Razorpay: INR (UPI, cards, net banking, wallets) and other currencies (USD).
+ * Orders fully covered by Buncho coins skip Razorpay (provider COINS).
  * Env: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET, NEXT_PUBLIC_APP_URL (see lib/razorpay.js).
  */
 const compact = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== ''));
@@ -13,7 +15,7 @@ const compact = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v 
  * The length comes from the payment row (months + bonus days), so later price changes never affect it.
  * `details` are extra columns to save with it (payment id, method, payer email).
  */
-async function grantPro(orderId, details = {}) {
+export async function grantPro(orderId, details = {}) {
   return prisma.$transaction(async (tx) => {
     const payment = await tx.payment.findUnique({ where: { orderId } });
     if (!payment) return { ok: false };
@@ -23,6 +25,10 @@ async function grantPro(orderId, details = {}) {
       data: { status: 'PAID', paidAt: new Date(), ...compact(details) },
     });
     if (claimed.count === 0) return { ok: true, already: true };
+
+    // Read again: the coins may have been given back while this payment was still pending
+    const fresh = await tx.payment.findUnique({ where: { orderId } });
+    if (fresh.coinsReleased) await retakeCoins(tx, fresh);
 
     const now = new Date();
     const sub = await tx.subscription.findUnique({ where: { userId: payment.userId } });
@@ -77,4 +83,19 @@ export async function verifyAndSettle(orderId, hintPaymentId = null) {
     return 'failed';
   }
   return 'pending';
+}
+
+/** Returns coins held by this user's unpaid orders, after checking that they really are unpaid. */
+export async function releaseHeldCoins(userId) {
+  try {
+    const held = await prisma.payment.findMany({
+      where: { userId, status: { not: 'PAID' }, coinsUsed: { gt: 0 }, coinsReleased: false },
+      select: { orderId: true },
+    });
+    for (const { orderId } of held) {
+      if ((await verifyAndSettle(orderId)) !== 'paid') await releaseCoins(orderId);
+    }
+  } catch (err) {
+    console.error('[coins] could not release held coins', err);
+  }
 }

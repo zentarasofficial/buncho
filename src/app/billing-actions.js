@@ -6,7 +6,9 @@ import { getOrCreateUser } from '@/lib/user';
 import { createRazorpayOrder, razorpayConfigured, razorpayInternational, razorpayKeyId, razorpayMode } from '@/lib/razorpay';
 import { PRO_PLAN_ID } from '@/lib/constants';
 import { getQuote, monthsLabel } from '@/lib/pricing';
-
+import { coinSplit } from '@/lib/coin-math';
+import { getCoinSummary, spendCoins, releaseCoins } from '@/lib/coins';
+import { grantPro, releaseHeldCoins } from '@/lib/billing';
 
 const asCurrency = (c) => (c === 'USD' ? 'USD' : 'INR');
 
@@ -52,49 +54,64 @@ export async function previewPrice({ code } = {}) {
 }
 
 /**
- * Creates the payment record and the Razorpay order (INR or USD, the same flow for both).
- * Returns { ok, provider: 'RAZORPAY', orderId, razorpayOrderId, keyId, amount, currency, name, description, prefill, mode }:
- * the browser opens Razorpay's checkout window with it, then goes to /billing/return?order_id=... (see CheckoutButton).
+ * Creates the payment record and, if anything is left to pay after coins, the Razorpay order.
+ * Returns { ok, free: true, orderId } when coins cover everything. Otherwise returns what the browser needs to open
+ * Razorpay's checkout window (see CheckoutButton).
  */
-export async function startCheckout({ code, currency } = {}) {
+export async function startCheckout({ code, currency, useCoins = false } = {}) {
   // Never let an error escape: an uncaught throw in a server action replaces the whole page with "This page couldn't load".
   try {
     const user = await getOrCreateUser();
     if (!user) return { ok: false, error: 'Log in to upgrade.', code: 'AUTH' };
 
-    if (!razorpayConfigured()) return { ok: false, error: 'Payments are not available right now. Please try again later.' };
-
     const cur = asCurrency(currency);
-    if (cur === 'USD' && !razorpayInternational()) {
-      return { ok: false, error: 'Paying in other currencies is not available right now. Please pay in INR.' };
-    }
-
     const q = await getQuote({ userId: user.id, code, currency: cur });
     if (!q.settings.checkoutOpen) return { ok: false, error: 'Upgrades are paused right now. Please try again later.' };
     if (q.error) return { ok: false, error: q.error };
 
+    // The browser only says yes or no. The coin count and the amount are worked out here.
+    await releaseHeldCoins(user.id);
+    const balance = useCoins ? (await getCoinSummary(user.id)).balance : 0;
+    const { coins, payMinor } = coinSplit(q.finalPaise, balance, cur);
+
+    if (payMinor > 0 && !razorpayConfigured()) {
+      return { ok: false, error: 'Payments are not available right now. Please try again later.' };
+    }
+    if (cur === 'USD' && !razorpayInternational()) {
+      return { ok: false, error: 'Paying in other currencies is not available right now. Please pay in INR.' };
+    }
 
     const orderId = `bnc_${crypto.randomUUID().replace(/-/g, '')}`;
-    await prisma.payment.create({
-      data: {
-        orderId,
-        userId: user.id,
-        plan: PRO_PLAN_ID,
-        provider: 'RAZORPAY',
-        currency: cur,
-        amountPaise: q.finalPaise,
-        listPaise: q.listPaise,
-        discountPaise: q.discountPaise,
-        discountCode: q.source === 'code' ? q.code : null,
-        bonusDays: q.bonusDays,
-        periodMonths: q.months,
-      },
+    await prisma.$transaction(async (tx) => {
+      await tx.payment.create({
+        data: {
+          orderId,
+          userId: user.id,
+          plan: PRO_PLAN_ID,
+          provider: payMinor > 0 ? 'RAZORPAY' : 'COINS',
+          currency: cur,
+          amountPaise: payMinor,
+          listPaise: q.listPaise,
+          discountPaise: q.discountPaise,
+          discountCode: q.source === 'code' ? q.code : null,
+          bonusDays: q.bonusDays,
+          periodMonths: q.months,
+          coinsUsed: coins,
+        },
+      });
+      if (coins > 0) await spendCoins(tx, user.id, orderId, coins);
     });
+
+    // Coins cover the whole price: switch Pro on now, no payment window
+    if (payMinor === 0) {
+      const res = await grantPro(orderId, { paymentMethod: 'Buncho coins' });
+      return res.ok ? { ok: true, free: true, orderId } : { ok: false, error: 'Could not switch on Pro. Please try again.' };
+    }
 
     try {
       const order = await createRazorpayOrder({
         receipt: orderId,
-        amount: q.finalPaise,
+        amount: payMinor,
         currency: cur,
         notes: { order_id: orderId, kind: 'pro', user_id: user.id, plan: PRO_PLAN_ID },
       });
@@ -107,7 +124,7 @@ export async function startCheckout({ code, currency } = {}) {
         orderId,
         razorpayOrderId: order.id,
         keyId: razorpayKeyId(),
-        amount: q.finalPaise,
+        amount: payMinor,
         currency: cur,
         name: q.settings.proName,
         description: monthsLabel(q.months),
@@ -117,6 +134,7 @@ export async function startCheckout({ code, currency } = {}) {
     } catch (err) {
       console.error('[billing] could not create order', err);
       await prisma.payment.update({ where: { orderId }, data: { status: 'FAILED' } }).catch(() => {});
+      await releaseCoins(orderId).catch(() => {});
       return { ok: false, error: 'We could not start the payment. Please try again.' };
     }
   } catch (err) {

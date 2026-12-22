@@ -5,6 +5,8 @@ import { getQuote, monthsLabel } from '@/lib/pricing';
 import { razorpayInternational } from '@/lib/razorpay';
 import { formatMoney } from '@/lib/money';
 import { getStudentStatus } from '@/lib/student';
+import { getCoinSummary } from '@/lib/coins';
+import { releaseHeldCoins } from '@/lib/billing';
 import CheckoutButton from '@/components/billing/CheckoutButton';
 import StudentVerify from '@/components/billing/StudentVerify';
 import { ProBadge } from '@/components/ProBadge';
@@ -61,6 +63,8 @@ export default async function PricingPage() {
   ]);
   const { settings } = quote;
   const usdEnabled = razorpayInternational();
+  if (user) await releaseHeldCoins(user.id);
+  const coins = user ? (await getCoinSummary(user.id)).balance : 0;
 
   const listRupees = Math.round(quote.listPaise / 100);
   const finalRupees = Math.round(quote.finalPaise / 100);
@@ -176,12 +180,13 @@ export default async function PricingPage() {
               priceUsdCents={usdQuote.finalPaise}
               usdEnabled={usdEnabled}
               studentCode={studentCode}
+              coins={coins}
             />
           </div>
         </section>
       </div>
 
-            <StudentVerify
+      <StudentVerify
         signedIn={Boolean(user)}
         status={student?.status ?? null}
         method={student?.method ?? null}

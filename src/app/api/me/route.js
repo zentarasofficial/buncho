@@ -1,6 +1,7 @@
 import { getOrCreateUser } from '@/lib/user';
 import { getIsPro } from '@/lib/subscription';
 import { isAdmin } from '@/lib/admin';
+import { awardDailyCoin } from '@/lib/coins';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,6 +12,7 @@ export async function GET() {
     const user = await getOrCreateUser();
     if (!user) return Response.json({ signedIn: false }, { headers: NO_STORE });
 
+    await awardDailyCoin(user.id, 'login');
     const pro = await getIsPro(user.id);
     return Response.json(
       {

@@ -20,6 +20,9 @@ import DashboardTabs from '@/components/dashboard/DashboardTabs';
 import MobileHero from '@/components/dashboard/MobileHero';
 import MilestoneJourney from '@/components/badges/MilestoneJourney';
 import ProfileBar from '@/components/dashboard/ProfileBar';
+import CoinCard from '@/components/dashboard/CoinCard';
+import { awardDailyCoin, getCoinSummary } from '@/lib/coins';
+import { releaseHeldCoins } from '@/lib/billing';
 import { SITE_URL } from '@/lib/seo';
 
 export const metadata = { title: 'Dashboard' };
@@ -30,6 +33,10 @@ export default async function DashboardPage() {
 
   const ent = await getEntitlements(user.id);
   const pro = ent.isPro;
+
+  await releaseHeldCoins(user.id);
+  await awardDailyCoin(user.id, 'login');
+  const coins = await getCoinSummary(user.id);
 
   // Stats are needed by both the dashboard and the badges, so fetch them once and share the promise
   const statsPromise = getUserStats(user.id);
@@ -177,6 +184,7 @@ export default async function DashboardPage() {
         )}
       </div>
       {pro && <ProBanner stacked periodEnd={ent.periodEnd} />}
+      <CoinCard coins={coins} />
     </>
   );
 
@@ -212,6 +220,7 @@ export default async function DashboardPage() {
 
         {pro && <ProBanner periodEnd={ent.periodEnd} className="min-w-0 lg:flex-1" />}
       </header>
+      <CoinCard coins={coins} className="mt-4" />
     </>
   );
 
