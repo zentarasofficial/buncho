@@ -8,12 +8,10 @@ import NavShell from './NavShell';
 import ThemeToggle from './ThemeToggle';
 import MobileMenu from './MobileMenu';
 import MobileBottomNav from './MobileBottomNav';
-import { ProBadge } from './ProBadge';
-import { Search } from './icons';
 import { useViewer } from './ViewerProvider';
 
 export default function Navbar() {
-  const { loaded, signedIn, isPro, admin, profile: viewerProfile } = useViewer();
+  const { loaded, signedIn, isPro, admin, profile: viewerProfile, coins } = useViewer();
   const userId = signedIn;
 
   // Desktop links in the top bar
@@ -56,11 +54,6 @@ export default function Navbar() {
     </UserButton.MenuItems>
   );
 
-  const searchBox = isPro
-    ? 'border border-amber-400/40 bg-amber-400/20 text-amber-950 placeholder:text-amber-900/60 focus:border-amber-500 focus:bg-amber-400/30 dark:border-amber-300/25 dark:bg-amber-300/10 dark:text-amber-50 dark:placeholder:text-amber-200/60 dark:focus:border-amber-300/50 dark:focus:bg-amber-300/15'
-    : 'bg-surface-2 placeholder:text-muted';
-  const searchIcon = isPro ? 'text-amber-800 dark:text-amber-300' : 'text-muted';
-
   return (
     <>
       <NavShell premium={isPro}>
@@ -73,27 +66,22 @@ export default function Navbar() {
             >
               <Logo />
             </Link>
-            {isPro && (
-              <span className="flex shrink-0 items-center max-[339px]:hidden">
-                <ProBadge />
-              </span>
-            )}
           </div>
 
           <NavLinks links={links} />
 
           <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <form action="/problems" role="search" className="relative hidden lg:block">
-              <label htmlFor="nav-search" className="sr-only">Search problems</label>
-              <Search width={16} height={16} className={`pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 ${searchIcon}`} />
-              <input
-                id="nav-search"
-                name="q"
-                type="search"
-                placeholder="Search problems"
-                className={`h-9 w-52 rounded-full pl-9 pr-3 text-sm outline-none transition-[width,background-color,border-color] duration-300 group-data-[compact=true]/nav:h-8 group-data-[compact=true]/nav:w-40 ${searchBox}`}
-              />
-            </form>
+            {userId && (
+              <Link
+                href="/dashboard"
+                aria-label={`${coins} Buncho coins`}
+                title="Your Buncho coins"
+                className="flex h-9 items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/15 px-3 text-sm font-semibold tabular-nums transition hover:-translate-y-0.5 hover:bg-amber-400/25 group-data-[compact=true]/nav:h-8"
+              >
+                <span aria-hidden="true">🪙</span>
+                {coins}
+              </Link>
+            )}
 
             <ThemeToggle premium={isPro} />
 

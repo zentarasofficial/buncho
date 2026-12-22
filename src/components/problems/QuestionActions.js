@@ -37,6 +37,7 @@ export default function QuestionActions({ problemId, completed, bookmarked, sign
           setError(null);
           start(async () => {
             const res = await setCompleted(problemId, next);
+            if (res.ok && next) window.dispatchEvent(new Event('buncho:coins'));
             if (!res.ok) {
               setDone(!next);
               setError(res.error);

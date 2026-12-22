@@ -44,8 +44,6 @@ export async function saveSubmission(problemId, content) {
   }
 
   const key = { userId_problemId: { userId: user.id, problemId: problem.id } };
-  // Only a question answered for the first time earns a coin, so re-saving an old answer does not
-  const solvedBefore = await prisma.submission.findUnique({ where: key, select: { id: true } });
   await prisma.$transaction([
     prisma.submission.upsert({
       where: key,
@@ -59,7 +57,7 @@ export async function saveSubmission(problemId, content) {
       create: { userId: user.id, problemId: problem.id, status: 'COMPLETED', completedAt: new Date() },
     }),
   ]);
-  if (!solvedBefore) await awardDailyCoin(user.id, 'solve');
+  await awardDailyCoin(user.id, 'solve');
 
   refresh(problem.slug);
   return { ok: true };
@@ -88,6 +86,8 @@ export async function setCompleted(problemId, completed) {
       lastActivityAt: now,
     },
   });
+  // Capped at one "solve" coin a day, so ticking again earns nothing more
+  if (completed) await awardDailyCoin(user.id, 'solve');
 
   refresh(problem.slug);
   return { ok: true };

@@ -34,6 +34,7 @@ export default function RowCheck({ problemId, completed, signedIn }) {
         start(async () => {
           const res = await setCompleted(problemId, next);
           if (!res.ok) setDone(!next);
+          else if (next) window.dispatchEvent(new Event('buncho:coins'));
         });
       }}
     >
