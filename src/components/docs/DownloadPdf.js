@@ -8,7 +8,7 @@ import { Download, Lock } from '@/components/icons';
 const pill = 'inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-1 text-xs font-medium';
 
 /**
- * "PDF" button on a topic card. Pro members download the topic (questions with answers); everyone else sees a lock that
+ * "PDF" button on a topic card. Pro members download the topic (questions only, no answers); everyone else sees a lock that
  * leads to the pricing page. The server checks the plan again, so this is only about what the button shows.
  */
 export default function DownloadPdf({ topicSlug, topicName }) {
@@ -56,7 +56,7 @@ export default function DownloadPdf({ topicSlug, topicName }) {
         type="button"
         onClick={download}
         disabled={state === 'busy'}
-        title={`Download “${topicName}” as a PDF with answers`}
+        title={`Download “${topicName}” as a PDF (questions only)`}
         className={`${pill} hover:border-muted disabled:opacity-60`}
       >
         <Download width={13} height={13} /> {state === 'busy' ? 'Preparing…' : 'PDF'}

@@ -28,7 +28,7 @@ const ROWS = [
   ['Pro-only system design and case studies', false, true],
   ['Company-wise question insights', false, true],
   ['Question frequency data', false, true],
-  ['PDF downloads with answers', false, true],
+  ['PDF downloads of questions', false, true],
   ['Earn Buncho coins daily', true, true],
 ];
 
