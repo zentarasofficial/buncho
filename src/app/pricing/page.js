@@ -23,13 +23,12 @@ export const metadata = buildMetadata({
 const ROWS = [
   ['Free question bank', true, true],
   ['Progress tracking', 'Basic', true],
-  ['AI mock interviews', '2 / month', 'Unlimited'],
+  // ['AI mock interviews', '2 / month', 'Unlimited'],
   ['Interview experiences', 'Overview', 'Every round'],
   ['Pro-only system design and case studies', false, true],
   ['Company-wise question insights', false, true],
   ['Question frequency data', false, true],
   ['PDF downloads with answers', false, true],
-  ['Advanced revision tools', false, true],
   ['Earn Buncho coins daily', true, true],
 ];
 
