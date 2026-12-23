@@ -10,16 +10,20 @@ import MobileMenu from './MobileMenu';
 import MobileBottomNav from './MobileBottomNav';
 import { useViewer } from './ViewerProvider';
 import CoinPill from './CoinPill';
+import { useNotifications, NotificationPopup } from './Notifications';
+import { NavIcon } from './navIcons';
+import { INTERVIEW_ENABLED } from '@/lib/features';
 
 export default function Navbar() {
   const { loaded, signedIn, isPro, admin, profile: viewerProfile, coins } = useViewer();
   const userId = signedIn;
+  const notes = useNotifications(signedIn);
 
   // Desktop links in the top bar
   const links = [
     { href: '/problems', label: 'Problems' },
     { href: '/companies', label: 'Companies' },
-    { href: '/interview', label: 'Interview' },
+    ...(INTERVIEW_ENABLED ? [{ href: '/interview', label: 'Interview' }] : []),
     ...(userId ? [{ href: '/dashboard', label: 'Dashboard' }] : []),
     { href: '/pricing', label: 'Pricing' },
     ...(admin ? [{ href: '/admin', label: 'Admin' }] : []),
@@ -29,7 +33,7 @@ export default function Navbar() {
   const mobileLinks = [
     { href: '/problems', label: 'Problems', icon: 'code', desc: 'Practise the question bank' },
     { href: '/companies', label: 'Companies', icon: 'building', desc: 'Company-wise preparation', badge: 'New' },
-    { href: '/interview', label: 'Interview', icon: 'video', desc: 'AI mock interviews', badge: 'New' },
+    ...(INTERVIEW_ENABLED ? [{ href: '/interview', label: 'Interview', icon: 'video', desc: 'AI mock interviews', badge: 'New' }] : []),
     ...(userId ? [{ href: '/dashboard', label: 'Dashboard', icon: 'grid', desc: 'Your progress and streak' }] : []),
     { href: '/pricing', label: 'Pricing', icon: 'tag', desc: isPro ? 'Your Pro plan' : 'Plans and offers' },
     ...(admin ? [{ href: '/admin', label: 'Admin', icon: 'shield', desc: 'Manage the site' }] : []),
@@ -45,12 +49,7 @@ export default function Navbar() {
       <UserButton.Link
         label={viewerProfile?.username ? 'My public profile' : 'Claim your username'}
         href={profileHref}
-        labelIcon={
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
-          </svg>
-        }
+        labelIcon={<NavIcon name="user" size={16} />}
       />
     </UserButton.MenuItems>
   );
@@ -73,6 +72,17 @@ export default function Navbar() {
 
           <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             {userId && <CoinPill coins={coins} ready={Boolean(viewerProfile)} />}
+
+            <button
+              type="button"
+              onClick={notes.toggle}
+              aria-label="Notifications"
+              title="Notifications"
+              className="relative hidden h-9 w-9 place-items-center rounded-full border border-line text-muted hover:text-ink md:grid"
+            >
+              <NavIcon name="bell" size={18} />
+              {notes.unread && <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-red-500" />}
+            </button>
 
             <ThemeToggle premium={isPro} />
 
@@ -103,7 +113,8 @@ export default function Navbar() {
           </div>
         </div>
       </NavShell>
-      <MobileBottomNav signedIn={Boolean(userId)} isPro={isPro} profile={profile} />
+      <MobileBottomNav signedIn={Boolean(userId)} isPro={isPro} profile={profile} notes={notes} />
+      <NotificationPopup notes={notes} />
     </>
   );
 }

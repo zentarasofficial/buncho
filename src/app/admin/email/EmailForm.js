@@ -4,6 +4,9 @@ import { useActionState, useEffect, useState } from 'react';
 import { sendAdminEmail } from './actions';
 import { EMAIL_TEMPLATES } from './templates';
 
+// Filled into Reply-to by default
+const DEFAULT_REPLY_TO = 'bunchhq@gmail.com';
+
 const field =
   'mt-1.5 w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm outline-none transition-colors placeholder:text-muted/70 focus:border-accent disabled:opacity-60';
 const label = 'text-sm font-medium';
@@ -17,7 +20,7 @@ export default function EmailForm({ ready }) {
   const [to, setTo] = useState('');
   const [cc, setCc] = useState('');
   const [bcc, setBcc] = useState('');
-  const [replyTo, setReplyTo] = useState('');
+  const [replyTo, setReplyTo] = useState(DEFAULT_REPLY_TO);
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [templateId, setTemplateId] = useState('');
@@ -32,7 +35,7 @@ export default function EmailForm({ ready }) {
       setTo('');
       setCc('');
       setBcc('');
-      setReplyTo('');
+      setReplyTo(DEFAULT_REPLY_TO);
       setSubject('');
       setMessage('');
       setTemplateId('');

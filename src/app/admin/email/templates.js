@@ -51,4 +51,24 @@ Have suggestions or ideas for new features? We'd love to hear from you!
 Thanks,
 Buncho`,
   },
+    {
+    id: 'new-feature',
+    name: 'New feature',
+    subject: 'New on Buncho: coins and notifications',
+    message: `Hi,
+
+We've added something new to Buncho!
+
+- Buncho coins: earn 1 coin for your daily visit and 1 for solving a question, then use them towards Buncho Pro.
+- Notifications: see new features, coin rewards and payments in one place.
+
+Log in and try them out: https://buncho.live
+
+We'd love to hear what you think, so just reply to this email.
+
+Thanks for being part of Buncho!
+
+Best,
+Buncho`,
+  },
 ];

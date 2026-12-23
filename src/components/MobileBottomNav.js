@@ -8,6 +8,7 @@ import { NavIcon } from './navIcons';
 import { Crown } from './ProBadge';
 
 const sheetRow = 'block w-full rounded-xl px-3 py-3 text-left text-base font-medium hover:bg-surface-2';
+const tabBtn = 'flex flex-1 items-center justify-center py-0.5 outline-none transition-transform active:scale-90 [-webkit-tap-highlight-color:transparent]';
 
 // Red "new" dot: shown until the person has opened that page once (remembered in this browser)
 function useNewDot(key, active) {
@@ -35,13 +36,7 @@ const pillOn = (isPro) => (isPro ? 'bg-amber-400/30 text-amber-900 dark:text-amb
 
 function Tab({ href, label, icon, on, dot, isPro }) {
   return (
-    <Link
-      href={href}
-      aria-label={label}
-      title={label}
-      aria-current={on ? 'page' : undefined}
-      className="flex flex-1 items-center justify-center py-0.5 outline-none transition-transform active:scale-90 [-webkit-tap-highlight-color:transparent]"
-    >
+    <Link href={href} aria-label={label} title={label} aria-current={on ? 'page' : undefined} className={tabBtn}>
       <span className={`relative grid h-11 w-14 place-items-center rounded-full transition-colors duration-200 ${on ? pillOn(isPro) : 'text-muted'}`}>
         <NavIcon name={icon} solid={on} />
         {dot && <Dot />}
@@ -51,9 +46,10 @@ function Tab({ href, label, icon, on, dot, isPro }) {
 }
 
 // Phone-only floating bottom bar (hidden from the md breakpoint up, where the top navbar links take over).
-// Tabs: Problems, Companies, Interview, Dashboard, Account (your photo).
+// Tabs: Problems, Companies, Dashboard, Notifications, Account (your photo).
 // signedIn / isPro come from the navbar. profile: { name, email, imageUrl, username } or null.
-export default function MobileBottomNav({ signedIn = false, isPro = false, profile = null }) {
+// notes comes from useNotifications().
+export default function MobileBottomNav({ signedIn = false, isPro = false, profile = null, notes }) {
   const pathname = usePathname();
   const { openUserProfile, signOut } = useClerk();
   const [open, setOpen] = useState(false);
@@ -70,11 +66,9 @@ export default function MobileBottomNav({ signedIn = false, isPro = false, profi
   const isOn = (p) => pathname === p || pathname.startsWith(`${p}/`);
   const problemsOn = isOn('/problems');
   const companiesOn = isOn('/companies');
-  const interviewOn = isOn('/interview');
   const dashboardOn = isOn('/dashboard');
 
   const companiesNew = useNewDot('buncho-seen-companies', companiesOn);
-  const interviewNew = useNewDot('buncho-seen-interview', interviewOn);
   const accountDot = signedIn && !profile?.username; // prompts people to claim a username
 
   const barLook = isPro
@@ -179,8 +173,24 @@ export default function MobileBottomNav({ signedIn = false, isPro = false, profi
         <div className={`pointer-events-auto mx-auto flex h-14 max-w-[26rem] items-center rounded-full border p-1 shadow-xl backdrop-blur-xl ${barLook}`}>
           <Tab href="/problems" label="Problems" icon="code" on={problemsOn} isPro={isPro} />
           <Tab href="/companies" label="Companies" icon="building" on={companiesOn} dot={companiesNew} isPro={isPro} />
-          <Tab href="/interview" label="Interview" icon="video" on={interviewOn} dot={interviewNew} isPro={isPro} />
           <Tab href="/dashboard" label="Dashboard" icon="grid" on={dashboardOn} isPro={isPro} />
+
+          {/* Notifications: just before your profile */}
+          <button
+            type="button"
+            aria-label="Notifications"
+            title="Notifications"
+            onClick={() => {
+              setOpen(false);
+              notes.toggle();
+            }}
+            className={tabBtn}
+          >
+            <span className={`relative grid h-11 w-14 place-items-center rounded-full transition-colors duration-200 ${notes?.open ? pillOn(isPro) : 'text-muted'}`}>
+              <NavIcon name="bell" solid={notes?.open} />
+              {notes?.unread && <Dot />}
+            </span>
+          </button>
 
           {/* Account: your photo, with a dot until you claim a username */}
           <button
@@ -190,7 +200,7 @@ export default function MobileBottomNav({ signedIn = false, isPro = false, profi
             aria-expanded={open}
             aria-controls="mobile-account-sheet"
             onClick={() => setOpen((v) => !v)}
-            className="flex flex-1 items-center justify-center py-0.5 outline-none transition-transform active:scale-90 [-webkit-tap-highlight-color:transparent]"
+            className={tabBtn}
           >
             <span className={`relative grid h-11 w-14 place-items-center rounded-full transition-colors duration-200 ${open ? pillOn(isPro) : 'text-muted'}`}>
               {signedIn && profile?.imageUrl ? (
