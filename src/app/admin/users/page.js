@@ -3,22 +3,20 @@ import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import { getOrCreateUser } from '@/lib/user';
 import { isAdmin } from '@/lib/admin';
-import { PAGE_SIZE, PLAN_FILTERS, SORTS, buildWhere, loadUsers, parseUserParams, planOf } from '@/lib/admin-users';
+import { ACTIVITY_FILTERS, DAY, PAGE_SIZE, PLAN_FILTERS, SORTS, activeSince, buildWhere, loadUsers, parseUserParams, planOf } from '@/lib/admin-users';
 import { formatMoney } from '@/lib/money';
 import { ProBadge } from '@/components/ProBadge';
 
 export const metadata = { title: 'Users' };
 export const dynamic = 'force-dynamic';
 
-const DAY = 86400000;
 const dateFmt = (d) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
 const dateTimeFmt = (d) => d.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
+const num = (n) => n.toLocaleString('en-IN');
 
-// What a user has paid in total, per currency, e.g. "₹99 + $2.99". Rupees and dollars are never added together.
+// What a user has paid in total, per currency. Rupees and dollars are never added together.
 const paidText = (u) =>
-  [u.paidPaise > 0 && formatMoney(u.paidPaise, 'INR'), u.paidUsdCents > 0 && formatMoney(u.paidUsdCents, 'USD')]
-    .filter(Boolean)
-    .join(' + ');
+  [u.paidPaise > 0 && formatMoney(u.paidPaise, 'INR'), u.paidUsdCents > 0 && formatMoney(u.paidUsdCents, 'USD')].filter(Boolean).join(' + ');
 
 function ago(d, now) {
   const days = Math.floor((now.getTime() - d.getTime()) / DAY);
@@ -38,8 +36,8 @@ function hrefFor(base, params) {
   return qs ? `${base}?${qs}` : base;
 }
 
-const input =
-  'rounded-lg border border-line bg-surface-2/40 px-3 py-2 text-sm outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/15';
+const input = 'rounded-lg border border-line bg-surface-2/40 px-3 py-2 text-sm outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/15';
+const tile = 'rounded-2xl border border-line bg-surface px-4 py-3';
 
 export default async function AdminUsersPage({ searchParams }) {
   const me = await getOrCreateUser();
@@ -48,13 +46,20 @@ export default async function AdminUsersPage({ searchParams }) {
   const params = parseUserParams(await searchParams);
   const now = new Date();
   const where = buildWhere(params, now);
+  const daysAgo = (n) => new Date(now.getTime() - n * DAY);
+  const countPlan = (plan) => prisma.user.count({ where: buildWhere({ plan }, now) });
 
-  const [total, activePro, expiredPro, new7, new30, matched] = await Promise.all([
+  const [total, activePro, expiredPro, expired7, expiring7, new7, new30, active1, active7, active30, matched] = await Promise.all([
     prisma.user.count(),
-    prisma.subscription.count({ where: { currentPeriodEnd: { gt: now } } }),
-    prisma.subscription.count({ where: { currentPeriodEnd: { lte: now } } }),
-    prisma.user.count({ where: { createdAt: { gte: new Date(now.getTime() - 7 * DAY) } } }),
-    prisma.user.count({ where: { createdAt: { gte: new Date(now.getTime() - 30 * DAY) } } }),
+    countPlan('pro'),
+    countPlan('expired'),
+    countPlan('expired7'),
+    countPlan('expiring7'),
+    prisma.user.count({ where: { createdAt: { gte: daysAgo(7) } } }),
+    prisma.user.count({ where: { createdAt: { gte: daysAgo(30) } } }),
+    prisma.user.count({ where: activeSince(daysAgo(1)) }),
+    prisma.user.count({ where: activeSince(daysAgo(7)) }),
+    prisma.user.count({ where: activeSince(daysAgo(30)) }),
     prisma.user.count({ where }),
   ]);
 
@@ -63,15 +68,25 @@ export default async function AdminUsersPage({ searchParams }) {
   const users = await loadUsers({ where, sort: params.sort, skip: (page - 1) * PAGE_SIZE, take: PAGE_SIZE });
 
   const conversion = total ? ((activePro / total) * 100).toFixed(1).replace(/\.0$/, '') : '0';
-  const filtered = Boolean(params.q || params.plan !== 'all');
-  const base = { q: params.q, plan: params.plan, sort: params.sort };
+  const filtered = Boolean(params.q || params.plan !== 'all' || params.activity !== 'all');
+  const base = { q: params.q, plan: params.plan, activity: params.activity, sort: params.sort };
 
+  // [label, value, small text, link]
   const stats = [
-    ['Total users', total.toLocaleString('en-IN'), null],
-    ['Active Pro', activePro.toLocaleString('en-IN'), `${conversion}% of users`],
-    ['Expired Pro', expiredPro.toLocaleString('en-IN'), null],
-    ['Joined, last 7 days', new7.toLocaleString('en-IN'), null],
-    ['Joined, last 30 days', new30.toLocaleString('en-IN'), null],
+    ['Total users', total, null, '/admin/users'],
+    ['Active Pro', activePro, `${conversion}% of users`, '/admin/users?plan=pro'],
+    ['Expired Pro', expiredPro, null, '/admin/users?plan=expired'],
+    ['Joined, last 7 days', new7, null, null],
+    ['Joined, last 30 days', new30, null, null],
+  ];
+  const activityStats = [
+    ['Last 24 hours', active1, 1],
+    ['Last 7 days', active7, 7],
+    ['Last 30 days', active30, 30],
+  ];
+  const expiryStats = [
+    ['Pro expired in last 7 days', expired7, 'expired7'],
+    ['Pro expiring in next 7 days', expiring7, 'expiring7'],
   ];
 
   return (
@@ -81,45 +96,70 @@ export default async function AdminUsersPage({ searchParams }) {
           <h1 className="text-2xl font-semibold tracking-tight">Users</h1>
           <p className="mt-1 text-sm text-muted">Everyone who has registered, with their plan and activity.</p>
         </div>
-        <Link href="/admin/billing" className="text-sm font-semibold text-accent underline underline-offset-4">
-          Pricing and offers
-        </Link>
+        <Link href="/admin/billing" className="text-sm font-semibold text-accent underline underline-offset-4">Pricing and offers</Link>
       </div>
 
       <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {stats.map(([k, v, sub]) => (
-          <div key={k} className="rounded-2xl border border-line bg-surface px-4 py-3">
+        {stats.map(([k, v, sub, href]) => (
+          <div key={k} className={tile}>
             <dt className="text-xs text-muted">{k}</dt>
-            <dd className="mt-1 text-xl font-semibold tabular-nums">{v}</dd>
+            <dd className="mt-1 text-xl font-semibold tabular-nums">{href ? <Link href={href} className="hover:text-accent">{num(v)}</Link> : num(v)}</dd>
             {sub && <p className="text-xs text-muted">{sub}</p>}
           </div>
         ))}
       </dl>
 
-      {/* Search and filters (plain GET form: no client JavaScript) */}
-      <form action="/admin/users" role="search" className="mt-8 flex flex-wrap items-end gap-3">
+      <h2 className="mt-6 text-sm font-semibold">Activity</h2>
+      <div className="mt-2 grid gap-3 sm:grid-cols-3">
+        {activityStats.map(([label, active, days]) => (
+          <div key={label} className={tile}>
+            <p className="text-xs text-muted">{label}</p>
+            <div className="mt-1 flex gap-5 text-sm">
+              <Link href={`/admin/users?activity=a${days}`} className="hover:underline">
+                <span className="text-xl font-semibold tabular-nums text-accent">{num(active)}</span> active
+              </Link>
+              <Link href={`/admin/users?activity=i${days}`} className="hover:underline">
+                <span className="text-xl font-semibold tabular-nums">{num(total - active)}</span> not active
+              </Link>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <h2 className="mt-6 text-sm font-semibold">Pro renewals</h2>
+      <div className="mt-2 grid gap-3 sm:grid-cols-2">
+        {expiryStats.map(([label, value, plan]) => (
+          <Link key={plan} href={`/admin/users?plan=${plan}`} className={`${tile} flex items-center justify-between hover:border-accent`}>
+            <span className="text-sm">{label}</span>
+            <span className="text-xl font-semibold tabular-nums">{num(value)}</span>
+          </Link>
+        ))}
+      </div>
+
+      {/* Search and filters (plain GET form: no client JavaScript). The key resets the fields when a tile is clicked. */}
+      <form key={JSON.stringify(base)} action="/admin/users" role="search" className="mt-8 flex flex-wrap items-end gap-3">
         <div className="min-w-[14rem] flex-1">
           <label htmlFor="q" className="text-xs font-medium text-muted">Search name or email</label>
           <input id="q" name="q" type="search" defaultValue={params.q} maxLength={80} placeholder="e.g. rahul or gmail.com" className={`${input} mt-1.5 w-full`} />
         </div>
-        <div>
-          <label htmlFor="plan" className="text-xs font-medium text-muted">Plan</label>
-          <select id="plan" name="plan" defaultValue={params.plan} className={`${input} mt-1.5 block`}>
-            {Object.entries(PLAN_FILTERS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="sort" className="text-xs font-medium text-muted">Sort</label>
-          <select id="sort" name="sort" defaultValue={params.sort} className={`${input} mt-1.5 block`}>
-            {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
-        </div>
+        {[
+          ['plan', 'Plan', PLAN_FILTERS],
+          ['activity', 'Activity', ACTIVITY_FILTERS],
+          ['sort', 'Sort', SORTS],
+        ].map(([name, text, options]) => (
+          <div key={name}>
+            <label htmlFor={name} className="text-xs font-medium text-muted">{text}</label>
+            <select id={name} name={name} defaultValue={params[name]} className={`${input} mt-1.5 block`}>
+              {Object.entries(options).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            </select>
+          </div>
+        ))}
         <button type="submit" className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink hover:opacity-90">Apply</button>
       </form>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm">
         <p className="text-muted" role="status">
-          {matched.toLocaleString('en-IN')} user{matched === 1 ? '' : 's'}
+          {num(matched)} user{matched === 1 ? '' : 's'}
           {filtered && (
             <>
               {' '}match.{' '}
@@ -128,10 +168,7 @@ export default async function AdminUsersPage({ searchParams }) {
           )}
         </p>
         {matched > 0 && (
-          <a
-            href={hrefFor('/admin/users/export', base)}
-            className="rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold hover:bg-surface-2"
-          >
+          <a href={hrefFor('/admin/users/export', base)} className="rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold hover:bg-surface-2">
             Download CSV
           </a>
         )}
