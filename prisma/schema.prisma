@@ -539,3 +539,14 @@ model CoinTransaction {
 
   @@unique([userId, key])
 }
+
+model Notice {
+  id         String   @id @default(cuid())
+  title      String
+  body       String
+  toAll      Boolean  @default(false)
+  recipients String[]
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+}

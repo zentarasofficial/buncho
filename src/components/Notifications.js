@@ -71,13 +71,23 @@ const when = (t) => new Date(t).toLocaleString('en-IN', { day: 'numeric', month:
 
 export function NotificationPopup({ notes }) {
   const { open, close, items, previousSeen } = notes;
+  const [selected, setSelected] = useState(null); // the notification being read in full
 
   useEffect(() => {
+    if (!open) setSelected(null);
+  }, [open]);
+
+  // Escape closes the full message first, then the list
+  useEffect(() => {
     if (!open) return undefined;
-    const onKey = (e) => e.key === 'Escape' && close();
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      if (selected) setSelected(null);
+      else close();
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open, close]);
+  }, [open, close, selected]);
 
   if (!open) return null;
   return (
@@ -97,17 +107,44 @@ export function NotificationPopup({ notes }) {
         <ul className="overflow-y-auto p-2">
           {items.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted">Nothing here yet.</li>}
           {items.map((i) => (
-            <li key={i.id} className={`flex gap-3 rounded-2xl px-3 py-2.5 ${i.time > previousSeen ? 'bg-accent-soft' : ''}`}>
-              <span aria-hidden="true">{i.icon}</span>
-              <span className="min-w-0">
-                <span className="block text-sm font-semibold">{i.title}</span>
-                <span className="block text-xs text-muted">{i.detail}</span>
-                <span className="block text-[0.7rem] text-muted/70">{when(i.time)}</span>
-              </span>
+            <li key={i.id}>
+              <button
+                type="button"
+                onClick={() => setSelected(i)}
+                className={`flex w-full gap-3 rounded-2xl px-3 py-2.5 text-left hover:bg-surface-2 ${i.time > previousSeen ? 'bg-accent-soft' : ''}`}
+              >
+                <span aria-hidden="true">{i.icon}</span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold">{i.title}</span>
+                  <span className="line-clamp-2 text-xs text-muted">{i.detail}</span>
+                  <span className="block text-[0.7rem] text-muted/70">{when(i.time)}</span>
+                </span>
+              </button>
             </li>
           ))}
         </ul>
       </div>
+
+      {selected && (
+        <div className="fixed inset-0 z-[70] grid place-items-center bg-black/60 p-4" onClick={() => setSelected(null)}>
+          <div
+            role="dialog"
+            aria-label={selected.title}
+            onClick={(e) => e.stopPropagation()}
+            style={{ animation: 'nt-in .2s ease-out both' }}
+            className="nt-in flex max-h-[80vh] w-full max-w-lg flex-col rounded-3xl border border-line bg-surface shadow-2xl"
+          >
+            <div className="border-b border-line px-5 py-4">
+              <h3 className="font-semibold">{selected.icon} {selected.title}</h3>
+              <p className="text-xs text-muted">{when(selected.time)}</p>
+            </div>
+            <p className="overflow-y-auto whitespace-pre-wrap break-words px-5 py-4 text-sm leading-relaxed">{selected.detail}</p>
+            <button type="button" onClick={() => setSelected(null)} className="m-3 rounded-full bg-accent py-2.5 text-sm font-semibold text-accent-ink">
+              Back
+            </button>
+          </div>
+        </div>
+      )}
     </>
   );
 }

@@ -19,6 +19,22 @@ export async function GET() {
   try {
     const user = await getOrCreateUser();
     if (user) {
+      // Emails sent to this user, or to everyone after they joined
+      const notices = await prisma.notice.findMany({
+        where: {
+          OR: [
+            { toAll: true, createdAt: { gte: user.createdAt } },
+            ...(user.email ? [{ recipients: { has: user.email.toLowerCase() } }] : []),
+          ],
+        },
+        orderBy: { createdAt: 'desc' },
+        take: 20,
+        select: { id: true, title: true, body: true, createdAt: true },
+      });
+      for (const n of notices) {
+        items.push({ id: n.id, icon: '📩', title: n.title, detail: n.body, time: n.createdAt.toISOString() });
+      }
+
       const [coins, payments] = await Promise.all([
         prisma.coinTransaction.findMany({ where: { userId: user.id }, orderBy: { createdAt: 'desc' }, take: 30 }),
         prisma.payment.findMany({ where: { userId: user.id, status: { in: ['PAID', 'FAILED'] } }, orderBy: { createdAt: 'desc' }, take: 15 }),

@@ -66,3 +66,35 @@ export async function sendEmail({ to, cc = [], bcc = [], subject, message, reply
     return { ok: false, error: 'Could not reach Resend. Please try again.' };
   }
 }
+
+/** Sends everyone their own copy, so no one sees other addresses. Resend takes up to 100 per request. */
+export async function sendToMany({ emails, subject, message, replyTo }) {
+  const key = process.env.RESEND_API_KEY;
+  const from = process.env.EMAIL_FROM;
+  if (!key || !from) return { sent: [], error: 'Email is not set up yet.' };
+
+  const html = renderEmailHtml(message);
+  const text = String(message).trim();
+  const sent = [];
+  for (let i = 0; i < emails.length; i += 100) {
+    const group = emails.slice(i, i + 100);
+    try {
+      const res = await fetch('https://api.resend.com/emails/batch', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(group.map((to) => ({ from, to: [to], subject, html, text, ...(replyTo && { reply_to: replyTo }) }))),
+        cache: 'no-store',
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        return { sent, error: data?.message ?? `Resend returned an error (${res.status}).` };
+      }
+    } catch (err) {
+      console.error('[email]', err);
+      return { sent, error: 'Could not reach Resend.' };
+    }
+    sent.push(...group);
+    await new Promise((r) => setTimeout(r, 600)); // stay under the rate limit
+  }
+  return { sent, error: null };
+}
