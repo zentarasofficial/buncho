@@ -4,7 +4,7 @@ import { useActionState, useEffect, useState } from 'react';
 import { sendAdminEmail } from './actions';
 import { EMAIL_TEMPLATES } from './templates';
 
-const DEFAULT_REPLY_TO = 'bunchhq@gmail.com';
+const DEFAULT_REPLY_TO = 'bunchohq@gmail.com';
 
 const field =
   'mt-1.5 w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm outline-none transition-colors placeholder:text-muted/70 focus:border-accent disabled:opacity-60';
