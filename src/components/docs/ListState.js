@@ -7,7 +7,7 @@ import { useSearchParams } from 'next/navigation';
 import { useViewer } from '@/components/ViewerProvider';
 import { ProgressCard } from '@/components/ProblemStats';
 import PacePlanner from '@/components/PacePlanner';
-import { Companies, Frequency, InsightsInline, LockMark } from '@/components/Insights';
+import { Companies, Frequency } from '@/components/Insights';
 import { Lock } from '@/components/icons';
 import DifficultyBadge from '@/components/DifficultyBadge';
 import { ProBadge } from '@/components/ProBadge';
@@ -105,76 +105,85 @@ export function ProLock() {
 
 const insightsFor = (state, slug) => (state?.privileged ? state.insights?.[slug] ?? { c: [], a: null } : null);
 
-/** Company column (wide lists). A padlock until the visitor is known to have Pro. */
-export function CompaniesCell({ slug }) {
-  const { state } = useListState();
-  const ins = insightsFor(state, slug);
-  return <Companies pro={Boolean(ins)} list={ins?.c} />;
+/** One line of Pro company names under the meta row (narrow lists only). */
+function CompanyLine({ names }) {
+  if (!names?.length) return null;
+  return (
+    <p className="mt-1 truncate text-xs text-muted @2xl:hidden">
+      {names.slice(0, 3).join(', ')}
+      {names.length > 3 ? ` +${names.length - 3}` : ''}
+    </p>
+  );
 }
 
-export function AskedCell({ slug }) {
-  const { state } = useListState();
-  const ins = insightsFor(state, slug);
-  return <Frequency pro={Boolean(ins)} value={ins?.a} bar={false} />;
-}
-
-/** One line under the title (narrow lists). Only Pro visitors and admins see it. */
-export function InsightsLine({ slug }) {
-  const { state } = useListState();
-  const ins = insightsFor(state, slug);
-  if (!ins) return null;
-  return <InsightsInline pro problem={{ askedByCompanies: ins.c, askedFrequency: ins.a }} className="mt-1 @xl:hidden" />;
-}
+const openButton =
+  'inline-flex h-7 shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-line bg-surface px-2.5 text-xs font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent active:bg-surface-2';
 
 /**
- * The question in a list row. It has no page of its own (there is no answer), so it opens a pop-up over a blurred page
- * with its details: level, how often it is asked and the companies that asked it.
- *  - Mouse: resting on the question for a moment opens it. Clicking opens it at once. Taps (phones) open it too.
- *  - Level is public. Asked % and companies are Pro insights: Pro visitors and admins get them from
- *    /api/problems/list-state, everybody else sees a lock and a button to the plans.
- *  - Close it with the X, a click outside the card, or Esc.
+ * One question in the list. Nothing opens on hover: the pop-up opens only from the "Show answer" button
+ * (it reads "Details" when the question has no answer).
+ *  - Narrow lists (phones): title, then ONE row with level + asked % + the button.
+ *  - Wide lists: company, asked %, level and the button each have a column.
+ *  - Level is public. Asked % and companies are Pro insights (Pro visitors and admins only).
  */
-const HOVER_DELAY = 350; // ms the mouse has to rest on a question before the pop-up opens (so passing over rows does nothing)
-const QUIET_AFTER_CLOSE = 700; // ms after a pop-up closes in which hovering opens nothing: the row under the mouse "re-enters" when it goes away
-let closedAt = 0; // shared by every row
-
-export function QuestionPopover({ slug, title, difficulty = null, pro = false, hasAnswer = false }) {
+export function QuestionRow({ number, slug, title, difficulty = null, pro = false, hasAnswer = false, problemId = null }) {
   const { state } = useListState();
   const ins = insightsFor(state, slug);
   const [open, setOpen] = useState(false);
-  const trigger = useRef(null);
-  const timer = useRef(null);
+  const trigger = useRef(null); // the button that opened the pop-up gets the focus back
+  const asked = ins?.a;
+  const label = hasAnswer ? 'Show answer' : 'Details';
 
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  const onEnter = () => {
-    if (open || Date.now() - closedAt < QUIET_AFTER_CLOSE || !window.matchMedia('(hover: hover)').matches) return;
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setOpen(true), HOVER_DELAY);
+  const show = (e) => {
+    trigger.current = e.currentTarget;
+    setOpen(true);
   };
-  const onLeave = () => {
-    clearTimeout(timer.current);
-  };
+  const buttonProps = { type: 'button', onClick: show, 'aria-haspopup': 'dialog', 'aria-label': `${label}: ${title}` };
 
   return (
-    <>
-      <button
-        ref={trigger}
-        type="button"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        onMouseEnter={onEnter}
-        onMouseLeave={onLeave}
-        onClick={() => {
-          clearTimeout(timer.current);
-          setOpen(true);
-        }}
-        className="flex min-w-0 items-center gap-2 text-left text-sm hover:text-accent"
-      >
-        <span className="min-w-0">{title}</span>
-        {pro && <ProBadge className="shrink-0" />}
-        {pro && <ProLock />}
+    <li id={slug} className="flex scroll-mt-28 items-start gap-2 border-b border-line py-3 pl-2 pr-3 last:border-b-0 hover:bg-surface-2/40 @2xl:items-center @2xl:gap-3 @2xl:px-4 @2xl:py-2.5">
+      <span className="w-5 shrink-0 pt-0.5 text-right text-xs tabular-nums text-muted @2xl:w-6 @2xl:pt-0">{number}</span>
+
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-medium leading-snug">
+          {title}
+          {pro && <ProBadge className="ml-1.5 align-middle" />}
+          {pro && (
+            <span className="ml-1.5 inline-block align-middle">
+              <ProLock />
+            </span>
+          )}
+        </p>
+
+        <div className="mt-2 flex items-center gap-1.5 @2xl:hidden">
+          {difficulty && <DifficultyBadge difficulty={difficulty} />}
+          {asked !== null && asked !== undefined && (
+            <span className="whitespace-nowrap rounded-full bg-surface-2 px-2 py-0.5 text-xs font-medium tabular-nums text-muted">
+              <span className="font-semibold text-ink">{asked}%</span> asked
+            </span>
+          )}
+          <button {...buttonProps} className={`${openButton} ml-auto`}>
+            {label}
+          </button>
+        </div>
+        <CompanyLine names={ins?.c} />
+      </div>
+
+      <span className="hidden w-32 min-w-0 shrink-0 @2xl:block @4xl:w-44">
+        <Companies pro={Boolean(ins)} list={ins?.c} />
+      </span>
+      <span className="hidden w-14 shrink-0 @2xl:block">
+        <Frequency pro={Boolean(ins)} value={asked} bar={false} />
+      </span>
+      <span className="hidden w-12 shrink-0 @2xl:block">
+        {difficulty ? <DifficultyBadge difficulty={difficulty} plain /> : <span className="text-xs text-muted">–</span>}
+      </span>
+      <button {...buttonProps} className={`${openButton} hidden! w-24 @2xl:inline-flex!`}>
+        {label}
       </button>
+
+      <RowTick problemId={problemId} slug={slug} />
+
       {open && (
         <QuestionModal
           id={slug}
@@ -184,13 +193,10 @@ export function QuestionPopover({ slug, title, difficulty = null, pro = false, h
           pro={pro}
           ins={ins}
           returnRef={trigger}
-          onClose={() => {
-            closedAt = Date.now();
-            setOpen(false);
-          }}
+          onClose={() => setOpen(false)}
         />
       )}
-    </>
+    </li>
   );
 }
 
@@ -218,9 +224,8 @@ function QuestionModal({ id, hasAnswer, title, difficulty, pro, ins, returnRef, 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const label = 'text-[0.7rem] font-semibold uppercase tracking-wider text-muted';
-  const tile = 'rounded-2xl bg-surface-2 p-3.5';
   const asked = ins?.a;
+  const hasAsked = asked !== null && asked !== undefined;
 
   return createPortal(
     <div
@@ -228,78 +233,55 @@ function QuestionModal({ id, hasAnswer, title, difficulty, pro, ins, returnRef, 
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose(); // a click on the blurred page closes it
       }}
-      className={`fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-black/45 p-4 backdrop-blur-md transition-opacity duration-200 ${shown ? 'opacity-100' : 'opacity-0'}`}
+      className={`fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-black/45 p-3 backdrop-blur-md transition-opacity duration-200 sm:p-4 ${shown ? 'opacity-100' : 'opacity-0'}`}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`relative my-auto w-full max-w-xl rounded-3xl border border-line bg-surface p-5 shadow-2xl transition-all duration-200 sm:p-6 ${shown ? 'translate-y-0 scale-100' : 'translate-y-3 scale-95'}`}
+        className={`relative my-auto w-full max-w-xl rounded-2xl border border-line bg-surface p-4 shadow-2xl transition-all duration-200 sm:p-5 ${shown ? 'translate-y-0 scale-100' : 'translate-y-3 scale-95'}`}
       >
-        <button
-          ref={closeBtn}
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-ink"
-        >
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </button>
+        <div className="flex items-start gap-3">
+          <h3 id={titleId} className="min-w-0 flex-1 pt-0.5 text-base font-semibold leading-snug sm:text-lg">{title}</h3>
+          <button
+            ref={closeBtn}
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="-mr-1 -mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
 
-        <div className="flex items-center gap-2 pr-8">
-          <span className={label}>Interview question</span>
+        {/* Level, asked % and PRO share one row */}
+        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          {difficulty && <DifficultyBadge difficulty={difficulty} />}
+          {hasAsked && (
+            <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs font-medium tabular-nums text-muted">
+              <span className="font-semibold text-ink">{asked}%</span> asked
+            </span>
+          )}
           {pro && <ProBadge />}
         </div>
-        <h3 id={titleId} className="mt-2 text-balance pr-6 text-lg font-semibold leading-snug sm:text-xl">{title}</h3>
 
-        <div className="mt-5 grid grid-cols-2 gap-3">
-          <div className={tile}>
-            <p className={label}>Level</p>
-            <div className="mt-2 text-sm">{difficulty ? <DifficultyBadge difficulty={difficulty} /> : <span className="text-muted">Not set</span>}</div>
-          </div>
-          <div className={tile}>
-            <p className={label}>Asked</p>
-            <div className="mt-2">
-              {!ins ? (
-                <LockMark linkLock />
-              ) : asked === null || asked === undefined ? (
-                <span className="text-sm text-muted">No data yet</span>
-              ) : (
-                <>
-                  <p className="text-xl font-semibold leading-none tabular-nums">{asked}%</p>
-                  <span aria-hidden="true" className="mt-2 block h-1.5 overflow-hidden rounded-full bg-line/70">
-                    <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.min(100, Math.max(0, asked))}%` }} />
-                  </span>
-                </>
-              )}
+        {ins ? (
+          ins.c.length > 0 && (
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+              <span className="text-xs text-muted">Asked by</span>
+              {ins.c.map((n) => (
+                <span key={n} className="rounded-md border border-line px-1.5 py-0.5 text-xs font-medium">{n}</span>
+              ))}
             </div>
-          </div>
-        </div>
-
-        <div className={`${tile} mt-3`}>
-          <p className={label}>Companies that asked it</p>
-          <div className="mt-2">
-            {!ins ? (
-              <LockMark linkLock />
-            ) : ins.c.length ? (
-              <span className="flex flex-wrap gap-1.5">
-                {ins.c.map((n) => (
-                  <span key={n} className="rounded-lg border border-line bg-surface px-2 py-1 text-xs font-medium">{n}</span>
-                ))}
-              </span>
-            ) : (
-              <span className="text-sm text-muted">No data yet</span>
-            )}
-          </div>
-        </div>
-
-        {!ins && (
-          <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-line p-3.5">
-            <p className="text-xs leading-snug text-muted">See how often this is asked and which companies ask it.</p>
-            <Link href="/pricing" prefetch={false} className="inline-flex h-9 shrink-0 items-center rounded-full bg-ink px-4 text-sm font-semibold text-bg transition-opacity hover:opacity-90">
-              See Pro plans
+          )
+        ) : (
+          <div className="mt-3 flex items-center gap-2 rounded-xl bg-surface-2 py-1.5 pl-3 pr-1.5">
+            <Lock width={13} height={13} className="shrink-0 text-muted" />
+            <p className="min-w-0 flex-1 text-xs leading-snug text-muted">Asked % and companies are in Pro.</p>
+            <Link href="/pricing" prefetch={false} className="inline-flex h-7 shrink-0 items-center rounded-lg bg-ink px-3 text-xs font-semibold text-bg transition-opacity hover:opacity-90">
+              See plans
             </Link>
           </div>
         )}

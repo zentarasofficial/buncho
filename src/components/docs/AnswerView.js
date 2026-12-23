@@ -114,7 +114,7 @@ export default function AnswerView({ id, hasAnswer }) {
   if (!hasAnswer) return null;
 
   return (
-    <div className="mt-5 border-t border-line pt-4">
+    <div className="mt-3 border-t border-line pt-3">
       <p className={head}>Interview answer</p>
       {!data ? (
         <div aria-hidden="true" className="mt-3 space-y-2">
