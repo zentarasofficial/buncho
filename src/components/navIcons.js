@@ -18,6 +18,7 @@ const ICONS = {
   user: { tint: false, body: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>' },
   search: { tint: false, body: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>' },
   chevron: { tint: false, body: '<path d="M9 6l6 6-6 6"/>' },
+    rocket: { tint: true, body: '<path d="M12 15l-3-3c1-5 5-9 11-9 0 6-4 10-9 11z"/><path d="M9 12H5l3-4h4M12 15v4l4-3v-4"/><path d="M6 16c-1.5.5-2 4-2 4s3.5-.5 4-2"/>' },
 };
 
 export function NavIcon({ name, solid = false, size = 24, className = '' }) {

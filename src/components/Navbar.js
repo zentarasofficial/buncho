@@ -23,9 +23,12 @@ export default function Navbar() {
   const links = [
     { href: '/problems', label: 'Problems' },
     { href: '/companies', label: 'Companies' },
+     { href: '/projects', label: 'Projects' },
     ...(INTERVIEW_ENABLED ? [{ href: '/interview', label: 'Interview' }] : []),
     ...(userId ? [{ href: '/dashboard', label: 'Dashboard' }] : []),
+    
     { href: '/pricing', label: 'Pricing' },
+    
     ...(admin ? [{ href: '/admin', label: 'Admin' }] : []),
   ];
 
@@ -33,6 +36,7 @@ export default function Navbar() {
   const mobileLinks = [
     { href: '/problems', label: 'Problems', icon: 'code', desc: 'Practise the question bank' },
     { href: '/companies', label: 'Companies', icon: 'building', desc: 'Company-wise preparation', badge: 'New' },
+    { href: '/projects', label: 'Projects', icon: 'code', desc: 'Build AI projects', badge: 'New' },
     ...(INTERVIEW_ENABLED ? [{ href: '/interview', label: 'Interview', icon: 'video', desc: 'AI mock interviews', badge: 'New' }] : []),
     ...(userId ? [{ href: '/dashboard', label: 'Dashboard', icon: 'grid', desc: 'Your progress and streak' }] : []),
     { href: '/pricing', label: 'Pricing', icon: 'tag', desc: isPro ? 'Your Pro plan' : 'Plans and offers' },

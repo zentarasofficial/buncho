@@ -986,3 +986,13 @@ html[data-focus] .q-read .doc { font-size: 1.1875rem; line-height: 1.9; }
   .hp-fill { width: var(--w); animation: none; }
   .hp-bar { transform: scaleY(0.6); }
 }
+
+button:not(:disabled),
+[role='button'],
+summary,
+select,
+label[for],
+input[type='checkbox'],
+input[type='radio'] {
+  cursor: pointer;
+}
