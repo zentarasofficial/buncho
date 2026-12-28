@@ -33,4 +33,5 @@ export async function redeem(formData) {
     }
   });
   revalidatePath('/dashboard');
+  revalidatePath('/refer');
 }

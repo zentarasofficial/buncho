@@ -18,7 +18,8 @@ const ICONS = {
   user: { tint: false, body: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>' },
   search: { tint: false, body: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>' },
   chevron: { tint: false, body: '<path d="M9 6l6 6-6 6"/>' },
-    rocket: { tint: true, body: '<path d="M12 15l-3-3c1-5 5-9 11-9 0 6-4 10-9 11z"/><path d="M9 12H5l3-4h4M12 15v4l4-3v-4"/><path d="M6 16c-1.5.5-2 4-2 4s3.5-.5 4-2"/>' },
+  rocket: { tint: true, body: '<path d="M12 15l-3-3c1-5 5-9 11-9 0 6-4 10-9 11z"/><path d="M9 12H5l3-4h4M12 15v4l4-3v-4"/><path d="M6 16c-1.5.5-2 4-2 4s3.5-.5 4-2"/>' },
+   gift: { tint: true, body: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8C9 8 7 7 7 5.5S8.5 3 9.5 3C11 3 12 5 12 8zM12 8c3 0 5-1 5-2.5S15.500 3 14.500 3C13 3 12 5 12 8z"/>' },
 };
 
 export function NavIcon({ name, solid = false, size = 24, className = '' }) {
