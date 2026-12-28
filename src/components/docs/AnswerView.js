@@ -4,8 +4,9 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Lock } from '@/components/icons';
 
-// The interview answer inside the question pop-up: a one-line summary and short blocks (two columns, steps, cards,
-// bullet points). Loaded when the pop-up opens from /api/questions/<id>, so the cached lists never contain answers.
+// The interview answer: a one-line summary and short blocks (two columns, steps, cards, bullet points).
+// The pop-up loads it from /api/questions/<id>, so the cached lists never contain answers.
+// `Block` is also used by the public question pages (/questions/<id>) to show free answers to search engines.
 
 const head = 'text-[0.7rem] font-semibold uppercase tracking-wider text-muted';
 
@@ -19,7 +20,7 @@ function Title({ children }) {
   return children ? <p className={`${head} mb-2`}>{children}</p> : null;
 }
 
-function Block({ block }) {
+export function Block({ block }) {
   if (block.type === 'points') {
     return (
       <div>

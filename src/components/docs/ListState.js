@@ -1,18 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { Suspense, createContext, useContext, useEffect, useId, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { Suspense, createContext, useContext, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useViewer } from '@/components/ViewerProvider';
 import { ProgressCard } from '@/components/ProblemStats';
 import PacePlanner from '@/components/PacePlanner';
-import { Companies, Frequency, InsightsInline, LockMark } from '@/components/Insights';
+import { Companies, Frequency, InsightsInline } from '@/components/Insights';
 import { Lock } from '@/components/icons';
-import DifficultyBadge from '@/components/DifficultyBadge';
 import { ProBadge } from '@/components/ProBadge';
 import RowCheck from './RowCheck';
-import AnswerView from './AnswerView';
 import Popup from '@/components/Popup';
 
 // The question lists (/problems, /problems/hr, /problems/sql, /problems/core) are CACHED pages that are identical for
@@ -127,159 +124,25 @@ export function InsightsLine({ slug }) {
 }
 
 /**
- * The question in a list row, with a "Show ans" button under it. Nothing opens on hover: only the button opens the
- * pop-up with the level, how often it is asked, the companies that asked it and the answer.
- *  - Level is public. Asked % and companies are Pro insights: Pro visitors and admins get them from
- *    /api/problems/list-state, everybody else sees a lock and a button to the plans.
- *  - Close it with the X, a click outside the card, or Esc.
+ * The question in a list row. The title and "Show ans" both open the question's own page (/questions/<id>).
  * `children` sit on the same line as the button (level and asked % on narrow lists).
  */
-export function QuestionPopover({ slug, title, difficulty = null, pro = false, hasAnswer = false, children }) {
-  const { state } = useListState();
-  const ins = insightsFor(state, slug);
-  const [open, setOpen] = useState(false);
-  const trigger = useRef(null);
-
+export function QuestionPopover({ slug, title, pro = false, hasAnswer = false, children }) {
+  const href = `/questions/${slug}`;
   return (
     <>
       <div className="flex min-w-0 items-center gap-2 text-sm font-medium leading-snug">
-        <span className="min-w-0">{title}</span>
+        <Link href={href} prefetch={false} className="min-w-0 hover:text-accent">{title}</Link>
         {pro && <ProBadge className="shrink-0" />}
         {pro && <ProLock />}
       </div>
       <div className="mt-1.5 flex min-w-0 items-center gap-2 whitespace-nowrap">
         {children}
-        <button
-          ref={trigger}
-          type="button"
-          aria-haspopup="dialog"
-          onClick={() => setOpen(true)}
-          className="ml-auto shrink-0 rounded-full border border-accent/40 bg-accent-soft px-3 py-1 text-xs font-semibold text-accent @xl:ml-0"
-        >
+        <Link href={href} prefetch={false} className="ml-auto shrink-0 rounded-full border border-accent/40 bg-accent-soft px-3 py-1 text-xs font-semibold text-accent @xl:ml-0">
           {hasAnswer ? 'Show ans' : 'Details'}
-        </button>
+        </Link>
       </div>
-      {open && (
-        <QuestionModal id={slug} hasAnswer={hasAnswer} title={title} difficulty={difficulty} pro={pro} ins={ins} returnRef={trigger} onClose={() => setOpen(false)} />
-      )}
     </>
-  );
-}
-
-function QuestionModal({ id, hasAnswer, title, difficulty, pro, ins, returnRef, onClose }) {
-  const [shown, setShown] = useState(false); // drives the fade / scale-in
-  const closeBtn = useRef(null);
-  const titleId = useId();
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setShown(true));
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden'; // the page behind does not scroll
-    closeBtn.current?.focus();
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKey);
-    const back = returnRef.current;
-    return () => {
-      cancelAnimationFrame(frame);
-      document.body.style.overflow = overflow;
-      document.removeEventListener('keydown', onKey);
-      back?.focus?.();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const label = 'text-[0.7rem] font-semibold uppercase tracking-wider text-muted';
-  const tile = 'rounded-2xl bg-surface-2 p-3';
-  const asked = ins?.a;
-
-  return createPortal(
-    <div
-      role="presentation"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose(); // a click on the blurred page closes it
-      }}
-      className={`fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-black/45 p-3 backdrop-blur-md transition-opacity duration-200 ${shown ? 'opacity-100' : 'opacity-0'}`}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        className={`relative my-auto w-full max-w-xl rounded-3xl border border-line bg-surface p-4 shadow-2xl transition-all duration-200 sm:p-5 ${shown ? 'translate-y-0 scale-100' : 'translate-y-3 scale-95'}`}
-      >
-        <button
-          ref={closeBtn}
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-ink"
-        >
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </button>
-
-        <div className="flex items-center gap-2 pr-8">
-          <span className={label}>Interview question</span>
-          {pro && <ProBadge />}
-        </div>
-        <h3 id={titleId} className="mt-1 text-balance pr-4 text-base font-semibold leading-snug sm:text-lg">{title}</h3>
-
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <div className={tile}>
-            <p className={label}>Level</p>
-            <div className="mt-1.5 text-sm">{difficulty ? <DifficultyBadge difficulty={difficulty} /> : <span className="text-muted">Not set</span>}</div>
-          </div>
-          <div className={tile}>
-            <p className={label}>Asked</p>
-            <div className="mt-1.5">
-              {!ins ? (
-                <LockMark linkLock />
-              ) : asked === null || asked === undefined ? (
-                <span className="text-sm text-muted">No data yet</span>
-              ) : (
-                <>
-                  <p className="text-lg font-semibold leading-none tabular-nums">{asked}%</p>
-                  <span aria-hidden="true" className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-line/70">
-                    <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.min(100, Math.max(0, asked))}%` }} />
-                  </span>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
-
-        <div className={`${tile} mt-2`}>
-          <p className={label}>Companies that asked it</p>
-          <div className="mt-1.5">
-            {!ins ? (
-              <LockMark linkLock />
-            ) : ins.c.length ? (
-              <span className="flex flex-wrap gap-1.5">
-                {ins.c.map((n) => (
-                  <span key={n} className="rounded-lg border border-line bg-surface px-2 py-1 text-xs font-medium">{n}</span>
-                ))}
-              </span>
-            ) : (
-              <span className="text-sm text-muted">No data yet</span>
-            )}
-          </div>
-        </div>
-
-        {!ins && (
-          <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-line p-3">
-            <p className="text-xs leading-snug text-muted">See how often this is asked and which companies ask it.</p>
-            <Link href="/pricing" prefetch={false} className="inline-flex h-9 shrink-0 items-center rounded-full bg-ink px-4 text-sm font-semibold text-bg transition-opacity hover:opacity-90">
-              See Pro plans
-            </Link>
-          </div>
-        )}
-
-        <AnswerView id={id} hasAnswer={hasAnswer} />
-      </div>
-    </div>,
-    document.body,
   );
 }
 
