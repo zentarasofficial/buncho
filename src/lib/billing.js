@@ -1,6 +1,7 @@
 import { prisma } from './prisma';
 import { addMonths } from './pricing';
 import { releaseCoins, retakeCoins } from './coins';
+import { addCommission } from './referrals';
 import { inspectRazorpayOrder, methodLabel } from './razorpay';
 
 /**
@@ -29,6 +30,9 @@ export async function grantPro(orderId, details = {}) {
     // Read again: the coins may have been given back while this payment was still pending
     const fresh = await tx.payment.findUnique({ where: { orderId } });
     if (fresh.coinsReleased) await retakeCoins(tx, fresh);
+
+    // Referrer's share of the money actually paid
+    await addCommission(tx, fresh);
 
     const now = new Date();
     const sub = await tx.subscription.findUnique({ where: { userId: payment.userId } });

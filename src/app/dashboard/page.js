@@ -21,6 +21,7 @@ import MobileHero from '@/components/dashboard/MobileHero';
 import MilestoneJourney from '@/components/badges/MilestoneJourney';
 import ProfileBar from '@/components/dashboard/ProfileBar';
 import CoinCard from '@/components/dashboard/CoinCard';
+import ReferralPanel from '@/components/dashboard/ReferralPanel';
 import { awardDailyCoin, getCoinSummary } from '@/lib/coins';
 import { releaseHeldCoins } from '@/lib/billing';
 import { SITE_URL } from '@/lib/seo';
@@ -117,6 +118,13 @@ export default async function DashboardPage() {
           },
         ]
       : []),
+    {
+      id: 'referrals',
+      label: 'Refer and earn',
+      icon: 'share',
+      hint: '10 coins + 18%',
+      content: <ReferralPanel user={user} />,
+    },
     {
       id: 'share',
       label: 'Share your achievements',

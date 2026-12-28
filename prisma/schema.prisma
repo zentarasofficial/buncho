@@ -120,6 +120,10 @@ model User {
   mockInterviews MockInterview[]
   studentVerification StudentVerification?
   studentEmailCode StudentEmailCode?
+  referralCode String? @unique
+  referredById String?
+  referredBy   User?   @relation("Referrals", fields: [referredById], references: [id], onDelete: SetNull)
+  referrals    User[]  @relation("Referrals")
 
   @@index([email])
 }
@@ -549,4 +553,28 @@ model Notice {
   createdAt  DateTime @default(now())
 
   @@index([createdAt])
+}
+
+
+model Commission {
+  id          String   @id @default(cuid())
+  referrerId  String
+  referredId  String
+  orderId     String   @unique
+  amountPaise Int
+  createdAt   DateTime @default(now())
+
+  @@index([referrerId])
+}
+
+model Withdrawal {
+  id          String   @id @default(cuid())
+  userId      String
+  amountPaise Int
+  method      String   // "UPI" or "COINS"
+  upiId       String?
+  status      String   @default("PENDING") // PENDING, PAID, REJECTED
+  createdAt   DateTime @default(now())
+
+  @@index([userId])
 }
