@@ -17,7 +17,6 @@ import {
   SITE_DESCRIPTION,
   SITE_URL,
   X_HANDLE,
-  DEFAULT_OG_IMAGE,
 } from '@/lib/seo';
 
 const display = Inter({
@@ -67,24 +66,12 @@ export const metadata = {
     locale: 'en_US',
     title: HOME_TITLE,
     description: SITE_DESCRIPTION,
-    images: [
-      {
-        url: DEFAULT_OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: HOME_TITLE,
-      },
-    ],
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: HOME_TITLE,
     description: SITE_DESCRIPTION,
-    images: [DEFAULT_OG_IMAGE],
-    ...(X_HANDLE && {
-      site: X_HANDLE,
-      creator: X_HANDLE,
-    }),
+    ...(X_HANDLE && { site: X_HANDLE, creator: X_HANDLE }),
   },
   robots: {
     index: true,
@@ -98,14 +85,8 @@ export const metadata = {
     },
   },
   verification: {
-    ...(process.env.GOOGLE_SITE_VERIFICATION && {
-      google: process.env.GOOGLE_SITE_VERIFICATION,
-    }),
-    ...(process.env.BING_SITE_VERIFICATION && {
-      other: {
-        'msvalidate.01': process.env.BING_SITE_VERIFICATION,
-      },
-    }),
+    ...(process.env.GOOGLE_SITE_VERIFICATION && { google: process.env.GOOGLE_SITE_VERIFICATION }),
+    ...(process.env.BING_SITE_VERIFICATION && { other: { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } }),
   },
 };
 

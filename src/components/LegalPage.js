@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   SITE_NAME,
   SITE_URL,
-  DEFAULT_OG_IMAGE,
 } from "@/lib/seo";
 
 // Shared metadata so canonical, Open Graph and Twitter stay consistent.
@@ -18,15 +17,11 @@ export function legalMetadata({ title, description, path }) {
       url: path,
       title: `${title} | ${SITE_NAME}`,
       description,
-      images: [
-        { url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: SITE_NAME },
-      ],
     },
     twitter: {
-      card: "summary_large_image",
+      card: "summary",
       title: `${title} | ${SITE_NAME}`,
       description,
-      images: [DEFAULT_OG_IMAGE],
     },
   };
 }

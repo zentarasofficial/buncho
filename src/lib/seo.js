@@ -26,7 +26,6 @@ const rawHandle = (process.env.NEXT_PUBLIC_X_HANDLE || '').trim().replace(/^@/, 
 export const X_HANDLE = rawHandle ? `@${rawHandle}` : '';
 export const X_URL = rawHandle ? `https://x.com/${rawHandle}` : '';
 
-export const DEFAULT_OG_IMAGE = '/opengraph-image?v=2';
 
 export const absoluteUrl = (path = '/') => `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
 
@@ -91,7 +90,7 @@ export function buildMetadata({
   absoluteTitle,
   description,
   path,
-  image = DEFAULT_OG_IMAGE,
+  image, // only pages that pass their own image get one
   imageAlt,
   type = 'website',
   noindex = false,
@@ -99,7 +98,7 @@ export function buildMetadata({
   canonical = true,
 }) {
   const fullTitle = absoluteTitle ?? (title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`);
-  const images = [{ url: image, width: 1200, height: 630, alt: imageAlt || fullTitle }];
+  const images = image ? [{ url: image, width: 1200, height: 630, alt: imageAlt || fullTitle }] : [];
 
   const meta = {
     title: absoluteTitle ? { absolute: absoluteTitle } : title,
@@ -111,13 +110,13 @@ export function buildMetadata({
       title: fullTitle,
       description,
       url: path,
-      images,
+      ...(image && { images }),
     },
     twitter: {
-      card: 'summary_large_image',
+      card: image ? 'summary_large_image' : 'summary',
       title: fullTitle,
       description,
-      images: images.map((i) => i.url),
+      ...(image && { images: [image] }),
       ...(X_HANDLE && { site: X_HANDLE, creator: X_HANDLE }),
     },
   };
