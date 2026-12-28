@@ -12,7 +12,7 @@ export default function CoinCard({ coins, className = '' }) {
         <div>
           <p className="text-xs text-muted">Buncho coins</p>
           <p className="text-2xl font-semibold tabular-nums">🪙 {coins.balance}</p>
-          <p className="text-xs text-muted">Worth ₹{coins.balance} on Pro</p>
+          <p className="text-xs text-muted">Use up to 50 per Pro purchase</p>
         </div>
         <Link href="/pricing" className="rounded-full bg-accent px-3.5 py-1.5 text-xs font-semibold text-accent-ink hover:opacity-90">
           Use coins

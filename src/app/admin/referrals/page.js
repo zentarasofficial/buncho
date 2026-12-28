@@ -3,6 +3,7 @@ import { revalidatePath } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 import { getOrCreateUser } from '@/lib/user';
 import { isAdmin } from '@/lib/admin';
+import { formatMoney } from '@/lib/money';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,9 +24,9 @@ export default async function Payouts() {
       <h1 className="text-2xl font-semibold">Pending withdrawals</h1>
       {rows.length === 0 && <p className="mt-4 text-sm text-muted">Nothing to pay.</p>}
       {rows.map((w) => (
-        <form key={w.id} action={settle} className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-line p-4 text-sm">
+        <form key={w.id} action={settle} className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line p-4 text-sm">
           <input type="hidden" name="id" value={w.id} />
-          <span>₹{w.amountPaise / 100} to {w.upiId}</span>
+          <span>{formatMoney(w.amountPaise, w.currency)} via {w.method} to {w.upiId}</span>
           <span className="flex gap-2">
             <button name="status" value="PAID" className="rounded-md bg-accent px-3 py-1.5 font-semibold text-accent-ink">Mark paid</button>
             <button name="status" value="REJECTED" className="rounded-md border border-line px-3 py-1.5">Reject</button>

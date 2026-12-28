@@ -13,6 +13,7 @@ const COIN_TITLES = {
   respend: 'Coins used on Pro',
   refund: 'Coins returned',
   referral: 'Referral reward',
+  convert: 'Commission converted to coins',
 };
 
 export async function GET() {

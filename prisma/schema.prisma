@@ -563,7 +563,8 @@ model Commission {
   orderId     String   @unique
   amountPaise Int
   createdAt   DateTime @default(now())
-
+  // add this line inside BOTH model Commission and model Withdrawal
+  currency    String   @default("INR")
   @@index([referrerId])
 }
 
@@ -575,6 +576,7 @@ model Withdrawal {
   upiId       String?
   status      String   @default("PENDING") // PENDING, PAID, REJECTED
   createdAt   DateTime @default(now())
-
+  // add this line inside BOTH model Commission and model Withdrawal
+  currency    String   @default("INR")
   @@index([userId])
 }

@@ -230,7 +230,7 @@ export default function CheckoutButton({ signedIn, label = 'Upgrade to Pro', pri
             <span className="block text-xs text-muted">
               {useCoins
                 ? `Uses ${inr.coins} coins (₹${inr.coins} off) in INR${showUsd ? `, or ${usd.coins} coins (${formatMoney(usd.coins * 5, 'USD')} off) in USD` : ''}`
-                : `1 coin = ₹1${showUsd ? ' or $0.05' : ''}`}
+                : `1 coin = ₹1${showUsd ? ' or $0.05' : ''}, up to 50 per purchase`}
             </span>
           </span>
         </label>
