@@ -1,56 +1,58 @@
 import { prisma } from '@/lib/prisma';
 import { SITE_URL } from '@/lib/seo';
 import { getAllExperiences } from '@/lib/interview-experiences';
+import { answerOf, getAllTopics } from '@/lib/questions/data';
 
-// Rebuilt at most once an hour, so new problems show up without hitting the database on every crawl.
 export const revalidate = 3600;
 
-// Bump these when the legal text actually changes, so lastModified stays truthful.
 const TERMS_UPDATED = new Date('2026-10-22');
 const PRIVACY_UPDATED = new Date('2026-10-22');
 const REFUND_UPDATED = new Date('2026-12-09');
-const SHIPPING_UPDATED = new Date('2026-12-09');
 
 export default async function sitemap() {
-  const now = new Date();
   const experiences = await getAllExperiences();
+  const page = (path, priority, changeFrequency = 'weekly', lastModified) => ({
+    url: `${SITE_URL}${path}`,
+    priority,
+    changeFrequency,
+    ...(lastModified && { lastModified }),
+  });
+
   const entries = [
-    { url: `${SITE_URL}/`, lastModified: now, changeFrequency: 'weekly', priority: 1 },
-    { url: `${SITE_URL}/problems`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${SITE_URL}/problems/hr`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${SITE_URL}/problems/sql`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${SITE_URL}/problems/core`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${SITE_URL}/interview-experiences`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    ...experiences.map((e) => ({
-      url: `${SITE_URL}/interview-experiences/${e.slug}`,
-      lastModified: new Date(e.date),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    })),
-    { url: `${SITE_URL}/pricing`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE_URL}/terms`, lastModified: TERMS_UPDATED, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${SITE_URL}/privacy`, lastModified: PRIVACY_UPDATED, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${SITE_URL}/cancellation-refund`, lastModified: REFUND_UPDATED, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${SITE_URL}/shipping-exchange`, lastModified: SHIPPING_UPDATED, changeFrequency: 'yearly', priority: 0.3 },
+    page('/', 1),
+    page('/problems', 0.9, 'daily'),
+    page('/problems/hr', 0.8),
+    page('/problems/sql', 0.8),
+    page('/problems/core', 0.8),
+    page('/projects', 0.8),
+    page('/companies', 0.8),
+    page('/challenges', 0.7),
+    page('/interview-experiences', 0.8),
+    ...experiences.map((e) => page(`/interview-experiences/${e.slug}`, 0.7, 'monthly', new Date(e.date))),
+    page('/pricing', 0.6, 'monthly'),
+    page('/terms', 0.3, 'yearly', TERMS_UPDATED),
+    page('/privacy', 0.3, 'yearly', PRIVACY_UPDATED),
+    page('/cancellation-refund', 0.3, 'yearly', REFUND_UPDATED),
   ];
 
-  try {
-    const [profiles] = await Promise.all([
-      // Public profiles with at least one solved problem (empty profiles are noindex, so keep them out)
-      prisma.user.findMany({
-        where: { username: { not: null }, profilePublic: true, showStats: true, progress: { some: { status: 'COMPLETED' } } },
-        select: { username: true, updatedAt: true },
-        orderBy: { updatedAt: 'desc' },
-        take: 500,
-      }),
-    ]);
+  // Free question pages. Pro ones are noindex, so they stay out.
+  for (const topic of getAllTopics()) {
+    for (const q of topic.questions) {
+      const answer = answerOf(q.id);
+      if (answer && !answer.pro) entries.push(page(`/questions/${q.id}`, 0.7, 'monthly'));
+    }
+  }
 
-    profiles.forEach((u) => {
-      entries.push({ url: `${SITE_URL}/user/${u.username}`, lastModified: u.updatedAt, changeFrequency: 'weekly', priority: 0.3 });
+  try {
+    const profiles = await prisma.user.findMany({
+      where: { username: { not: null }, profilePublic: true, showStats: true, progress: { some: { status: 'COMPLETED' } } },
+      select: { username: true, updatedAt: true },
+      orderBy: { updatedAt: 'desc' },
+      take: 500,
     });
+    profiles.forEach((u) => entries.push(page(`/user/${u.username}`, 0.3, 'weekly', u.updatedAt)));
   } catch (err) {
-    // If the database is unreachable the static pages are still returned instead of failing the build
-    console.error('[sitemap] could not load problems', err);
+    console.error('[sitemap] could not load profiles', err);
   }
 
   return entries;

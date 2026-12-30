@@ -9,13 +9,13 @@ import { CATEGORIES, categoryOf, problemHref } from './categories';
 export const SITE_NAME = 'Buncho';
 export const SITE_TAGLINE = 'AI, ML and GenAI interview practice';
 export const SITE_DESCRIPTION =
-  'Practice AI, ML and GenAI interview questions out loud or in writing. Save your answers and track your progress. Free to start.';
-
+  'AI, ML and GenAI interview questions with short answers, company-wise prep and AI projects. Free to start.';
+  
 function resolveSiteUrl() {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
   if (explicit) return explicit.replace(/\/+$/, '');
   // Production fallback so canonicals and the sitemap can never point at localhost
-  if (process.env.NODE_ENV === 'production') return 'https://buncho.live';
+  if (process.env.NODE_ENV === 'production') return 'https://www.buncho.live';
   return 'http://localhost:3000';
 }
 
