@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import HeroCta from '@/components/home/HeroCta';
 
-// [label, link, position, tilt, delay]
 const CHIPS = [
   ['Python', '/problems', 'left-[4%] top-[18%]', '-8deg', '0s'],
   ['RAG', '/problems', 'left-[11%] top-[52%]', '6deg', '1.2s'],
