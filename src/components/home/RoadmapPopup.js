@@ -193,45 +193,38 @@ export default function RoadmapPopup() {
       <style>{CSS}</style>
 
       {/* The small card on the page: pick a role to open its roadmap */}
-      <section id="roadmap" aria-labelledby="roadmap-h" className="mx-auto w-full max-w-3xl scroll-mt-20 px-4 pb-24 sm:px-6">
-        <div className="rounded-3xl border border-line bg-surface p-5 shadow-[0_24px_60px_-34px_rgba(21,143,71,.5)] sm:p-7">
-          <p className="text-xs font-semibold uppercase tracking-widest text-accent">Roadmaps</p>
-          <h2 id="roadmap-h" className="font-display mt-2 text-balance text-2xl font-extrabold tracking-tight sm:text-3xl">
-            Your path to an AI/ML role
-          </h2>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-            AI Engineers and ML Engineers study different things. Pick your role to see every stage, the topics to study and practice questions.
-          </p>
+      <section id="roadmap" aria-labelledby="roadmap-h" className="mx-auto w-full max-w-6xl scroll-mt-20 px-4 sm:px-6">
+  <div className="text-center">
+    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Roadmaps</p>
+    <h2 id="roadmap-h" className="font-display mt-3 text-balance text-3xl font-semibold tracking-tight text-ink sm:text-5xl">Your path to an AI/ML role</h2>
+    <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">Pick a role to see every stage, what to study and questions to practise.</p>
+  </div>
 
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            {ROADMAPS.map((r) => {
-              const rt = TONES[r.tone];
-              const s = stats(r);
-              return (
-                <button
-                  key={r.id}
-                  type="button"
-                  onClick={() => openFor(r.id)}
-                  aria-haspopup="dialog"
-                  className={`group flex items-center gap-3 rounded-2xl border border-line bg-surface p-3.5 text-left transition duration-300 hover:-translate-y-0.5 ${rt.hover}`}
-                >
-                  <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${rt.soft} ${rt.text} transition-colors`}>
-                    <RoleIcon id={r.id} />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="font-display block text-base font-bold">{r.name}</span>
-                    <span className="block truncate text-xs text-muted">{r.tagline}</span>
-                    <span className="mt-1 block text-[0.7rem] font-medium text-muted">
-                      {s.stages} stages · {s.topics} topics · ~{s.weeks} weeks
-                    </span>
-                  </span>
-                  <span aria-hidden="true" className={`text-lg transition-transform group-hover:translate-x-1 ${rt.text}`}>→</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+  <div className="mt-10 grid gap-4 md:grid-cols-2">
+    {ROADMAPS.map((r) => {
+      const rt = TONES[r.tone];
+      const s = stats(r);
+      return (
+        <button key={r.id} type="button" onClick={() => openFor(r.id)} aria-haspopup="dialog" className="group cursor-pointer rounded-3xl border border-b-4 border-line bg-surface p-7 text-left text-ink transition hover:-translate-y-1 hover:border-ink">
+          <span className="flex items-center justify-between">
+            <span className={`grid h-14 w-14 place-items-center rounded-2xl ${rt.soft} ${rt.text}`}><RoleIcon id={r.id} /></span>
+            <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-full border border-line transition group-hover:bg-ink group-hover:text-bg">→</span>
+          </span>
+          <span className="font-display mt-6 block text-2xl font-semibold">{r.name}</span>
+          <span className="mt-1 block text-sm text-muted">{r.tagline}</span>
+          <span className="mt-6 grid grid-cols-3 border-t border-line pt-5">
+            {[[s.stages, 'stages'], [s.topics, 'topics'], [`~${s.weeks}`, 'weeks']].map(([n, label]) => (
+              <span key={label}>
+                <span className="block text-2xl font-semibold tabular-nums">{n}</span>
+                <span className="block text-xs text-muted">{label}</span>
+              </span>
+            ))}
+          </span>
+        </button>
+      );
+    })}
+  </div>
+</section>
 
       {/* The roadmap popup (native <dialog>: Esc, focus and the backdrop work properly; phones get a bottom sheet) */}
       <dialog

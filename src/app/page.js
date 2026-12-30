@@ -1,276 +1,157 @@
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
-import HeroTile from '@/components/home/HeroTile';
-import HeroCta from '@/components/home/HeroCta';
-import StepsShowcase from '@/components/home/StepsShowcase';
-import RoundCards from '@/components/home/RoundCards';
+import HeroSection from '@/components/home/HeroSection';
 import RoadmapPopup from '@/components/home/RoadmapPopup';
-import { ChevronRight } from '@/components/icons';
 import { getTotalProblemCount } from '@/lib/problems';
-import {
-  SITE_NAME,
-  SITE_TAGLINE,
-  SITE_DESCRIPTION,
-  X_HANDLE,
-  X_URL,
-  buildMetadata,
-  graph,
-  organizationJsonLd,
-  websiteJsonLd,
-} from '@/lib/seo';
+import { SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION, X_URL, buildMetadata, graph, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 
-// The home page is cached and the same for everybody: it does not ask who is signed in (the main button decides that
-// in the browser) and the question count is cached for an hour.
 export const revalidate = 3600;
 
-export const metadata = buildMetadata({
-  absoluteTitle: `${SITE_NAME}: ${SITE_TAGLINE}`,
-  description: SITE_DESCRIPTION,
-  path: '/',
-});
+export const metadata = buildMetadata({ absoluteTitle: `${SITE_NAME}: ${SITE_TAGLINE}`, description: SITE_DESCRIPTION, path: '/' });
+
+// [icon path, title, text, link, link label]
+const FEATURES = [
+  ['M8 6 2 12l6 6M16 6l6 6-6 6', 'Question bank', 'AI, ML and GenAI questions by topic, with short ready-to-say answers.', '/problems', 'Practise questions'],
+  ['M4 21V4h10v17M14 9h6v12M2 21h20M8 8h2M8 12h2M8 16h2', 'Company-wise prep', 'See what companies ask and how often. Full insights with Pro.', '/companies', 'Browse companies'],
+  ['M4 4h16v12H9l-5 4zM8 9h8M8 12h5', 'Interview experiences', 'Rounds and questions shared from real interviews.', '/interview-experiences', 'Read experiences'],
+  ['M12 15l-3-3c1-5 5-9 11-9 0 6-4 10-9 11zM9 12H5l3-4h4M12 15v4l4-3v-4', 'AI projects', 'Beginner to advanced builds with clear steps and outcomes.', '/projects', 'Start a project'],
+];
+
+const TRACKS = [['AI and ML', '/problems'], ['SQL', '/problems/sql'], ['Core subjects', '/problems/core'], ['HR round', '/problems/hr'], ['Challenges', '/challenges']];
+
+const REWARDS = [
+  ['+2', 'Coins a day', 'One for your visit and one for solving a question. Use up to 50 on a Pro purchase.', '/dashboard', 'See your coins'],
+  ['18%', 'Refer and earn', 'Get 10 coins when a friend signs up, and 18% of each Pro payment they make.', '/refer', 'Get your link'],
+  ['Pro', 'Go further', 'Pro-only questions, company insights, question frequency and PDF downloads.', '/pricing', 'View pricing'],
+];
 
 const FAQ = [
-  {
-    q: 'What is Buncho?',
-    a: 'Buncho is an interview practice platform for AI, machine learning and generative AI engineers. You answer real interview questions by speaking or typing, then practise again until it comes out clearly.',
-  },
-  {
-    q: 'Which topics and question types are covered?',
-    a: 'Topics include machine learning fundamentals, deep learning, generative AI and LLMs, RAG and vector databases, Python for AI and ML, and production AI engineering. Questions range from conceptual and practical exercises to debugging, system design and case studies.',
-  },
-  {
-    q: 'Can I answer out loud instead of typing?',
-    a: 'Yes. Use the microphone to dictate your answer, or type it. Explaining a long scenario out loud is closer to a real interview.',
-  },
-  {
-    q: 'Do I get model answers or AI feedback?',
-    a: 'No. Buncho gives you real interview questions to practise on. Your answers are private and saved for you to revisit, and there are no model answers or AI scoring.',
-  },
-  {
-    q: 'Is Buncho free?',
-    a: 'You can start practicing for free. Create a free account to save answers and track your streak and progress.',
-  },
+  ['What is Buncho?', 'An interview practice platform for AI, machine learning and generative AI engineers.'],
+  ['Do the questions have answers?', 'Yes, many questions have a short interview answer. Some answers need Pro.'],
+  ['Is Buncho free?', 'You can start for free. Pro adds extra questions, insights and PDF downloads.'],
+  ['How do coins work?', 'You earn coins by visiting, solving and referring. One coin is ₹1 off Pro, up to 50 per purchase.'],
 ];
 
-// Green on top of the page, fading into the page colour at the bottom (works in light and dark mode)
-const HERO_BG =
-  'radial-gradient(60% 46% at 50% 30%, rgba(150,255,190,.5), transparent 70%), linear-gradient(180deg, #0a7a3c 0%, #12a553 32%, #1fbf63 66%, #34d67b 80%, var(--bg) 100%)';
-const CTA_BG =
-  'radial-gradient(46% 38% at 50% 64%, rgba(190,255,215,.5), transparent 70%), linear-gradient(180deg, var(--bg) 0%, #12a553 20%, #0a7a3c 100%)';
-const TEXT_SHADOW = '0 3px 30px rgba(4,60,28,.45)';
-
-const TOPICS = [
-  ['🧠', 'Machine learning'],
-  ['🤖', 'LLMs'],
-  ['🔎', 'RAG'],
-  ['🧩', 'Agents'],
-  ['📊', 'Evals'],
-  ['🗄️', 'Vector DBs'],
-  ['🐍', 'Python'],
-  ['🛠️', 'MLOps'],
-  ['🧮', 'SQL'],
-  ['🏗️', 'System design'],
-  ['🎯', 'Prompting'],
-  ['✨', 'Fine-tuning'],
-];
-
-function TopicStrip() {
-  return (
-    <div className="marquee-mask overflow-hidden py-3">
-      <div className="marquee-track">
-        {[0, 1].map((copy) => (
-          <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-4 pr-4">
-            {TOPICS.map(([emoji, label]) => (
-              <li key={label} className="flex w-20 flex-col items-center gap-1.5">
-                <span className="grid h-14 w-14 place-items-center rounded-full bg-accent-soft text-2xl ring-4 ring-accent/10">{emoji}</span>
-                <span className="text-center text-[11px] font-semibold leading-tight text-muted">{label}</span>
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// Shown at the bottom of the page. Change the name here.
-const CREATOR = { name: 'Ritesh' };
-
-function CreatorCard() {
-  const inner = (
-    <>
-      <span className="relative grid h-11 w-11 shrink-0 place-items-center">
-        <span
-          aria-hidden="true"
-          className="ring-spin absolute inset-0 rounded-full"
-          style={{ background: 'conic-gradient(from 0deg, transparent 0 40%, #fff 100%)' }}
-        />
-        <span className="relative grid h-[38px] w-[38px] place-items-center rounded-full bg-[#06361b] font-display text-base font-bold text-white">
-          {CREATOR.name.charAt(0)}
-        </span>
-      </span>
-      <span className="min-w-0 text-left leading-tight">
-        <span className="block text-sm font-semibold text-white">Built by {CREATOR.name}</span>
-        <span className="block truncate text-xs text-white/75">{X_HANDLE ? `Follow ${X_HANDLE} on X` : 'Creator of Buncho'}</span>
-      </span>
-      {X_URL && (
-        <span aria-hidden="true" className="ml-2 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/20 text-white transition-colors group-hover:bg-white group-hover:text-[#0a7a3c]">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-          </svg>
-        </span>
-      )}
-    </>
-  );
-  const cls =
-    'group mt-8 inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/15 p-1.5 pr-2 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-white/25';
-  return X_URL ? (
-    <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label={`${CREATOR.name} on X`} className={cls}>
-      {inner}
-    </a>
-  ) : (
-    <div className={`${cls} pr-5`}>{inner}</div>
-  );
-}
+const eyebrow = 'text-xs font-semibold uppercase tracking-[0.18em]';
+const h2 = 'font-display mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-5xl';
+const Arrow = () => <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>;
 
 export default async function LandingPage() {
   let total = 0;
   try {
-    total = await getTotalProblemCount(); // every published question: AI + HR + SQL + Core
+    total = await getTotalProblemCount();
   } catch {
-    // The page should still render if the database is unreachable
+    // The page still renders if the database is unreachable
   }
 
-  const faqJsonLd = {
-    '@type': 'FAQPage',
-    mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-  };
+  const faqJsonLd = { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 
   return (
-    <>
+    <div className="hm bg-bg text-ink">
       <JsonLd data={graph(organizationJsonLd(), websiteJsonLd(), faqJsonLd)} />
+      <style>{`
+        .hm{--band:#000;--on:#fff}
+        .dark .hm{--band:#fff;--on:#000}
+        .hm-band{background:var(--band);color:var(--on)}
+        .hm-cta a,.hm-cta button{background:var(--band)!important;color:var(--on)!important}
+        @keyframes hm-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+        .hm-up{animation:hm-up .7s cubic-bezier(.2,.8,.2,1) both}
+        @supports (animation-timeline:view()){.hm-scroll{animation:hm-up both;animation-timeline:view();animation-range:entry 0% entry 30%}}
+        @media (prefers-reduced-motion:reduce){.hm-up,.hm-scroll{animation:none}}
+      `}</style>
 
-            {/* ---------- Hero (pulled up 4.5rem so the green sits behind the floating navbar) ---------- */}
-      <section className="relative isolate -mt-[4.5rem] overflow-hidden pt-[4.5rem]" style={{ background: HERO_BG }}>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.16]"
-          style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,.95) 1px, transparent 1.4px)', backgroundSize: '18px 18px' }}
-        />
-        <div className="mx-auto flex min-h-[calc(100dvh-4rem)] max-w-4xl flex-col items-center justify-center px-4 pb-32 pt-12 text-center">
-          <div className="rise" style={{ '--i': 0 }}>
-            <HeroTile />
-          </div>
+      <HeroSection total={total} />
 
-          <h1
-            className="rise font-display mt-8 text-balance text-5xl font-extrabold leading-[0.95] tracking-tighter text-white sm:text-6xl lg:text-7xl"
-            style={{ '--i': 2, textShadow: TEXT_SHADOW }}
-          >
-            Practice AI/ML interviews.
-           
-          </h1>
-         
-
-          <div className="rise mt-8 flex flex-wrap items-center justify-center gap-3" style={{ '--i': 4 }}>
-            <HeroCta />
-            <Link
-              href="/interview-experiences"
-              className="inline-flex h-14 items-center gap-1.5 rounded-full border border-white/35 bg-white/15 px-6 text-base font-bold text-black backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/25"
-            >
-              See interview experiences <ChevronRight width={18} height={18} />
+      <section aria-label="Features" className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURES.map(([icon, title, text, href, label], i) => (
+            <Link key={href} href={href} className="hm-scroll group relative flex flex-col overflow-hidden rounded-3xl border border-b-4 border-line bg-surface p-6 transition hover:-translate-y-1 hover:border-ink lg:min-h-[19rem]">
+              <span aria-hidden="true" className="font-display absolute right-4 top-2 text-7xl font-semibold opacity-[0.06]">{i + 1}</span>
+              <span className="grid h-12 w-12 place-items-center rounded-2xl border border-line transition-colors group-hover:bg-ink group-hover:text-bg">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icon} /></svg>
+              </span>
+              <h2 className="mt-6 text-xl font-semibold">{title}</h2>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{text}</p>
+              <span className="mt-6 flex items-center justify-between border-t border-line pt-4 text-sm font-semibold">{label} <Arrow /></span>
             </Link>
-          </div>
+          ))}
+        </div>
+        <nav aria-label="Question tracks" className="mt-8 flex flex-col items-center gap-3 rounded-3xl border border-line p-4 sm:flex-row sm:justify-between sm:rounded-full sm:pl-7">
+          <span className="font-semibold">Practise by track</span>
+          <span className="flex flex-wrap justify-center gap-2">
+            {TRACKS.map(([label, href]) => (
+              <Link key={href} href={href} className="rounded-full border border-line px-4 py-2 text-sm font-medium transition-colors hover:border-ink hover:bg-ink hover:text-bg">{label}</Link>
+            ))}
+          </span>
+        </nav>
+      </section>
 
-          {total > 0 && (
-            <p
-              className="rise mt-8 inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-1.5 text-sm font-semibold text-[#0b4a28] shadow-lg shadow-black/10"
-              style={{ '--i': 5 }}
-            >
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#158f47]" aria-hidden="true" />
-              {total.toLocaleString('en-IN')} questions to practice
-            </p>
-          )}
+      {/* Curved step into the band, the same on both sides */}
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" className="mt-12 block h-12 w-full sm:h-24">
+        <path fill="var(--band)" d="M0 0C10 30 25 40 60 40H220C290 45 290 110 360 110H1080C1150 110 1150 45 1220 40H1380C1415 40 1430 30 1440 0V120H0Z" />
+      </svg>
+
+      <section className="hm-band -mt-px pb-20 pt-14">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <p className={`${eyebrow} opacity-60`}>Rewards</p>
+          <h2 className={`${h2} text-accent`}>Practice that pays you back</h2>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {REWARDS.map(([big, title, text, href, label]) => (
+              <Link key={href} href={href} className="hm-scroll group flex flex-col rounded-3xl border border-current/20 p-7 transition hover:-translate-y-1 hover:border-accent">
+                <span className="font-display text-5xl font-semibold text-accent">{big}</span>
+                <span className="mt-6 text-lg font-semibold">{title}</span>
+                <span className="mt-2 flex-1 text-sm leading-relaxed opacity-65">{text}</span>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold">{label} <Arrow /></span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ---------- How it works ---------- */}
-      <section aria-label="How Buncho works" className="mx-auto w-full max-w-6xl px-4 pb-10 pt-8 sm:px-6 lg:pb-16 lg:pt-12">
-        <StepsShowcase />
-      </section>
+      <div className="hm-scroll pt-20">
+        <RoadmapPopup />
+      </div>
 
-      {/* ---------- Topics ---------- */}
-      <section aria-label="Topics" className="pb-4">
-        <p className="text-center text-[11px] font-bold tracking-wide text-accent">pick any topic, we have the questions</p>
-        <TopicStrip />
-      </section>
-
-      {/* ---------- Interview rounds ---------- */}
-      <section aria-label="Interview rounds" className="reveal">
-        <RoundCards />
-      </section>
-
-      {/* ---------- Roadmaps: AI Engineer and ML Engineer ---------- */}
-      <RoadmapPopup  />
-
-      {/* ---------- FAQ ---------- */}
-      <section aria-labelledby="faq" className="mx-auto w-full max-w-2xl px-4 pb-28 pt-20">
-        <h2 id="faq" className="font-display text-center text-4xl font-extrabold lowercase tracking-tighter sm:text-5xl">
-          frequently asked questions
-        </h2>
-        <div className="mt-10 space-y-3">
-          {FAQ.map((f) => (
-            <details key={f.q} className="group rounded-2xl border border-line bg-surface shadow-sm transition-colors open:border-accent/40 open:shadow-[0_18px_40px_-26px_rgba(21,143,71,.6)] hover:border-accent/30">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 text-sm font-bold sm:text-base [&::-webkit-details-marker]:hidden">
-                {f.q}
-                <span aria-hidden="true" className="relative grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent-soft text-accent">
-                  <span className="absolute h-0.5 w-3 rounded bg-current" />
-                  <span className="absolute h-3 w-0.5 rounded bg-current transition-transform duration-300 group-open:scale-y-0" />
-                </span>
+      <section aria-labelledby="faq" className="mx-auto grid max-w-6xl gap-8 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <p className={`${eyebrow} text-muted`}>Help</p>
+          <h2 id="faq" className={h2}>Common questions</h2>
+          <p className="mt-4 text-sm text-muted">Something else? <Link href="/report" className="font-semibold text-ink underline underline-offset-4">Tell us</Link></p>
+        </div>
+        <div className="space-y-3">
+          {FAQ.map(([q, a], i) => (
+            <details key={q} className="hm-scroll group rounded-2xl border border-line bg-surface open:border-ink">
+              <summary className="flex cursor-pointer list-none items-center gap-4 p-5 font-semibold">
+                <span className="text-sm tabular-nums text-muted">0{i + 1}</span>
+                <span className="flex-1">{q}</span>
+                <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-xl transition group-open:rotate-45 group-open:bg-ink group-open:text-bg">+</span>
               </summary>
-              <p className="hp-up px-4 pb-4 text-sm leading-relaxed text-muted">{f.a}</p>
+              <p className="px-5 pb-5 pl-14 text-sm leading-relaxed text-muted">{a}</p>
             </details>
           ))}
         </div>
       </section>
 
-      {/* ---------- Final call to action ---------- */}
-      <section aria-labelledby="final-cta" className="relative isolate overflow-hidden" style={{ background: CTA_BG }}>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.14]"
-          style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,.95) 1px, transparent 1.4px)', backgroundSize: '18px 18px' }}
-        />
-        <div className="mx-auto max-w-6xl px-4 pb-20 pt-44 text-center sm:px-6">
-          <h2
-            id="final-cta"
-            className="font-display text-[clamp(2.6rem,9.5vw,7.5rem)] font-extrabold uppercase leading-[0.88] tracking-tighter text-white"
-            style={{ textShadow: TEXT_SHADOW }}
-          >
-            No fluff.
-            <br />
-            No guessing.
-            <br />
-            Just real practice.
-          </h2>
-
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <HeroCta />
+      <section className="px-4 pb-20 sm:px-6">
+        <div className="hm-band hm-scroll relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] px-6 py-16 text-center sm:py-24">
+          {[22, 36, 50].map((size) => (
+            <span key={size} aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-current opacity-10" style={{ width: `${size}rem`, height: `${size}rem` }} />
+          ))}
+          <div className="relative">
+            <p className={`${eyebrow} text-accent`}>Free to start</p>
+            <h2 className={h2}>Your next round starts here</h2>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Link href="/problems" className="group inline-flex h-14 items-center gap-3 rounded-full bg-accent px-8 font-semibold text-accent-ink">Start practising <Arrow /></Link>
+              <Link href="/pricing" className="inline-flex h-14 items-center rounded-full border border-current/30 px-8 font-semibold">See pricing</Link>
+            </div>
+            {X_URL && (
+              <p className="mt-8 text-sm opacity-60">
+                Built by <a href={X_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Ritesh</a>
+              </p>
+            )}
           </div>
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5">
-            <Link href="/problems" className="inline-flex h-11 items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-5 text-sm font-bold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/25">
-              Practice problems
-            </Link>
-            <Link href="/interview-experiences" className="inline-flex h-11 items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-5 text-sm font-bold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/25">
-              Interview experiences
-            </Link>
-            <Link href="/pricing" className="inline-flex h-11 items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-5 text-sm font-bold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/25">
-              Pricing
-            </Link>
-          </div>
-
-          <CreatorCard />
         </div>
       </section>
-    </>
+    </div>
   );
 }
