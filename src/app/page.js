@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import HeroSection from '@/components/home/HeroSection';
+import TopQuestions from '@/components/home/TopQuestions';
 import RoadmapPopup from '@/components/home/RoadmapPopup';
 import { getTotalProblemCount } from '@/lib/problems';
 import { SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION, X_URL, buildMetadata, graph, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
@@ -12,8 +13,8 @@ export const metadata = buildMetadata({ absoluteTitle: `${SITE_NAME}: ${SITE_TAG
 // [icon path, title, text, link, link label]
 const FEATURES = [
   ['M8 6 2 12l6 6M16 6l6 6-6 6', 'Question bank', 'AI, ML and GenAI questions by topic, with short ready-to-say answers.', '/problems', 'Practise questions'],
-  ['M4 21V4h10v17M14 9h6v12M2 21h20M8 8h2M8 12h2M8 16h2', 'Company-wise prep', 'See what companies ask and how often. Full insights with Pro.', '/companies', 'Browse companies'],
-  ['M4 4h16v12H9l-5 4zM8 9h8M8 12h5', 'Interview experiences', 'Rounds and questions shared from real interviews.', '/interview-experiences', 'Read experiences'],
+  ['M4 21V4h10v17M14 9h6v12M2 21h20M8 8h2M8 12h2M8 16h2', 'Company-wise prep', 'Organise your preparation around the company you are aiming for.', '/companies', 'Browse companies'],
+  ['M4 4h16v12H9l-5 4zM8 9h8M8 12h5', 'Interview experiences', 'Read rounds and questions from interview experiences.', '/interview-experiences', 'Read experiences'],
   ['M12 15l-3-3c1-5 5-9 11-9 0 6-4 10-9 11zM9 12H5l3-4h4M12 15v4l4-3v-4', 'AI projects', 'Beginner to advanced builds with clear steps and outcomes.', '/projects', 'Start a project'],
 ];
 
@@ -22,13 +23,13 @@ const TRACKS = [['AI and ML', '/problems'], ['SQL', '/problems/sql'], ['Core sub
 const REWARDS = [
   ['+2', 'Coins a day', 'One for your visit and one for solving a question. Use up to 50 on a Pro purchase.', '/dashboard', 'See your coins'],
   ['18%', 'Refer and earn', 'Get 10 coins when a friend signs up, and 18% of each Pro payment they make.', '/refer', 'Get your link'],
-  ['Pro', 'Go further', 'Pro-only questions, company insights, question frequency and PDF downloads.', '/pricing', 'View pricing'],
+  ['Pro', 'Go further', 'Pro-only questions and answers, full interview experiences and PDF downloads.', '/pricing', 'View pricing'],
 ];
 
 const FAQ = [
   ['What is Buncho?', 'An interview practice platform for AI, machine learning and generative AI engineers.'],
   ['Do the questions have answers?', 'Yes, many questions have a short interview answer. Some answers need Pro.'],
-  ['Is Buncho free?', 'You can start for free. Pro adds extra questions, insights and PDF downloads.'],
+  ['Is Buncho free?', 'You can start for free. Pro adds extra questions, answers and PDF downloads.'],
   ['How do coins work?', 'You earn coins by visiting, solving and referring. One coin is ₹1 off Pro, up to 50 per purchase.'],
 ];
 
@@ -108,7 +109,9 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      <div className="hm-scroll pt-20">
+      <TopQuestions />
+
+      <div className="hm-scroll">
         <RoadmapPopup />
       </div>
 
