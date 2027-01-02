@@ -5,7 +5,6 @@ import TopQuestions from '@/components/home/TopQuestions';
 import RoadmapPopup from '@/components/home/RoadmapPopup';
 import { getTotalProblemCount } from '@/lib/problems';
 import { SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION, X_URL, buildMetadata, graph, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
-import BigWordmark from '@/components/home/BigWordmark';
 
 export const revalidate = 3600;
 
