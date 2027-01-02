@@ -1,7 +1,7 @@
 export default function BigWordmark() {
   return (
-    <div aria-hidden="true" className="select-none overflow-hidden px-4 sm:px-6">
-      <svg viewBox="0 0 1000 260" className="mx-auto block w-full max-w-7xl text-ink">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 select-none overflow-hidden px-4 sm:px-6">
+      <svg viewBox="0 0 1000 260" className="mx-auto block w-full max-w-6xl text-current">
         <defs>
           {/* userSpaceOnUse makes the colour and fade run across the whole word, not each letter */}
           <linearGradient id="wm-color" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
@@ -9,7 +9,7 @@ export default function BigWordmark() {
             <stop offset="0.75" stopColor="currentColor" />
           </linearGradient>
           <linearGradient id="wm-fade" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="260">
-            <stop offset="0" stopColor="white" stopOpacity="0.3" />
+            <stop offset="0" stopColor="white" stopOpacity="0.14" />
             <stop offset="1" stopColor="white" stopOpacity="0" />
           </linearGradient>
           <mask id="wm-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="260">
