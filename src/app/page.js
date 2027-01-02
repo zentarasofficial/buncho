@@ -141,7 +141,7 @@ export default async function LandingPage() {
           {[22, 36, 50].map((size) => (
             <span key={size} aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-current opacity-10" style={{ width: `${size}rem`, height: `${size}rem` }} />
           ))}
-           <BigWordmark />
+          
           <div className="relative">
             <p className={`${eyebrow} text-accent`}>Free to start</p>
             <h2 className={h2}>Your next round starts here</h2>
